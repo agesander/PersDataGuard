@@ -1,283 +1,290 @@
-# PersData Guard: полное руководство
+# PersData Guard: full guide
 
-Расширение для Firefox и Chromium-браузеров (Chrome, Edge, Яндекс Браузер), которое находит персональные и служебные
-данные в тексте, который вы **вставляете** в поле ввода или **отправляете** (Enter / кнопка «Отправить»),
-и заменяет их метками (`[PHONE_1]`) или вымышленными значениями (`abcd.uz`). Основной сценарий — не отдать лишнего в AI-чат
-(Claude, ChatGPT, Gemini, DeepSeek, Copilot и др.), но работает на любых сайтах.
+*Русская версия: [README_RU.md](README_RU.md)*
 
-**Приватность:** вся проверка выполняется локально в браузере. Расширение не делает сетевых запросов и ничего не отправляет.
-Таблица замен хранится в памяти сессии браузера и удаляется при закрытии вкладки. Вручную скрытые слова, если вы
-попросили их запомнить, хранятся только в виде солёных хэшей. Так же хранятся запомненные исключения.
+A browser extension for Firefox and Chromium-based browsers (Chrome, Edge, Yandex Browser) that finds personal and internal
+data in text you **paste** into an input field or **send** (Enter / the "Send" button) and replaces it with tags (`[PHONE_1]`)
+or fictitious values (`abcd.uz`). The main use case is not giving away too much to an AI chat
+(Claude, ChatGPT, Gemini, DeepSeek, Copilot, etc.), but it works on any website.
 
-Интерфейс на трёх языках: русский, English, Oʻzbekcha (выпадающий список в настройках и во всплывающем окне;
-по умолчанию берётся язык браузера).
+**Privacy:** all checks run locally in the browser. The extension makes no network requests and sends nothing anywhere.
+The replacement table is kept in the browser session memory and is deleted when the tab is closed. Words you hid manually
+and asked to remember are stored only as salted hashes. Remembered exclusions are stored the same way.
 
-Краткая версия: [WIKI.md](docs/WIKI.md). Версии браузеров: [COMPATIBILITY.md](docs/COMPATIBILITY.md).
+The interface is available in three languages: Русский, English, Oʻzbekcha (a drop-down list in the settings and in the popup;
+the browser language is used by default).
+
+Short guide (in Russian): [docs/WIKI.md](docs/WIKI.md). Browser versions (in Russian): [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md).
 
 ---
 
-## 1. Установка
+## 1. Installation
 
-| Браузер | Сборка | Шаги |
+| Browser | Build | Steps |
 |---|---|---|
-| Firefox 115+ | `…-firefox.zip` / `.xpi` или `dist/firefox` | `about:debugging#/runtime/this-firefox` → «Загрузить временное дополнение…» → `manifest.json` |
-| Chrome / Chromium 102+ | `…-chromium.zip` (распаковать) или `dist/chromium` | `chrome://extensions` → «Режим разработчика» → «Загрузить распакованное» → папка |
-| Edge 102+ | то же | `edge://extensions` → «Режим разработчика» → «Загрузить распакованное» |
-| Яндекс Браузер (Chromium 102+) | то же | `browser://extensions` → «Режим разработчика» → «Загрузить распакованное» |
+| Firefox 115+ | `…-firefox.zip` / `.xpi` or `dist/firefox` | `about:debugging#/runtime/this-firefox` → "Load Temporary Add-on…" → `manifest.json` |
+| Chrome / Chromium 102+ | `…-chromium.zip` (unzip it) or `dist/chromium` | `chrome://extensions` → "Developer mode" → "Load unpacked" → the folder |
+| Edge 102+ | same | `edge://extensions` → "Developer mode" → "Load unpacked" |
+| Yandex Browser (Chromium 102+) | same | `browser://extensions` → "Developer mode" → "Load unpacked" |
 
-После установки **обновите уже открытые вкладки**: на вкладках, открытых до установки, расширение не работает.
-Постоянная установка в Firefox и подробности по версиям описаны в [COMPATIBILITY.md](docs/COMPATIBILITY.md).
+Build the `dist/` folders and archives with `./build.sh` (see section 8).
 
-**Обновление:** удалите старую версию на странице расширений и загрузите новую (в Chromium можно нажать «Обновить» ↻
-у расширения, если папка та же). Настройки и хэши сохраняются, пока вы не удалите расширение. Перед удалением сделайте экспорт.
+After installing, **reload tabs that are already open**: the extension does not work in tabs opened before it was installed.
+Permanent installation in Firefox and version details are described in [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md).
+
+**Updating:** remove the old version on the extensions page and load the new one (in Chromium you can click "Reload" ↻
+on the extension if the folder is the same). Settings and hashes are kept until you remove the extension. Export them before removing it.
 
 ---
 
-## 2. Что распознаётся
+## 2. What is detected
 
-| Категория | Метка | Как определяется |
+| Category | Tag | How it is detected |
 |---|---|---|
-| Свои слова, шаблоны, запомненное | `CUSTOM` | ваш список слов и фраз (с `*`), шаблоны `ключ=<mask>`, свои регулярки, запомненные хэши |
-| Пароли, логины, токены, ключи | `SECRET` | `login: …`, `password: …`, «пароль …», `KEY=…`, `"api_key": "…"`, `Password=…;`, `user:pass@` в URL, `Bearer …`; токены GitHub (`ghp_`, `github_pat_`), GitLab (`glpat-`), AWS (`AKIA…`), Slack (`xox*`), OpenAI/Anthropic (`sk-…`), Google (`AIza…`, `ya29.`), Stripe, Telegram-ботов, JWT, npm, PyPI, Docker Hub, HuggingFace, SendGrid, DigitalOcean, Atlassian, Яндекс Облака, приватные ключи PEM. Заглушки (`<TOKEN>`, `******`, `${VAR}`) не трогаются |
-| Email | `EMAIL` | любой адрес, включая кириллические домены |
-| Ссылки на карты и координаты | `MAP` | Яндекс/Google/2ГИС/OSM/Apple/Here/Waze/Bing Maps, `41.311081, 69.240562` |
-| Даты | `DATE` | **По умолчанию** — дата рядом со словами: «дата рождения», «д.р.», «родился», «г.р.», DOB, born, tug'ilgan, туғилган; «выдан», «дата выдачи», issued, berilgan, «действителен до», «срок действия», valid until, expiry, amal qilish muddati. Форматы: `15.03.1985`, `15/03/85`, `1985-03-15`, `5 марта 1990 г.`, `March 5, 2015`, `15 March 2015`, `2019-yil 15-mart`, `12/2030`, `1978 г.р.`. Обычные даты без этих слов не трогаются. **С галочкой «Маскировать все даты»** (настройки → «Общие» → «Что искать») скрывается любая дата: `15.03.2025`, `15/03/2025`, `03/15/2025`, `2025-03-15`, `2025.03.15`, `2025-03-15T10:00:00`, `15 марта 2025`, `March 15, 2025`, `15 Mar 2025`, `март 2025`, `2019-yil 15-mart` |
-| ПИНФЛ (УЗ) | `PINFL` | 14 цифр: первая 1–6, затем корректная дата рождения |
-| Платёжные карты | `CARD` | 13–19 цифр с проверкой Луна; Uzcard (8600), Humo (9860) |
-| Паспорта и документы | `PASSPORT` | РФ `45 12 345678`; `4512 345678` и загран рядом со словами «паспорт/серия»; УЗ `AA1234567`; США: Passport No., Driver's License / DL |
-| СНИЛС (Россия) | `SNILS` | `112-233-445 95` с проверкой контрольного числа; 11 цифр подряд или без контрольной проверки — только после слов «СНИЛС», «страховой номер» |
-| SSN / EIN (США) | `SSN` | `123-45-6789` (с проверкой допустимых номеров), номер после SSN/Social Security, EIN `12-3456789` после EIN/TIN |
-| ИНН / СТИР | `INN` | ИНН РФ 10/12 цифр с проверкой контрольных сумм; любой номер после «ИНН/СТИР/TIN» |
-| Телефоны | `PHONE` | РФ (+7/8), УЗ (+998 и местные `90 123-45-67`), США (`(212) 555-1234`, `+1 415.555.0100`), международные `+…`, номер после «тел.» |
-| IP-адреса | `IP` | IPv4 (с `/маской` и `:портом`), IPv6 |
-| Серверы | `SERVER` | `zabbix-srv01`, `srv-db-02`, `web01`… (часть имени из «признаков сервера» и цифра) + ваш список |
-| Домены | `DOMAIN` | любые домены с настоящей зоной (`test.uz`, `portal.corp.com`), внутренние зоны (`.local`, `.corp`, `.lan`…), ваш список с поддоменами. Популярные публичные (github.com и др.), имена файлов (`README.md`) и обращения в коде (`config.json`, `self.app`) не трогаются |
-| Организации | `ORG` | `ООО «…»`, `АО "…"`, `ИП Иванов`, `«…» MChJ`, `… LLC/Ltd/Inc/GmbH`, «компания "…"» + ваш список |
-| Проекты | `PROJECT` | `проект «…»`, `project Atlas` + ваш список |
-| Адреса | `ADDRESS` | «г. …, ул. …, д. …, кв. …», «пр-т Мира 10», «Amir Temur ko'chasi, 15», «Навоий кўчаси 5»; США: `1600 Pennsylvania Ave NW`, `Washington, DC 20500`, `P.O. Box 123` |
-| ФИО | `FIO` | Фамилия Имя Отчество (кириллица и латиница), узбекские «… o'g'li / qizi», инициалы, пары «Имя Фамилия» по словарю имён (русские, узбекские, английские), `Mr./Mrs./Dr. Smith` |
+| Own words, templates, remembered | `CUSTOM` | your list of words and phrases (with `*`), `key=<mask>` templates, your own regular expressions, remembered hashes |
+| Passwords, logins, tokens, keys | `SECRET` | `login: …`, `password: …`, "пароль …", `KEY=…`, `"api_key": "…"`, `Password=…;`, `user:pass@` in URLs, `Bearer …`; GitHub (`ghp_`, `github_pat_`), GitLab (`glpat-`), AWS (`AKIA…`), Slack (`xox*`), OpenAI/Anthropic (`sk-…`), Google (`AIza…`, `ya29.`), Stripe, Telegram bot, JWT, npm, PyPI, Docker Hub, HuggingFace, SendGrid, DigitalOcean, Atlassian and Yandex Cloud tokens, PEM private keys. Placeholders (`<TOKEN>`, `******`, `${VAR}`) are left alone |
+| Email | `EMAIL` | any address, including Cyrillic domains |
+| Map links and coordinates | `MAP` | Yandex/Google/2GIS/OSM/Apple/Here/Waze/Bing Maps, `41.311081, 69.240562` |
+| Dates | `DATE` | **By default** — a date next to words such as "дата рождения", "д.р.", "родился", "г.р.", DOB, born, tug'ilgan, туғилган; "выдан", "дата выдачи", issued, berilgan, "действителен до", "срок действия", valid until, expiry, amal qilish muddati. Formats: `15.03.1985`, `15/03/85`, `1985-03-15`, `5 марта 1990 г.`, `March 5, 2015`, `15 March 2015`, `2019-yil 15-mart`, `12/2030`, `1978 г.р.`. Ordinary dates without these words are not touched. **With the "Mask all dates" checkbox** (Settings → "General" → "What to find") any date is hidden: `15.03.2025`, `15/03/2025`, `03/15/2025`, `2025-03-15`, `2025.03.15`, `2025-03-15T10:00:00`, `15 марта 2025`, `March 15, 2025`, `15 Mar 2025`, `март 2025`, `2019-yil 15-mart` |
+| PINFL (Uzbekistan) | `PINFL` | 14 digits: the first is 1–6, followed by a valid date of birth |
+| Payment cards | `CARD` | 13–19 digits with the Luhn check; Uzcard (8600), Humo (9860) |
+| Passports and IDs | `PASSPORT` | Russia `45 12 345678`; `4512 345678` and international passports next to the words "паспорт/серия"; Uzbekistan `AA1234567`; USA: Passport No., Driver's License / DL |
+| SNILS (Russia) | `SNILS` | `112-233-445 95` with the check-digit validation; 11 digits in a row or numbers that fail the check — only after the words "СНИЛС", "страховой номер" |
+| SSN / EIN (USA) | `SSN` | `123-45-6789` (only valid number ranges), a number after SSN/Social Security, EIN `12-3456789` after EIN/TIN |
+| INN (Russia) / STIR (Uzbekistan) | `INN` | Russian INN — 10/12 digits with checksum validation; Uzbek STIR — 9 digits after the word "СТИР"/STIR; any number after "ИНН/СТИР/INN/TIN" |
+| Phone numbers | `PHONE` | Russia (+7/8), Uzbekistan (+998 and local `90 123-45-67`), USA (`(212) 555-1234`, `+1 415.555.0100`), international `+…`, a number after "тел." |
+| IP addresses | `IP` | IPv4 (with `/mask` and `:port`), IPv6 |
+| Servers | `SERVER` | `zabbix-srv01`, `srv-db-02`, `web01`… (part of the name from the "server name keywords" plus a digit) + your list |
+| Domains | `DOMAIN` | any domain with a real TLD (`test.uz`, `portal.corp.com`), internal zones (`.local`, `.corp`, `.lan`…), your list including subdomains. Popular public domains (github.com, etc.), file names (`README.md`) and code references (`config.json`, `self.app`) are left alone |
+| Organizations | `ORG` | `ООО «…»`, `АО "…"`, `ИП Иванов`, `«…» MChJ`, `… LLC/Ltd/Inc/GmbH`, `компания "…"` + your list |
+| Projects | `PROJECT` | `проект «…»`, `project Atlas` + your list |
+| Addresses | `ADDRESS` | "г. …, ул. …, д. …, кв. …", "пр-т Мира 10", "Amir Temur ko'chasi, 15", "Навоий кўчаси 5"; USA: `1600 Pennsylvania Ave NW`, `Washington, DC 20500`, `P.O. Box 123` |
+| Full names | `FIO` | Last name, first name and patronymic (Cyrillic and Latin), Uzbek "… o'g'li / qizi", initials, "First Last" pairs from a name dictionary (Russian, Uzbek, English), `Mr./Mrs./Dr. Smith` |
 
-Телефоны, паспорта, ИНН/ПИНФЛ/СНИЛС/SSN, адреса, ФИО и даты включаются **по странам** на вкладках настроек (раздел 6.2).
+Phone numbers, passports, INN/PINFL/SNILS/SSN, addresses, full names and dates are enabled **per country** on the settings tabs (section 6.2).
 
-Распознавание ФИО и адресов эвристическое: возможны пропуски и лишние срабатывания. Для них предусмотрены ручное скрытие, исключения и свои списки.
-
----
-
-## 3. Как это выглядит в работе
-
-### 3.1. Вставка текста
-Если во вставляемом тексте есть находки, вставка приостанавливается и открывается окно:
-* список найденного по категориям;
-* **исходный текст** с подсветкой (жёлтым найдено автоматически, голубым добавлено вручную, серым зачёркнутым — исключено);
-* **предпросмотр** «Будет так»;
-* кнопки: **«Вставить замаскированным»** (по Enter), «Вставить как есть», «Отмена».
-
-Режим вставки меняется во всплывающем окне или в настройках: *спрашивать* (по умолчанию), *маскировать сразу* (без окна, с уведомлением),
-*блокировать* (с кнопкой «вставить замаскированным» в уведомлении), *не проверять*.
-
-### 3.2. Ручное скрытие
-В окне предупреждения:
-* **двойной щелчок по слову** скрывает его;
-* **фраза:** протяните по ней мышью (выделится синим) и дважды щёлкните по выделенному, или нажмите «＋ Скрыть выделенное»;
-* добавленное показано в строке «Добавлено вручную», ✕ убирает;
-* галочка **«Запомнить добавленное вручную…»** (включена по умолчанию) сохраняет хэш фразы, и дальше она скрывается автоматически (см. раздел 6).
-
-### 3.2а. Исключение из маскировки
-Если расширение нашло лишнее (например, публичный сервер или дату, которую скрывать не нужно):
-* **один щелчок по жёлтому** в исходном тексте — значение не будет скрыто (станет серым зачёркнутым);
-* или **✕ у значения** в списке найденного;
-* исключённое показано в строке «Не скрывать», ↺ возвращает маскировку;
-* галочка **«Запомнить исключения…»** (включена по умолчанию) сохраняет хэш значения, и дальше оно не скрывается автоматически
-  (при «Вставить замаскированным» и «как есть»; при «Отмене» исключение действует только до перезагрузки страницы).
-  Список хэшей — в настройках, карточка «Запомненные исключения (хэши)».
-
-### 3.3. Проверка перед отправкой
-По умолчанию работает на AI-чатах из списка (настраивается, можно включить для всех сайтов). При нажатии Enter или кнопки «Отправить»
-текст в поле проверяется ещё раз:
-* **«Замаскировать»** заменяет найденное прямо в поле, форматирование сохраняется, после этого отправьте сообщение снова;
-* **«Отправить как есть»** сразу отправляет сообщение, и эти значения на странице больше не останавливают отправку;
-* **«Вернуться к редактированию».**
-
-В обычных многострочных полях (не AI-чаты) Enter — это перевод строки, там проверка срабатывает только по Ctrl+Enter или кнопке.
-
-### 3.4. Значок у поля
-Как только в поле появляется текст, рядом с полем показывается значок:
-* **зелёный 🛡️** — автоматически ничего не найдено. Щелчок открывает окно с вашим текстом: дважды щёлкните слово (например, имя или фамилию,
-  которые не распознались) или протяните по фразе и дважды щёлкните, затем «Замаскировать в поле». С галочкой «Запомнить…» слово дальше скрывается автоматически;
-* **оранжевый 🛡️ N** — найдено N значений. Щелчок открывает окно с вариантами «Замаскировать в поле» и «Оставить как есть», там же можно добавить слова вручную.
-
-Зелёный значок прячется, когда вы уходите из поля. Отключить значок можно в настройках («Показывать значок 🛡️…»).
-
-### 3.5. «Как есть»
-«Вставить / Отправить / Оставить как есть» пропускает текст без замен, и эти значения больше не останавливают вас на этой странице
-до её перезагрузки. Чтобы значение не скрывалось никогда, исключите его щелчком (раздел 3.2а) или впишите в «Исключения» в настройках.
+Detection of names and addresses is heuristic, so some items may be missed or flagged by mistake. Manual hiding, exclusions and your own lists exist for that.
 
 ---
 
-## 4. Метки и вымышленные значения
+## 3. How it works
 
-| Режим | Пример `сервер test.uz с ip 10.1.10.10 (zabbix-srv01), ООО Test-solution` |
+### 3.1. Pasting text
+If the pasted text contains findings, the paste is paused and a dialog opens:
+* a list of findings by category;
+* the **original text** with highlighting (yellow — found automatically, blue — added manually, grey strikethrough — excluded);
+* a **preview** ("Result");
+* buttons: **"Paste masked"** (Enter), "Paste as is", "Cancel".
+
+The paste mode is set in the popup or in the settings: *ask* (default), *mask right away* (no dialog, with a notification),
+*block* (with a "Paste masked" button in the notification), *don't check*.
+
+### 3.2. Manual hiding
+In the warning dialog:
+* **double-click a word** to hide it;
+* **phrase:** drag the mouse over it (it turns blue) and double-click the selection, or click "＋ Hide selection";
+* added items are shown in the "Added manually" row, ✕ removes them;
+* the **"Remember manually hidden items…"** checkbox (on by default) saves the hash of the phrase, and from then on it is hidden automatically (see section 6).
+
+### 3.2a. Excluding from masking
+If the extension found something that doesn't need hiding (for example, a public server or a date):
+* **click a yellow item once** in the original text and it won't be hidden (it turns grey and struck through);
+* or click **✕ next to the value** in the list of findings;
+* excluded items are shown in the "Keep visible" row, ↺ restores masking;
+* the **"Remember exclusions…"** checkbox (on by default) saves the hash of the value, and from then on it is never hidden automatically
+  (on "Paste masked" and "as is"; on "Cancel" the exclusion only lasts until the page is reloaded).
+  The list of hashes is in the settings, in the "Remembered exclusions (hashes)" card.
+
+### 3.3. Check before sending
+By default this works on the AI chats from the list (configurable; can be enabled for all sites). When you press Enter or the "Send" button,
+the text in the field is checked again:
+* **"Mask"** replaces the findings right in the field, keeping formatting; then send the message again;
+* **"Send as is"** sends the message right away, and these values no longer stop sending on this page;
+* **"Back to editing".**
+
+In regular multi-line fields (not AI chats) Enter inserts a line break, so there the check only triggers on Ctrl+Enter or the button.
+
+### 3.4. Badge next to the field
+As soon as the field contains text, a badge appears next to it:
+* **green 🛡️** — nothing was found automatically. Clicking it opens a dialog with your text: double-click a word (for example, a first or last name
+  that wasn't recognized) or drag over a phrase and double-click it, then "Mask in field". With the "Remember…" checkbox the word is hidden automatically from then on;
+* **orange 🛡️ N** — N values were found. Clicking it opens a dialog with "Mask in field" and "Keep as is"; you can also add words manually there.
+
+The green badge hides when you leave the field. The badge can be turned off in the settings ("Show the 🛡️ badge…").
+
+### 3.5. "As is"
+"Paste / Send / Keep as is" lets the text through without replacements, and these values no longer stop you on this page
+until it is reloaded. To keep a value from ever being hidden, exclude it with a click (section 3.2a) or add it to "Exclusions" in the settings.
+
+---
+
+## 4. Tags and fictitious values
+
+| Mode | Example `сервер test.uz с ip 10.1.10.10 (zabbix-srv01), ООО Test-solution` |
 |---|---|
-| Метки (по умолчанию) | `сервер [DOMAIN_1] с ip [IP_1] ([SERVER_1]), [ORG_1]` |
-| Вымышленные значения | `сервер kofu.uz с ip 10.183.64.54 (falcon-srv26), ООО Pioneer Tech` |
+| Tags (default) | `сервер [DOMAIN_1] с ip [IP_1] ([SERVER_1]), [ORG_1]` |
+| Fictitious values | `сервер kofu.uz с ip 10.183.64.54 (falcon-srv26), ООО Pioneer Tech` |
 
-Особенности вымышленных значений: IP остаётся в том же диапазоне (10.x, 192.168.x, 172.16–31.x, иначе документационные 203.0.113.x),
-доменная зона сохраняется, у телефонов сохраняется код страны и оператора, карты и ИНН получают правильные контрольные суммы,
-ФИО заменяется на другое ФИО того же пола и алфавита, даты сдвигаются (другой день и месяц, год ±1–4) в том же формате, у токенов сохраняется префикс (`ghp_…`), у PEM-ключей сохраняются заголовки.
-Для категории «Свои слова» всегда используются метки.
+How fictitious values behave: an IP stays in the same range (10.x, 192.168.x, 172.16–31.x, otherwise the documentation range 203.0.113.x),
+the domain zone is kept, phone numbers keep the country and operator code, cards and INNs get valid checksums,
+a full name is replaced with another one of the same gender and alphabet, dates are shifted (different day and month, year ±1–4) in the same format, tokens keep their prefix (`ghp_…`), PEM keys keep their headers.
+The "Own words" category always uses tags.
 
-Одно и то же значение на вкладке всегда получает одну и ту же замену. Уже сделанные замены повторно не распознаются.
-
----
-
-## 5. Всплывающее окно (кнопка на панели)
-
-* **Язык** — язык интерфейса (Авто / Русский / English / Oʻzbekcha).
-* **Защита включена** — глобальный выключатель.
-* **На этом сайте** — выключить для текущего домена (добавляется в «Сайты, где защита отключена»).
-* **Режим вставки** и **Чем заменять**.
-* **Таблица замен на этой вкладке:** метка → исходное значение, кнопки «Копировать таблицу» и «Очистить».
-* **Вернуть данные в ответ:** вставьте ответ ИИ, содержащий метки или вымышленные значения, и нажмите «Подставить и скопировать».
-  Исходные значения подставятся локально, результат окажется в буфере обмена.
+The same value on a tab always gets the same replacement. Replacements that were already made are not detected again.
 
 ---
 
-## 6. Настройки
+## 5. Popup (toolbar button)
 
-Открываются через ⚙ во всплывающем окне или со страницы расширений. Изменения применяются кнопкой **«Сохранить»** и сразу действуют на открытых вкладках.
-У полей есть значки **(i)** с подсказками.
+* **Language** — interface language (Auto / Русский / English / Oʻzbekcha).
+* **Protection on** — global switch.
+* **On this site** — turn it off for the current domain (it is added to "Sites where protection is off").
+* **Paste mode** and **Replace with**.
+* **Replacement table for this tab:** tag → original value, "Copy table" and "Clear" buttons.
+* **Put data back into a reply:** paste an AI reply containing tags or fictitious values and click "Restore and copy".
+  The original values are substituted locally and the result is copied to the clipboard.
 
-Справа вверху — выпадающий список **«Язык интерфейса»**: Авто (язык браузера), Русский, English, Oʻzbekcha. Язык меняется сразу
-(без «Сохранить») во всех окнах расширения.
+---
 
-Вкладки: **Общие** · **Uzbekistan (RU)** · **Uzbekistan (UZ)** · **Russian (RU)** · **USA (EN)**. Блок «Проверка» виден на всех вкладках.
+## 6. Settings
 
-### 6.1. Поведение
-Режим вставки, чем заменять, проверка перед отправкой (*только AI-чаты* / *все сайты* / *выкл*), значок у поля,
-список AI-чатов, список сайтов, где защита отключена.
+Open them via ⚙ in the popup or from the extensions page. Changes are applied with the **"Save"** button and take effect in open tabs immediately.
+Fields have **(i)** icons with tips.
 
-### 6.2. Что искать и вкладки стран
-На вкладке «Общие» — флажки по категориям из раздела 2 и галочка **«Маскировать все даты»**.
+In the top right corner there is the **"Interface language"** drop-down: Auto (browser language), Русский, English, Oʻzbekcha. The language changes immediately
+(without "Save") in all extension windows.
 
-На вкладке каждой страны — галочка «Включить правила этой страны» и флажки её категорий с примерами:
+Tabs: **General** · **Uzbekistan (RU)** · **Uzbekistan (UZ)** · **Russian (RU)** · **USA (EN)**. The "Test" block is visible on every tab.
 
-| Вкладка | Что распознаётся |
+### 6.1. Behavior
+Paste mode, what to replace with, check before sending (*AI chats only* / *all sites* / *off*), badge next to the field,
+list of AI chats, list of sites where protection is off.
+
+### 6.2. What to find and country tabs
+The "General" tab has checkboxes for the categories from section 2 and the **"Mask all dates"** checkbox.
+
+Each country tab has an "Enable this country's rules" checkbox and checkboxes for its categories with examples:
+
+| Tab | What is detected |
 |---|---|
-| Uzbekistan (RU) | +998, паспорт AA1234567, ПИНФЛ, СТИР, адреса «ул. …» и «… кўчаси», ФИО (в т. ч. «ўғли/қизи»), даты при «дата рождения/выдан/туғилган» |
-| Uzbekistan (UZ) | то же на узбекской латинице: «ko'chasi», «o'g'li/qizi», «tug'ilgan sana», «berilgan», «2019-yil 15-mart» |
-| Russian (RU) | +7/8, паспорт РФ и загран, ИНН с контрольной суммой, СНИЛС, адреса «г., ул., д., кв.», ФИО и инициалы, «дата рождения», «г.р.», «выдан» |
-| USA (EN) | `(212) 555-1234`, Passport No., Driver's License, SSN/EIN, адреса `1600 Pennsylvania Ave NW, Washington, DC 20500`, `P.O. Box`, имена `John Smith`/`Mr. Johnson`, даты DOB/issued/expires, в т. ч. `03/15/1985` |
+| Uzbekistan (RU) | +998, passport AA1234567, PINFL, STIR, addresses "ул. …" and "… кўчаси", full names (including "ўғли/қизи"), dates near "дата рождения/выдан/туғилган" |
+| Uzbekistan (UZ) | the same in Uzbek Latin script: "ko'chasi", "o'g'li/qizi", "tug'ilgan sana", "berilgan", "2019-yil 15-mart" |
+| Russian (RU) | +7/8, Russian domestic and international passports, INN with checksum, SNILS, addresses "г., ул., д., кв.", full names and initials, "дата рождения", "г.р.", "выдан" |
+| USA (EN) | `(212) 555-1234`, Passport No., Driver's License, SSN/EIN, addresses `1600 Pennsylvania Ave NW, Washington, DC 20500`, `P.O. Box`, names `John Smith`/`Mr. Johnson`, dates DOB/issued/expires, including `03/15/1985` |
 
-Категория работает, если она включена и в «Общих», и хотя бы в одной включённой стране. Выключенная страна помечена ○ на вкладке.
-Категории без привязки к стране (email, карты, IP, серверы, домены, секреты и т. д.) настраиваются только в «Общих».
+A category works if it is enabled both in "General" and in at least one enabled country. A disabled country is marked with ○ on its tab.
+Categories not tied to a country (email, cards, IP, servers, domains, secrets, etc.) are configured only in "General".
 
-### 6.3. Свои списки
-По одному значению на строку, регистр не важен, `*` означает любые символы.
+### 6.3. Own lists
+One value per line, case-insensitive, `*` means any characters.
 
-| Поле | Пример | Что делает |
+| Field | Example | What it does |
 |---|---|---|
-| Названия проектов | `Феникс`, `Project Atlas` | скрывает как отдельное слово/фразу |
-| Организации | `Рога и копыта` | то же |
-| Серверы | `zabbix-srv01`, `srv-1c-*` | скрывает и полные имена (`srv-1c-01.corp.local`) |
-| Домены | `mycompany.uz` | скрывает домен, поддомены и домен в email |
-| Прочие слова, фразы и шаблоны | `кодовое имя`, `pod_name=<mask>` | см. ниже |
-| Свои регулярные выражения | `pod_name=(\S+)` | см. ниже |
-| Исключения | `127.0.0.1` | точные значения, которые не нужно скрывать |
-| Признаки имени сервера | `srv, db, app, …` | части имени, по которым узнаётся сервер |
-| Внутренние доменные зоны | `local, corp, lan…` | домены в этих зонах скрываются всегда |
-| Маскировать любые домены + исключения | `google.com, github.com…` | публичные домены, которые не нужно скрывать |
+| Project names | `Феникс`, `Project Atlas` | hides it as a separate word/phrase |
+| Organizations | `Рога и копыта` | same |
+| Servers | `zabbix-srv01`, `srv-1c-*` | also hides full names (`srv-1c-01.corp.local`) |
+| Domains | `mycompany.uz` | hides the domain, its subdomains and the domain in emails |
+| Other words, phrases and templates | `code name`, `pod_name=<mask>` | see below |
+| Own regular expressions | `pod_name=(\S+)` | see below |
+| Exclusions | `127.0.0.1` | exact values that should not be hidden |
+| Server name keywords | `srv, db, app, …` | name parts that identify a server |
+| Internal domain zones | `local, corp, lan…` | domains in these zones are always hidden |
+| Mask any domains + exclusions | `google.com, github.com…` | public domains that should not be hidden |
 
-**Шаблоны `<mask>`** (поле «Прочие слова, фразы и шаблоны») скрывают только значение:
+**`<mask>` templates** (the "Other words, phrases and templates" field) hide only the value:
 
-| Шаблон | Текст | Результат |
+| Template | Text | Result |
 |---|---|---|
 | `pod_name=<mask>` | `pod_name=loki-logs-6shz4` | `pod_name=[CUSTOM_1]` |
 | `pod_name=<mask>` | `POD_NAME = "api-7f9c"` | `POD_NAME = "[CUSTOM_2]"` |
 | `namespace: <mask>` | `namespace:monitoring` | `namespace:[CUSTOM_3]` |
 | `*_id=<mask>` | `user_id=1234` | `user_id=[CUSTOM_4]` |
 
-Значение берётся до пробела, запятой, `;` или кавычки. Пробелы вокруг `=` и `:` допускаются.
+The value runs up to a space, comma, `;` or quote. Spaces around `=` and `:` are allowed.
 
-**Регулярные выражения** (JavaScript, по одному на строку, без `/.../` и флагов, регистр не важен):
-* без скобок скрывается всё совпадение: `\bCONTRACT-\d{4,}\b`;
-* со скобками скрываются только группы: `pod_name=(\S+)`, `(?:user|login)=(\S+)` (`(?:…)` — скобки без захвата, они не скрываются);
-* с именованной группой `(?<mask>…)` скрывается только она: `(?<mask>INC-\d+)-x`.
+**Regular expressions** (JavaScript, one per line, without `/.../` and flags, case-insensitive):
+* without parentheses the whole match is hidden: `\bCONTRACT-\d{4,}\b`;
+* with parentheses only the groups are hidden: `pod_name=(\S+)`, `(?:user|login)=(\S+)` (`(?:…)` is a non-capturing group and is not hidden);
+* with a named group `(?<mask>…)` only that group is hidden: `(?<mask>INC-\d+)-x`.
 
-Ошибки в выражениях показываются под полем. Проверить результат можно в блоке «Проверка».
+Errors in expressions are shown below the field. Check the result in the "Test" block.
 
-### 6.4. Запомненные слова и фразы (хэши)
-* Хранится `SHA-256(соль + нормализованная фраза)`, усечённый до 128 бит, и число слов во фразе. **Сам текст не хранится.**
-  Соль случайная и создаётся при первом сохранении.
-* Совпадение ищется по словам без учёта регистра и пробелов: `alpha-gate` найдёт и `ALPHA - gate`, но не `alpha-gateway`.
-* Кнопки: **«Выгрузить в файл»** (JSON с солью и хэшами), **«Загрузить из файла»** (объединяет, ничего не затирает;
-  хэши с другой солью тоже работают), **«Очистить»** (нажать дважды), **«Добавить вручную»** (фразы превращаются в хэши, поле очищается).
-* По файлу выгрузки нельзя прочитать слова, но можно проверить догадку перебором. Храните его как служебный.
+### 6.4. Remembered words and phrases (hashes)
+* What is stored is `SHA-256(salt + normalized phrase)`, truncated to 128 bits, plus the number of words in the phrase. **The text itself is not stored.**
+  The salt is random and is created on the first save.
+* Matching is done by words, ignoring case and spaces: `alpha-gate` also matches `ALPHA - gate`, but not `alpha-gateway`.
+* Buttons: **"Export to file"** (JSON with the salt and hashes), **"Import from file"** (merges, never overwrites;
+  hashes with a different salt work too), **"Clear"** (click twice), **"Add manually"** (phrases are turned into hashes, the field is cleared).
+* The export file can't be read back into words, but a guess can be checked by brute force. Treat it as an internal file.
 
-### 6.4а. Запомненные исключения (хэши)
-Такая же карточка для значений, которые вы исключили щелчком в окне (раздел 3.2а): счётчик, выгрузка/загрузка файла,
-очистка двойным нажатием, добавление вручную. Хранятся только солёные хэши (`storage.local.excludeMemory`).
-Для точных значений, которые можно хранить открытым текстом, по-прежнему есть список «Исключения (не маскировать)».
+### 6.4a. Remembered exclusions (hashes)
+The same card for values you excluded with a click in the dialog (section 3.2a): counter, export/import to a file,
+clearing with a double click, adding manually. Only salted hashes are stored (`storage.local.excludeMemory`).
+For exact values that can be stored as plain text there is still the "Exclusions (don't mask)" list.
 
-### 6.5. Проверка
-Вставьте пример текста, и вы увидите подсветку и результат маскировки с текущими (даже несохранёнными) настройками.
+### 6.5. Test
+Paste sample text to see the highlighting and the masked result with the current (even unsaved) settings.
 
-### 6.6. Резервная копия
-«Экспорт в JSON» / «Импорт из JSON» для всех настроек (списков, исключений, регулярок). Хэши выгружаются отдельно (6.4).
-«Сбросить по умолчанию» загружает стандартные значения, сохранение после этого нужно подтвердить.
-
----
-
-## 7. Ограничения
-
-* Проверяются поля `textarea`, `input` (текст, поиск, email, телефон, url) и редакторы `contenteditable` (в том числе ProseMirror, как на claude.ai).
-  Загружаемые файлы, перетаскивание (drag&drop) и текст, вставленный сайтом программно, не проверяются.
-* Расширение не работает на служебных страницах браузера и в магазинах расширений. Это ограничение самих браузеров.
-* «Отправить как есть» повторяет отправку сам. Если сайт этого не принимает, появится подсказка нажать Enter ещё раз.
-* Таблица замен живёт, пока открыта вкладка. После её закрытия вернуть значения в ответ ИИ уже нельзя.
+### 6.6. Backup
+"Export to JSON" / "Import from JSON" for all settings (lists, exclusions, regular expressions). Hashes are exported separately (6.4).
+"Reset to defaults" loads the default values; you then need to confirm by saving.
 
 ---
 
-## 8. Для разработчиков
+## 7. Limitations
+
+* Checked fields: `textarea`, `input` (text, search, email, tel, url) and `contenteditable` editors (including ProseMirror, as on claude.ai).
+  Uploaded files, drag & drop and text inserted by the site programmatically are not checked.
+* The extension doesn't work on the browser's internal pages and in extension stores. This is a browser restriction.
+* "Send as is" repeats the sending itself. If the site doesn't accept that, a tip to press Enter again appears.
+* The replacement table lives as long as the tab is open. After the tab is closed, values can no longer be put back into an AI reply.
+
+---
+
+## 8. For developers
 
 ```
 PersDataGuard/
-├── src/                 общий код для всех браузеров
-│   ├── compat.js        псевдоним browser = chrome для Chromium
-│   ├── i18n.js          переводы интерфейса RU / EN / UZ
-│   ├── detectors.js     детекторы, маскер, вымышленные значения, SHA-256 и память хэшей (работает и в node)
-│   ├── content.js       перехват вставки/отправки, окна, значок у поля (closed shadow DOM)
-│   ├── background.js    таблица замен по вкладкам (storage.session), счётчик на иконке
-│   ├── options.*        страница настроек;  popup.* — всплывающее окно;  common.css
+├── src/                 shared code for all browsers
+│   ├── compat.js        browser = chrome alias for Chromium
+│   ├── i18n.js          interface translations RU / EN / UZ
+│   ├── detectors.js     detectors, masker, fictitious values, SHA-256 and hash memory (also runs in node)
+│   ├── content.js       paste/send interception, dialogs, field badge (closed shadow DOM)
+│   ├── background.js    per-tab replacement table (storage.session), counter on the icon
+│   ├── options.*        settings page;  popup.* — popup;  common.css
 │   └── icons/           SVG + PNG 16–128
 ├── manifests/           firefox.json (Manifest V2), chromium.json (Manifest V3)
-├── docs/                README.md, WIKI.md, COMPATIBILITY.md
-├── tests/               detectors-demo.js — прогон детекторов на примерах (node tests/detectors-demo.js)
-├── build.sh             собирает dist/firefox, dist/chromium и zip-архивы
+├── docs/                README.md, WIKI.md, COMPATIBILITY.md (in Russian)
+├── demo/                animated demos (HTML)
+├── screenshots/         screenshots of the settings and dialogs
+├── tests/               detectors-demo.js — runs the detectors on examples (node tests/detectors-demo.js)
+├── build.sh             builds dist/firefox, dist/chromium and zip archives
+├── README.md            this guide (English);  README_RU.md — Russian version
 └── VERSION
 ```
 
-Сборка: `./build.sh` (нужны bash и zip). Версия берётся из `VERSION`.
+Build: `./build.sh` (requires bash and zip). The version is taken from `VERSION`.
 
-Хранилище: `storage.local.settings` (настройки), `storage.local.phraseMemory` и `storage.local.excludeMemory` (`{version, groups:[{salt, items:[{h, n, t}]}]}`),
-`storage.session["map:<tabId>"]` (таблица замен вкладки).
+Storage: `storage.local.settings` (settings), `storage.local.phraseMemory` and `storage.local.excludeMemory` (`{version, groups:[{salt, items:[{h, n, t}]}]}`),
+`storage.session["map:<tabId>"]` (the tab's replacement table).
 
-Как проверялось: node-прогон детекторов (позитивные и негативные примеры), `web-ext lint`, автотесты в настоящем Firefox 162
-(selenium + geckodriver) и Chrome for Testing 158 (playwright) на тестовой странице с textarea, contenteditable и редактором ProseMirror:
-вставка через буфер обмена, окно, ручное скрытие двойным щелчком, проверка перед отправкой, «Отправить как есть», режим
-вымышленных значений, хэши после перезагрузки, всплывающее окно и настройки. Edge и Яндекс Браузер не проверялись.
+How it was tested: a node run of the detectors (positive and negative examples), `web-ext lint`, automated tests in real Firefox 162
+(selenium + geckodriver) and Chrome for Testing 158 (playwright) on a test page with a textarea, contenteditable and a ProseMirror editor:
+clipboard paste, the dialog, manual hiding by double-click, check before sending, "Send as is", fictitious values mode,
+hashes after a reload, the popup and the settings. Edge and Yandex Browser were not tested.
 
-## 9. История версий
+## 9. Version history
 
-| Версия | Что нового |
+| Version | What's new |
 |---|---|
-| 1.4.4 | СНИЛС с проверкой контрольного числа (вкладка Russian (RU)); на вкладке Russian (RU) категория называется «ИНН» без «СТИР»; из примера в «Проверке» убран pod_name |
-| 1.4.3 | Зелёный значок 🛡️ у поля сразу при вводе, даже без находок; по щелчку — окно для ручного выбора слов |
-| 1.4.2 | Исключение найденного щелчком (с запоминанием хэшей) вместо галочки «запомнить» для «как есть»; галочка «Маскировать все даты» в любом формате; вкладки стран Uzbekistan (RU/UZ), Russian (RU), USA (EN) с отдельными правилами; правила США (SSN/EIN, телефоны, адреса, Driver's License, имена); интерфейс RU/EN/UZ |
-| 1.4.1 | Даты рождения и выдачи документов (по контексту), вымышленные даты в том же формате |
-| 1.4.0 | Сборка для Chrome/Chromium/Edge/Яндекс Браузера (Manifest V3), общий код, документация WIKI/README/COMPATIBILITY |
-| 1.3.0 | Запоминание вручную скрытых фраз в виде хэшей, экспорт/импорт/очистка; подсказки (i) в настройках |
-| 1.2.1 | Шаблоны `ключ=<mask>`; в регулярках маскируются группы |
-| 1.2.0 | Ручное скрытие двойным щелчком; пароли, логины, токены, ключи |
-| 1.1.0 | Режим вымышленных значений; «как есть» во всех окнах; метки больше не ловятся повторно |
-| 1.0.1 | Исправлена загрузка в Firefox; любые домены (test.uz) |
-| 1.0.0 | Первая версия |
+| 1.4.4 | SNILS with check-digit validation (Russian (RU) tab); on the Russian (RU) tab the category is called "INN" without "STIR"; pod_name removed from the "Test" sample |
+| 1.4.3 | Green 🛡️ badge next to the field right while typing, even with no findings; clicking it opens a dialog for choosing words manually |
+| 1.4.2 | Excluding findings with a click (remembered as hashes) instead of the "remember" checkbox for "as is"; "Mask all dates" checkbox for any format; country tabs Uzbekistan (RU/UZ), Russian (RU), USA (EN) with separate rules; US rules (SSN/EIN, phones, addresses, Driver's License, names); RU/EN/UZ interface |
+| 1.4.1 | Dates of birth and document issue (by context), fictitious dates in the same format |
+| 1.4.0 | Build for Chrome/Chromium/Edge/Yandex Browser (Manifest V3), shared code, WIKI/README/COMPATIBILITY docs |
+| 1.3.0 | Manually hidden phrases remembered as hashes, export/import/clear; (i) tips in the settings |
+| 1.2.1 | `key=<mask>` templates; groups in regular expressions are masked |
+| 1.2.0 | Manual hiding by double-click; passwords, logins, tokens, keys |
+| 1.1.0 | Fictitious values mode; "as is" in all dialogs; tags are no longer detected again |
+| 1.0.1 | Fixed loading in Firefox; any domains (test.uz) |
+| 1.0.0 | First version |

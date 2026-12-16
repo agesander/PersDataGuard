@@ -250,8 +250,7 @@ PersDataGuard/
 │   ├── options.*        страница настроек;  popup.* — всплывающее окно;  common.css
 │   └── icons/           SVG + PNG 16–128
 ├── manifests/           firefox.json (Manifest V2), chromium.json (Manifest V3)
-├── docs/                README.md, WIKI.md, COMPATIBILITY.md
-├── demo/                анимированные демо (HTML)
+├── docs/                README.md, WIKI.md, COMPATIBILITY.md; demo/ — анимированные демо (HTML, GitHub Pages)
 ├── screenshots/         скриншоты настроек и окон
 ├── tests/               detectors-demo.js — прогон детекторов на примерах (node tests/detectors-demo.js)
 ├── build.sh             собирает dist/firefox, dist/chromium и zip-архивы

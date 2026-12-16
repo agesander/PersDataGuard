@@ -18,6 +18,16 @@ Short guide (in Russian): [docs/WIKI.md](docs/WIKI.md). Browser versions (in Rus
 
 ---
 
+## Demo
+
+Animated demos (open in a browser):
+
+* [Paste, warning dialog and masking](https://agesander.github.io/PersDataGuard/demo/persdata-guard-demo.html) — [source](docs/demo/persdata-guard-demo.html)
+* [The 🛡️ badge while typing manually](https://agesander.github.io/PersDataGuard/demo/persdata-guard-typing-demo.html) — [source](docs/demo/persdata-guard-typing-demo.html)
+* [Settings: language, all dates, country tabs](https://agesander.github.io/PersDataGuard/demo/persdata-guard-settings-demo.html) — [source](docs/demo/persdata-guard-settings-demo.html)
+
+---
+
 ## 1. Installation
 
 **Download the ready-made builds:** [latest release](https://github.com/agesander/PersDataGuard/releases/latest) — `persdata-guard-<version>-firefox.xpi` / `-firefox.zip` for Firefox, `persdata-guard-<version>-chromium.zip` for Chrome, Edge and Yandex Browser.
@@ -256,8 +266,7 @@ PersDataGuard/
 │   ├── options.*        settings page;  popup.* — popup;  common.css
 │   └── icons/           SVG + PNG 16–128
 ├── manifests/           firefox.json (Manifest V2), chromium.json (Manifest V3)
-├── docs/                README.md, WIKI.md, COMPATIBILITY.md (in Russian)
-├── demo/                animated demos (HTML)
+├── docs/                README.md, WIKI.md, COMPATIBILITY.md (in Russian); demo/ — animated demos (HTML, GitHub Pages)
 ├── screenshots/         screenshots of the settings and dialogs
 ├── tests/               detectors-demo.js — runs the detectors on examples (node tests/detectors-demo.js)
 ├── build.sh             builds dist/firefox, dist/chromium and zip archives

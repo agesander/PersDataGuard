@@ -18,6 +18,16 @@
 
 ---
 
+## Демо
+
+Анимированные демонстрации (открываются в браузере):
+
+* [Вставка, окно предупреждения и маскировка](https://agesander.github.io/PersDataGuard/demo/persdata-guard-demo.html) — [исходник](docs/demo/persdata-guard-demo.html)
+* [Значок 🛡️ при ручном вводе](https://agesander.github.io/PersDataGuard/demo/persdata-guard-typing-demo.html) — [исходник](docs/demo/persdata-guard-typing-demo.html)
+* [Настройки: язык, все даты, вкладки стран](https://agesander.github.io/PersDataGuard/demo/persdata-guard-settings-demo.html) — [исходник](docs/demo/persdata-guard-settings-demo.html)
+
+---
+
 ## 1. Установка
 
 **Скачать готовые сборки:** [последний релиз](https://github.com/agesander/PersDataGuard/releases/latest) — `persdata-guard-<версия>-firefox.xpi` / `-firefox.zip` для Firefox, `persdata-guard-<версия>-chromium.zip` для Chrome, Edge и Яндекс Браузера.
@@ -254,8 +264,7 @@ PersDataGuard/
 │   ├── options.*        страница настроек;  popup.* — всплывающее окно;  common.css
 │   └── icons/           SVG + PNG 16–128
 ├── manifests/           firefox.json (Manifest V2), chromium.json (Manifest V3)
-├── docs/                README.md, WIKI.md, COMPATIBILITY.md
-├── demo/                анимированные демо (HTML)
+├── docs/                README.md, WIKI.md, COMPATIBILITY.md; demo/ — анимированные демо (HTML, GitHub Pages)
 ├── screenshots/         скриншоты настроек и окон
 ├── tests/               detectors-demo.js — прогон детекторов на примерах (node tests/detectors-demo.js)
 ├── build.sh             собирает dist/firefox, dist/chromium и zip-архивы

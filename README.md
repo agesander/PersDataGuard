@@ -289,3 +289,9 @@ hashes after a reload, the popup and the settings. Edge and Yandex Browser were 
 | 1.1.0 | Fictitious values mode; "as is" in all dialogs; tags are no longer detected again |
 | 1.0.1 | Fixed loading in Firefox; any domains (test.uz) |
 | 1.0.0 | First version |
+
+---
+
+## License
+
+[MIT](LICENSE) © Alexander ([agesander](https://github.com/agesander)). Anyone may use, copy, modify and distribute the extension, including commercially, as long as the copyright notice (authorship) is kept.

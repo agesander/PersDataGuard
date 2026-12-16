@@ -20,6 +20,8 @@
 
 ## 1. Установка
 
+**Скачать готовые сборки:** [последний релиз](https://github.com/agesander/PersDataGuard/releases/latest) — `persdata-guard-<версия>-firefox.xpi` / `-firefox.zip` для Firefox, `persdata-guard-<версия>-chromium.zip` для Chrome, Edge и Яндекс Браузера.
+
 | Браузер | Сборка | Шаги |
 |---|---|---|
 | Firefox 115+ | `…-firefox.zip` / `.xpi` или `dist/firefox` | `about:debugging#/runtime/this-firefox` → «Загрузить временное дополнение…» → `manifest.json` |

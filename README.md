@@ -20,6 +20,8 @@ Short guide (in Russian): [docs/WIKI.md](docs/WIKI.md). Browser versions (in Rus
 
 ## 1. Installation
 
+**Download the ready-made builds:** [latest release](https://github.com/agesander/PersDataGuard/releases/latest) — `persdata-guard-<version>-firefox.xpi` / `-firefox.zip` for Firefox, `persdata-guard-<version>-chromium.zip` for Chrome, Edge and Yandex Browser.
+
 | Browser | Build | Steps |
 |---|---|---|
 | Firefox 115+ | `…-firefox.zip` / `.xpi` or `dist/firefox` | `about:debugging#/runtime/this-firefox` → "Load Temporary Add-on…" → `manifest.json` |

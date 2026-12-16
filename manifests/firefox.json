@@ -1,0 +1,14 @@
+{
+  "manifest_version": 2,
+  "name": "PersData Guard — защита персональных данных",
+  "short_name": "PersData Guard",
+  "version": "__VERSION__",
+  "description": "Находит ФИО, телефоны, email, паспорта, карты, ИНН, ПИНФЛ, адреса, IP, серверы, домены, проекты, организации, пароли и токены в тексте перед вставкой и отправкой (например, в AI-чаты) и маскирует их.",
+  "browser_specific_settings": { "gecko": { "id": "persdata-guard@local", "strict_min_version": "115.0" } },
+  "icons": { "48": "icons/icon.svg", "96": "icons/icon.svg" },
+  "permissions": ["storage", "<all_urls>"],
+  "background": { "scripts": ["compat.js", "detectors.js", "background.js"], "persistent": false },
+  "content_scripts": [{ "matches": ["<all_urls>"], "js": ["compat.js", "i18n.js", "detectors.js", "content.js"], "run_at": "document_idle", "all_frames": true }],
+  "browser_action": { "default_title": "PersData Guard", "default_popup": "popup.html", "default_icon": "icons/icon.svg" },
+  "options_ui": { "page": "options.html", "open_in_tab": true }
+}

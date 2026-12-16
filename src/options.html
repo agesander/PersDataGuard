@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>PersData Guard</title>
+<link rel="stylesheet" href="common.css">
+<style>
+ body { max-width: 980px; margin: 0 auto; padding: 24px 20px 60px; }
+ header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; } header img { width: 40px; }
+ header .lang { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+ .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--bd); margin-top: 8px; flex-wrap: wrap; }
+ .tabs button { border: 1px solid transparent; border-bottom: none; border-radius: 8px 8px 0 0; padding: 8px 14px; background: transparent; margin-bottom: -1px; color: var(--mut); }
+ .tabs button.on { border-color: var(--bd); background: #fff; color: var(--fg); font-weight: 600; }
+ .tabs button .off { color: #b91c1c; margin-left: 4px; font-size: 11px; }
+ .pane { display: none; } .pane.on { display: block; }
+ .card { border: 1px solid var(--bd); border-radius: 12px; padding: 16px 18px; margin: 14px 0; }
+ .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 6px 16px; }
+ .rgrid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 10px; }
+ .rgrid label { display: flex; gap: 8px; align-items: baseline; } .rgrid .ex { color: var(--mut); font: 12.5px ui-monospace, Consolas, monospace; }
+ .lists { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 18px; }
+ .lists label, .field label { display: block; font-weight: 600; margin-bottom: 4px; }
+ .lists textarea { height: 110px; }
+ .field { margin: 10px 0; }
+ .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 6px 0; }
+ .bar { position: sticky; bottom: 0; background: inherit; padding: 10px 0; display: flex; gap: 8px; align-items: center; border-top: 1px solid var(--bd); }
+ #perm { background: #fef3c7; border-color: #fcd34d; color: #78350f; display: none; }
+ #tIn { height: 130px; } #tOut { white-space: pre-wrap; word-break: break-word; background: var(--bg); border-radius: 8px; padding: 8px 10px; min-height: 40px; font: 13px/1.5 ui-monospace, Consolas, monospace; }
+ #errs { color: #b91c1c; }
+ .info { display: inline-flex; align-items: center; justify-content: center; width: 17px; height: 17px; border-radius: 50%; background: #e0e7ff; color: #3730a3;
+         font: 600 11px/1 Georgia, serif; font-style: italic; cursor: help; position: relative; margin-left: 4px; vertical-align: 1px; }
+ .info .tip { display: none; position: absolute; left: 22px; top: -6px; z-index: 10; width: 380px; background: #0f172a; color: #f1f5f9; border-radius: 8px;
+         padding: 10px 12px; font: 400 12.5px/1.5 system-ui, sans-serif; font-style: normal; box-shadow: 0 8px 24px rgba(0,0,0,.3); white-space: normal; }
+ .info .tip code { font: 12px ui-monospace, Consolas, monospace; background: #1e293b; color: #fde68a; padding: 0 4px; border-radius: 4px; }
+ .info:hover .tip, .info:focus .tip { display: block; }
+ .lists > div:nth-child(even) .info .tip { left: auto; right: 22px; }
+ .cnt { font-weight: 600; }
+ @media (max-width: 700px) { .lists { grid-template-columns: 1fr; } }
+ @media (prefers-color-scheme: dark) { .tabs button.on { background: #0f172a; } }
+</style></head>
+<body>
+<header><img src="icons/icon-128.png" alt=""><div><h1>PersData Guard</h1><div class="muted" data-i18n="opt.subtitle"></div></div>
+  <label class="lang"><span data-i18n="opt.lang"></span> <select id="uiLang"></select></label></header>
+
+<div class="card" id="perm">
+  <b data-i18n="opt.permTitle"></b> <span data-i18n="opt.permText"></span>
+  <div class="row"><button class="pri" id="grant" data-i18n="opt.permBtn"></button></div>
+</div>
+
+<nav class="tabs" id="tabs"><button data-tab="general" class="on" data-i18n="opt.tabGeneral"></button></nav>
+
+<section class="pane on" id="pane-general">
+<div class="card">
+  <h2 data-i18n="opt.behavior"></h2>
+  <div class="row"><label><input type="checkbox" id="enabled"> <span data-i18n="opt.enabled"></span></label></div>
+  <div class="row"><span data-i18n="opt.pasteMode"></span>
+    <select id="pasteMode">
+      <option value="ask" data-i18n="opt.pm.ask"></option>
+      <option value="mask" data-i18n="opt.pm.mask"></option>
+      <option value="block" data-i18n="opt.pm.block"></option>
+      <option value="off" data-i18n="opt.pm.off"></option>
+    </select></div>
+  <div class="row"><span data-i18n="opt.replace"></span>
+    <select id="replaceMode">
+      <option value="tags" data-i18n="opt.rm.tags"></option>
+      <option value="fake" data-i18n="opt.rm.fake"></option>
+    </select></div>
+  <div class="muted" data-i18n="opt.replaceNote"></div>
+  <div class="row"><span data-i18n="opt.sendCheck"></span>
+    <select id="sendCheck">
+      <option value="ai" data-i18n="opt.sc.ai"></option>
+      <option value="all" data-i18n="opt.sc.all"></option>
+      <option value="off" data-i18n="opt.sc.off"></option>
+    </select></div>
+  <div class="row"><label><input type="checkbox" id="showBadge"> <span data-i18n="opt.badge"></span></label></div>
+  <div class="lists">
+    <div><label for="aiSites" data-i18n="opt.aiSites"></label><textarea id="aiSites"></textarea></div>
+    <div><label for="disabledSites" data-i18n="opt.disabledSites"></label><textarea id="disabledSites"></textarea></div>
+  </div>
+</div>
+
+<div class="card">
+  <h2 data-i18n="opt.what"></h2>
+  <div class="grid" id="cats"></div>
+  <div class="row" style="margin-top:10px"><label><input type="checkbox" id="allDates"> <span data-i18n-html="opt.allDates"></span></label></div>
+  <div class="muted" data-i18n="opt.whatNote"></div>
+</div>
+
+<div class="card">
+  <h2 data-i18n="opt.lists"></h2>
+  <div class="muted" data-i18n-html="opt.listsNote"></div>
+  <div class="lists" style="margin-top:10px">
+    <div><label for="l_projects"><span data-i18n="opt.l.projects"></span><span class="info" tabindex="0">i<span class="tip" data-i18n-html="tip.projects"></span></span></label><textarea id="l_projects" placeholder="Феникс&#10;Project Atlas"></textarea></div>
+    <div><label for="l_orgs" data-i18n="opt.l.orgs"></label><textarea id="l_orgs" placeholder="Рога и копыта&#10;Uztelecom"></textarea></div>
+    <div><label for="l_servers"><span data-i18n="opt.l.servers"></span><span class="info" tabindex="0">i<span class="tip" data-i18n-html="tip.servers"></span></span></label><textarea id="l_servers" placeholder="zabbix-srv01&#10;srv-1c-*"></textarea></div>
+    <div><label for="l_domains"><span data-i18n="opt.l.domains"></span><span class="info" tabindex="0">i<span class="tip" data-i18n-html="tip.domains"></span></span></label><textarea id="l_domains" placeholder="mycompany.uz&#10;corp.example.ru"></textarea></div>
+    <div><label for="l_custom"><span data-i18n="opt.l.custom"></span><span class="info" tabindex="0">i<span class="tip" data-i18n-html="tip.custom"></span></span></label><textarea id="l_custom" placeholder="кодовое имя&#10;pod_name=&lt;mask&gt;&#10;namespace: &lt;mask&gt;"></textarea></div>
+    <div><label for="customRegex"><span data-i18n="opt.l.regex"></span><span class="info" tabindex="0">i<span class="tip" data-i18n-html="tip.regex"></span></span></label><textarea id="customRegex" placeholder="\bCONTRACT-\d{4,}\b&#10;pod_name=(\S+)"></textarea><div id="errs"></div></div>
+    <div><label for="allowlist"><span data-i18n="opt.l.allow"></span><span class="info" tabindex="0">i<span class="tip" data-i18n-html="tip.allow"></span></span></label><textarea id="allowlist" placeholder="127.0.0.1&#10;support@example.com"></textarea></div>
+    <div><label for="serverKeywords"><span data-i18n="opt.l.serverKw"></span><span class="info" tabindex="0">i<span class="tip" data-i18n-html="tip.serverKw"></span></span></label><textarea id="serverKeywords"></textarea></div>
+  </div>
+  <div class="field">
+    <label for="internalTlds" data-i18n="opt.l.tlds"></label>
+    <input type="text" id="internalTlds">
+  </div>
+  <div class="row"><label><input type="checkbox" id="detectAllDomains"> <span data-i18n-html="opt.allDomains"></span></label></div>
+  <div class="field"><label for="domainAllowlist" data-i18n="opt.l.domAllow"></label><textarea id="domainAllowlist" style="height:70px"></textarea></div>
+</div>
+
+<div class="card" id="memCard-phraseMemory">
+  <h2><span data-i18n="opt.mem"></span><span class="info" tabindex="0">i<span class="tip" data-i18n-html="tip.mem"></span></span></h2>
+</div>
+<div class="card" id="memCard-excludeMemory">
+  <h2><span data-i18n="opt.excl"></span><span class="info" tabindex="0">i<span class="tip" data-i18n-html="tip.excl"></span></span></h2>
+</div>
+
+<div class="card">
+  <h2 data-i18n="opt.backup"></h2>
+  <div class="row"><button id="export" data-i18n="opt.export"></button><button id="importBtn" type="button" data-i18n="opt.import"></button><input type="file" id="importFile" accept=".json,application/json" hidden><button id="reset" data-i18n="opt.reset"></button></div>
+</div>
+</section>
+
+<div id="regionPanes"></div>
+
+<div class="card">
+  <h2 data-i18n="opt.test"></h2>
+  <div class="muted" data-i18n="opt.testNote"></div>
+  <textarea id="tIn" style="margin-top:8px">Иванов Иван Иванович, тел. +7 (912) 345-67-89, +998 90 123 45 67, ivan@mycompany.uz
+Паспорт 45 12 345678, AA1234567, карта 4111 1111 1111 1111, ИНН 7707083893, ПИНФЛ 31507851234567
+Сервер zabbix-srv01 (10.0.12.5), srv-db-02.corp.local, ООО «Ромашка», проект «Феникс»
+г. Ташкент, ул. Навои, д. 5, кв. 12 — https://yandex.ru/maps/-/CDabc123
+login: peter password:1231qwer, СНИЛС 112-233-445 95
+дата рождения 15.03.1985, паспорт выдан 12.04.2010, DOB: 1985-03-15
+John Smith, SSN 123-45-6789, (212) 555-1234, 1600 Pennsylvania Ave NW, Washington, DC 20500</textarea>
+  <div class="row"><button id="test" data-i18n="opt.testBtn"></button><span id="tCount" class="muted"></span></div>
+  <div id="tOut"></div>
+</div>
+
+<div class="bar"><button class="pri" id="save" data-i18n="opt.save"></button><span id="status" class="muted"></span></div>
+
+<script src="compat.js"></script>
+<script src="i18n.js"></script>
+<script src="detectors.js"></script>
+<script src="options.js"></script>
+</body></html>

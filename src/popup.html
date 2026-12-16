@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>PersData Guard</title>
+<link rel="stylesheet" href="common.css">
+<style>
+ body { width: 400px; padding: 12px 14px; }
+ header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+ header img { width: 26px; } header h1 { font-size: 16px; flex: 1; }
+ .row { display: flex; align-items: center; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--bd); }
+ section { margin-top: 12px; }
+ .map { max-height: 180px; overflow: auto; border: 1px solid var(--bd); border-radius: 8px; }
+ .actions { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+ textarea { height: 70px; }
+ .state { font-weight: 600; } .on { color: var(--g); } .off { color: #b91c1c; }
+</style></head>
+<body>
+<header><img src="icons/icon-128.png" alt=""><h1>PersData Guard</h1><button id="opts" data-i18n="pop.settings"></button></header>
+<div class="row"><span data-i18n="pop.lang"></span><select id="uiLang"></select></div>
+<div class="row"><label for="gEnabled" data-i18n="pop.enabled"></label><input type="checkbox" id="gEnabled"></div>
+<div class="row"><label for="siteEnabled"><span data-i18n="pop.site"></span> <span id="host" class="mono"></span></label><input type="checkbox" id="siteEnabled"></div>
+<div class="row"><span data-i18n="pop.pasteMode"></span>
+  <select id="pasteMode">
+    <option value="ask" data-i18n="pm.ask"></option><option value="mask" data-i18n="pm.mask"></option>
+    <option value="block" data-i18n="pm.block"></option><option value="off" data-i18n="pm.off"></option>
+  </select></div>
+<div class="row"><span data-i18n="pop.replace"></span>
+  <select id="replaceMode"><option value="tags" data-i18n="rm.tags"></option><option value="fake" data-i18n="rm.fake"></option></select></div>
+<section>
+  <h2><span data-i18n="pop.map"></span> <span id="cnt" class="muted"></span></h2>
+  <div class="map"><table><tbody id="map"></tbody></table></div>
+  <div class="actions"><button id="copyMap" data-i18n="pop.copy"></button><button id="clearMap" data-i18n="pop.clear"></button></div>
+</section>
+<section>
+  <h2 data-i18n="pop.unmaskTitle"></h2>
+  <div class="muted" data-i18n="pop.unmaskHelp"></div>
+  <textarea id="answer" data-i18n-ph="pop.unmaskPh"></textarea>
+  <div class="actions"><button id="unmask" class="pri" data-i18n="pop.unmask"></button></div>
+</section>
+<script src="compat.js"></script>
+<script src="i18n.js"></script>
+<script src="detectors.js"></script>
+<script src="popup.js"></script>
+</body></html>

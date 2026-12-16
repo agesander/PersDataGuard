@@ -1,0 +1,19 @@
+:root { --g:#16a34a; --gd:#15803d; --bd:#e2e8f0; --mut:#64748b; --bg:#f8fafc; --fg:#0f172a; --warn:#b45309; }
+* { box-sizing: border-box; }
+body { font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--fg); background: #fff; margin: 0; }
+h1 { font-size: 20px; margin: 0; } h2 { font-size: 15px; margin: 0 0 8px; }
+button { border: 1px solid #cbd5e1; background: #fff; border-radius: 8px; padding: 6px 12px; cursor: pointer; font: inherit; color: inherit; }
+button:hover { background: var(--bg); }
+button.pri { background: var(--g); border-color: var(--g); color: #fff; } button.pri:hover { background: var(--gd); }
+textarea, input[type=text], select { font: 13px/1.4 ui-monospace, Consolas, monospace; border: 1px solid #cbd5e1; border-radius: 8px; padding: 6px 8px; width: 100%; color: inherit; background: #fff; }
+select { font-family: inherit; font-size: 14px; width: auto; }
+label { cursor: pointer; }
+.muted { color: var(--mut); font-size: 12.5px; }
+.mono { font-family: ui-monospace, Consolas, monospace; }
+table { border-collapse: collapse; width: 100%; } td, th { border-bottom: 1px solid var(--bd); padding: 4px 6px; text-align: left; vertical-align: top; font-size: 12.5px; }
+mark { border-radius: 4px; padding: 0 2px; background: #fde68a; }
+@media (prefers-color-scheme: dark) {
+  :root { --bd:#334155; --mut:#94a3b8; --bg:#1e293b; --fg:#e2e8f0; }
+  body, button, textarea, input[type=text], select { background: #0f172a; color: var(--fg); border-color: #334155; }
+  mark { background: #a16207; color: #fff; }
+}

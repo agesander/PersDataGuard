@@ -43,3 +43,36 @@ browser.runtime.onMessage.addListener((msg, sender, sendResponse) => {
 });
 
 browser.tabs.onRemoved.addListener(tabId => { browser.storage.session.remove(key(tabId)).catch(() => {}); });
+
+// ---------- серая иконка, когда защита выключена (везде или на сайте вкладки) ----------
+const ICON_ON = { 16: 'icons/icon-16.png', 32: 'icons/icon-32.png', 48: 'icons/icon-48.png' };
+const ICON_OFF = { 16: 'icons/icon-off-16.png', 32: 'icons/icon-off-32.png', 48: 'icons/icon-off-48.png' };
+function siteOff(s, url) {
+  let h = '';
+  try { h = new URL(url).hostname.toLowerCase(); } catch (e) { return false; }
+  return !!h && (s.disabledSites || []).some(d => {
+    d = String(d).toLowerCase().trim().replace(/^\*\./, '');
+    return d && (h === d || h.endsWith('.' + d));
+  });
+}
+async function settingsNow() { return PDGuard.mergeSettings((await browser.storage.local.get('settings')).settings); }
+function paintTab(s, tab) {
+  if (!tab || tab.id == null || tab.id < 0) return;
+  const off = !s.enabled || siteOff(s, tab.url || '');
+  action.setIcon({ tabId: tab.id, path: off ? ICON_OFF : ICON_ON }).catch(() => {});
+}
+async function refreshIcons() {
+  const s = await settingsNow();
+  action.setIcon({ path: s.enabled ? ICON_ON : ICON_OFF }).catch(() => {});
+  const tabs = await browser.tabs.query({}).catch(() => []);
+  tabs.forEach(t => paintTab(s, t));
+}
+browser.storage.onChanged.addListener((ch, area) => { if (area === 'local' && ch.settings) refreshIcons(); });
+browser.tabs.onUpdated.addListener((tabId, info, tab) => {
+  if (info.url || info.status === 'loading' || info.status === 'complete') settingsNow().then(s => paintTab(s, tab));
+});
+browser.tabs.onActivated.addListener(({ tabId }) => {
+  browser.tabs.get(tabId).then(tab => settingsNow().then(s => paintTab(s, tab))).catch(() => {});
+});
+if (browser.runtime.onStartup) browser.runtime.onStartup.addListener(refreshIcons);
+refreshIcons();

@@ -136,8 +136,8 @@ The same value on a tab always gets the same replacement. Replacements that were
 
 ## 5. Popup (toolbar button)
 
-* **Language** — interface language (Auto / Русский / English / Oʻzbekcha).
-* **Protection on** — global switch.
+* **🌐 Language** — interface language (Auto / Русский / English / Oʻzbekcha).
+* **Protection on** — global switch. When protection is off (everywhere or on the current site), the toolbar icon turns grey.
 * **On this site** — turn it off for the current domain (it is added to "Sites where protection is off").
 * **Paste mode** and **Replace with**.
 * **Replacement table for this tab:** tag → original value, "Copy table" and "Clear" buttons.
@@ -277,6 +277,7 @@ hashes after a reload, the popup and the settings. Edge and Yandex Browser were 
 
 | Version | What's new |
 |---|---|
+| 1.4.5 | 🌐 icon next to the language selector; the toolbar icon turns grey when protection is off (globally or on the site) |
 | 1.4.4 | SNILS with check-digit validation (Russian (RU) tab); on the Russian (RU) tab the category is called "INN" without "STIR"; pod_name removed from the "Test" sample |
 | 1.4.3 | Green 🛡️ badge next to the field right while typing, even with no findings; clicking it opens a dialog for choosing words manually |
 | 1.4.2 | Excluding findings with a click (remembered as hashes) instead of the "remember" checkbox for "as is"; "Mask all dates" checkbox for any format; country tabs Uzbekistan (RU/UZ), Russian (RU), USA (EN) with separate rules; US rules (SSN/EIN, phones, addresses, Driver's License, names); RU/EN/UZ interface |

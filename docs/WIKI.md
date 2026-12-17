@@ -1,50 +1,54 @@
-# PersData Guard: краткое руководство
+# PersData Guard: quick guide
 
-PersData Guard скрывает персональные и служебные данные (ФИО, телефоны, паспорта, даты рождения и выдачи документов, карты, IP, серверы, пароли, токены и т. п.)
-перед тем, как вы вставите или отправите текст, например в ChatGPT, Claude или другой AI-чат. Всё работает локально, в браузере.
+*Русский: [WIKI_RU.md](WIKI_RU.md) · Oʻzbekcha: [WIKI_UZ.md](WIKI_UZ.md)*
 
-## Установка (1 минута)
+PersData Guard hides personal and internal data (names, phone numbers, passports, dates of birth and document issue dates, cards, IPs, servers, passwords, tokens, etc.)
+before you paste or send text, for example to ChatGPT, Claude or another AI chat. Everything runs locally in the browser.
+Protection is on only for the sites in the **"Protected sites and AI chats"** list (popular AI chats are there by default).
 
-| Браузер | Что открыть | Что выбрать |
+## Installation (1 minute)
+
+| Browser | Open | Choose |
 |---|---|---|
-| Firefox | `about:debugging#/runtime/this-firefox` | «Загрузить временное дополнение…» → `dist/firefox/manifest.json` |
-| Chrome / Chromium | `chrome://extensions` | включить «Режим разработчика» → «Загрузить распакованное» → папка `dist/chromium` |
-| Edge | `edge://extensions` | «Режим разработчика» → «Загрузить распакованное» → папка `dist/chromium` |
-| Яндекс Браузер | `browser://extensions` | «Режим разработчика» → «Загрузить распакованное» → папка `dist/chromium` |
+| Firefox | `about:debugging#/runtime/this-firefox` | "Load Temporary Add-on…" → `dist/firefox/manifest.json` |
+| Chrome / Chromium | `chrome://extensions` | turn on "Developer mode" → "Load unpacked" → folder `dist/chromium` |
+| Edge | `edge://extensions` | "Developer mode" → "Load unpacked" → folder `dist/chromium` |
+| Yandex Browser | `browser://extensions` | "Developer mode" → "Load unpacked" → folder `dist/chromium` |
 
-После установки **обновите открытые вкладки** (F5).
-В Firefox временное дополнение исчезает после перезапуска браузера, постоянная установка описана в README.
+After installing, **reload the open tabs** (F5).
+In Firefox a temporary add-on disappears after a browser restart; permanent installation is described in the README.
 
-## Как пользоваться
+## How to use
 
-1. **Вставили текст** (Ctrl+V) → если в нём есть персданные, появится окно:
-   * жёлтым выделено найденное, ниже показано, как будет выглядеть результат;
-   * **двойной щелчок по слову** скрывает его; для фразы протяните по ней мышью и дважды щёлкните;
-   * **один щелчок по жёлтому** (или ✕ в списке) — не скрывать это значение; ↺ возвращает;
-   * **Enter** = «Вставить замаскированным», также есть «Вставить как есть» и «Отмена».
-2. **Нажали Enter / «Отправить»** в AI-чате → текст проверяется ещё раз: «Замаскировать», «Отправить как есть» или «Вернуться».
-3. Значок у поля ввода появляется сразу при вводе: **зелёный 🛡️** — ничего не найдено, **оранжевый 🛡️ N** — N находок. Щелчок открывает окно: там можно дважды щёлкнуть имя, фамилию или другое слово, которое не распознано, и нажать «Замаскировать в поле».
+1. **You pasted text** (Ctrl+V) → if it contains personal data, a dialog appears:
+   * findings are highlighted in yellow, and the result is shown below;
+   * **double-click a word** to hide it; for a phrase, drag over it and double-click;
+   * **a single click on a yellow item** (or ✕ in the list) keeps that value visible; ↺ undoes it;
+   * **Enter** = "Paste masked"; there are also "Paste as is" and "Cancel".
+2. **You pressed Enter / "Send"** in an AI chat → the text is checked again: "Mask", "Send as is" or "Go back".
+3. The badge next to the input field appears as you type: **green 🛡️** means nothing was found, **orange 🛡️ N** means N findings. Clicking it opens a dialog where you can double-click a name or any other word that was not recognized and press "Mask in the field".
 
-## Кнопка расширения на панели
+## Toolbar button
 
-* вкл/выкл защиту везде или на текущем сайте;
-* режим вставки (спрашивать / маскировать сразу / блокировать / не проверять);
-* **чем заменять:** метками `[PHONE_1]` или вымышленными значениями (`test.uz` → `kofu.uz`);
-* **таблица замен** и **«Вернуть данные в ответ»**: вставьте ответ ИИ, и метки заменятся исходными значениями.
+* turn protection on/off everywhere; the **"On this site"** checkbox adds the current site to "Protected sites and AI chats" or removes it;
+* paste mode (ask / mask right away / block / don't check);
+* **replace with:** tags `[PHONE_1]` or fictitious values (`acme.com` → `kofu.com`);
+* **replacement table** and **"Put data back into a reply"**: paste the AI's reply and the tags are replaced with the original values.
 
-## Частые задачи
+## Common tasks
 
-| Нужно | Как |
+| Need | How |
 |---|---|
-| Всегда скрывать название проекта, сервера, компании | Настройки → «Свои списки» → нужное поле, по одному на строку; `*` означает любые символы |
-| Скрыть только значение после ключа (`pod_name=loki-logs-6shz4`) | «Прочие слова, фразы и шаблоны» → `pod_name=<mask>` |
-| Своё правило регуляркой | «Свои регулярные выражения» → `pod_name=(\S+)`: скрывается только часть в скобках |
-| Перестать ловить конкретное значение | в окне щёлкните по нему (галочка «Запомнить исключения» сохранит хэш) или впишите в «Исключения» |
-| Скрывать вообще все даты | Настройки → «Общие» → «Что искать» → «Маскировать все даты» |
-| Правила для страны (Узб, РФ, США) | Настройки → вкладки Uzbekistan (RU), Uzbekistan (UZ), Russian (RU), USA (EN) |
-| Сменить язык интерфейса | список «Язык интерфейса» в настройках справа вверху или «Язык» во всплывающем окне: RU / EN / UZ |
-| Запомнить слово, не храня его текст | скройте его двойным щелчком с галочкой «Запомнить»: сохранится только хэш |
-| Перенести настройки на другой ПК | Настройки → «Экспорт в JSON» / «Импорт», хэши → «Выгрузить в файл» / «Загрузить из файла» |
+| Always hide a project, server or company name | Settings → "Own lists" → the matching field, one per line; `*` means any characters |
+| Hide only the value after a key (`pod_name=loki-logs-6shz4`) | "Other words, phrases and templates" → `pod_name=<mask>` |
+| Your own regex rule | "Own regular expressions" → `pod_name=(\S+)`: only the part in brackets is hidden |
+| Stop catching a specific value | click it in the dialog (the "Remember exclusions" checkbox saves its hash) or add it to "Exclusions (never mask)" |
+| Protect one more site | the "On this site" checkbox in the popup, or Settings → "Protected sites and AI chats" |
+| Hide all dates | Settings → "General" → "What to look for" → "Mask all dates" |
+| Country rules (Uzb, Russia, USA) | Settings → tabs Uzbekistan (RU), Uzbekistan (UZ), Russian (RU), USA (EN) |
+| Change the interface language | "Interface language" in the top right of the settings, or "Language" in the popup: RU / EN / UZ |
+| Remember a word without storing its text | hide it with a double-click and the "Remember" checkbox: only a hash is saved |
+| Move settings to another PC | Settings → "Export to JSON" / "Import from JSON"; hashes → "Save to file" / "Load from file" |
 
-У полей настроек есть значок **(i)**: наведите на него, чтобы увидеть подсказку с примерами.
-Подробности в [README.md](README.md), версии браузеров в [COMPATIBILITY.md](COMPATIBILITY.md).
+Settings fields have an **(i)** icon: hover over it to see a hint with examples.
+Details in [README.md](../README.md), browser versions (in Russian) in [COMPATIBILITY.md](COMPATIBILITY.md).

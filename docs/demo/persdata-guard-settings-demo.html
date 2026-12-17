@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PersData Guard — настройки: язык и страны</title>
-<meta name="claude:search" content="Самопроигрывающаяся анимация страницы настроек браузерного расширения PersData Guard. Показано переключение языка интерфейса (русский, English, Oʻzbekcha), галочка маскировки всех дат в любом формате и вкладки правил по странам: Uzbekistan (RU), Uzbekistan (UZ), Russian (RU), USA (EN), с включением и выключением страны и живой проверкой текста. Есть пауза, скорость и повтор.">
+<title>PersData Guard — settings: language and countries</title>
+<meta name="claude:search" content="A self-playing animation of the PersData Guard browser extension settings page. It shows switching the interface language (Русский, English, Oʻzbekcha), the checkbox that masks all dates in any format, and the country tabs Uzbekistan (RU), Uzbekistan (UZ), Russian (RU) and USA (EN), including turning a country off.">
 <style>
   :root { --g:#16a34a; --gd:#15803d; --fg:#0f172a; --mut:#64748b; --bd:#e2e8f0; }
   * { box-sizing: border-box; }
@@ -187,17 +187,17 @@
 <body>
 <div class="wrap">
   <div class="top">
-    <h1>PersData Guard — настройки: язык, даты и страны</h1>
-    <button id="pause">❚❚ Пауза</button>
-    <button id="speed">Скорость 1×</button>
-    <button id="replay">↻ Сначала</button>
+    <h1>PersData Guard — settings: language, dates and countries</h1>
+    <button id="pause">❚❚ Pause</button>
+    <button id="speed">Speed 1×</button>
+    <button id="replay">↻ Restart</button>
   </div>
   <div class="chapters" id="chapters"></div>
   <div class="fit" id="fit">
     <div class="stage" id="stage">
       <div class="chrome">
         <div class="dots"><span></span><span></span><span></span></div>
-        <div class="url">🧩 PersData Guard — настройки расширения</div>
+        <div class="url">🧩 PersData Guard — extension settings</div>
         <div class="ext"><svg viewBox="0 0 64 64" class="shield"></svg></div>
       </div>
       <div class="page">
@@ -237,15 +237,15 @@
 
       <div class="final" id="final">
         <div class="card fcard" style="border:none">
-          <h2><svg viewBox="0 0 64 64" class="shield"></svg>Настройки под свою страну и язык</h2>
+          <h2><svg viewBox="0 0 64 64" class="shield"></svg>Settings for your country and language</h2>
           <ul>
-            <li>Интерфейс на русском, английском и узбекском, переключается сразу.</li>
-            <li>Галочка «Маскировать все даты» ловит 15.03.2025, 2025-03-15, 15 марта 2025, March 15, 2025, 03/15/2025.</li>
-            <li>Вкладки Uzbekistan (RU), Uzbekistan (UZ), Russian (RU), USA (EN): свои правила для телефонов, паспортов, ИНН/SSN, адресов, ФИО и дат.</li>
-            <li>Ненужную страну можно выключить целиком, у неё на вкладке появится красный ○.</li>
-            <li>Блок «Проверка» сразу показывает, что будет найдено, ещё до сохранения.</li>
+            <li>Interface in Russian, English and Uzbek; it switches instantly.</li>
+            <li>The “Mask all dates” checkbox catches 15.03.2025, 2025-03-15, 15 марта 2025, March 15, 2025, 03/15/2025.</li>
+            <li>Tabs Uzbekistan (RU), Uzbekistan (UZ), Russian (RU), USA (EN): own rules for phone numbers, passports, tax IDs/SSN, addresses, names and dates.</li>
+            <li>A country you don't need can be turned off entirely; its tab gets a red ○.</li>
+            <li>The “Test” block shows right away what will be found, even before saving.</li>
           </ul>
-          <button id="again">↻ Посмотреть ещё раз</button>
+          <button id="again">↻ Watch again</button>
         </div>
       </div>
     </div>
@@ -270,12 +270,12 @@
   ];
   const LANGS = [['auto', null], ['ru', 'Русский'], ['en', 'English'], ['uz', 'Oʻzbekcha']];
   // Пример для «Проверки» и находки — реальный вывод detectors.js при разных настройках.
-  const SAMPLE = 'Встреча 15.03.2025, отчёт от 2025-03-15, дедлайн 15 марта 2025, звонок March 15, 2025 и 03/15/2025.\nContact John Smith, SSN 123-45-6789, (212) 555-1234.';
+  const SAMPLE = 'Meeting on 15.03.2025, report dated 2025-03-15, deadline 15 марта 2025, call on March 15, 2025 and 03/15/2025.\nContact John Smith, SSN 123-45-6789, (212) 555-1234.';
   const DATES = ['15.03.2025', '2025-03-15', '15 марта 2025', 'March 15, 2025', '03/15/2025'].map(v => [v, 'DATE']);
   const USA = [['John Smith', 'FIO'], ['123-45-6789', 'SSN'], ['(212) 555-1234', 'PHONE']];
   const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
 
-  let lang = 'ru', tab = 'general', allDates = false, usOn = true;
+  let lang = 'en', tab = 'general', allDates = false, usOn = true;
   const t = k => I18N[lang][k] ?? I18N.ru[k] ?? k;
 
   function buildStatic() {
@@ -316,7 +316,7 @@
   function resize() { scale = Math.max(.4, Math.min(1, fit.clientWidth / 1000, (innerHeight - 200) / 620)); stage.style.transform = `scale(${scale})`; fit.style.height = 620 * scale + 'px'; }
   addEventListener('resize', resize); resize();
 
-  const CH = ['Язык интерфейса', 'Все даты', 'Вкладки стран', 'Выключить страну', 'Сохранить'];
+  const CH = ['Interface language', 'All dates', 'Country tabs', 'Turn a country off', 'Save'];
   $('chapters').innerHTML = CH.map(c => `<div><i><b></b></i>${c}</div>`).join('');
   let run = 0, paused = false, speed = 1;
   const SPEEDS = [1, 1.5, 0.75];
@@ -387,7 +387,7 @@
   }
 
   function reset() {
-    lang = 'ru'; tab = 'general'; allDates = false; usOn = true;
+    lang = 'en'; tab = 'general'; allDates = false; usOn = true;
     render();
     $('opt').style.transitionDuration = '0s'; $('opt').style.transform = ''; scrollY = 0;
     $('list').classList.remove('show'); $('sel').classList.remove('open');
@@ -401,28 +401,28 @@
     await sleep(600, id);
 
     chapter(0);
-    cap('Язык интерфейса выбирается в шапке настроек: русский, English или Oʻzbekcha<small>Переключается сразу, без «Сохранить». «Авто» берёт язык браузера</small>');
+    cap('The interface language is chosen in the settings header: Русский, English or Oʻzbekcha<small>It switches instantly, without “Save”. “Auto” uses the browser language</small>');
     await sleep(800, id);
-    await pickLang('en', id);
+    await pickLang('ru', id);
     await sleep(1600, id);
     await pickLang('uz', id);
     await sleep(1600, id);
-    await pickLang('ru', id);
+    await pickLang('en', id);
     await sleep(900, id);
 
     chapter(1);
-    cap('На вкладке «Общие» есть отдельная галочка «Маскировать все даты»<small>Без неё скрываются только даты рождения и выдачи документов</small>');
+    cap('The “General” tab has a separate “Mask all dates” checkbox<small>Without it only dates of birth and document issue dates are hidden</small>');
     await scrollTo($('ad'), 150, id);
     await sleep(900, id);
     await move($('adCb'), id);
     await click(null, id);
     allDates = true; render(); $('ad').classList.add('flash');
-    cap('Галочка включена: «Проверка» внизу сразу находит даты в любом формате<small>15.03.2025 · 2025-03-15 · 15 марта 2025 · March 15, 2025 · 03/15/2025</small>');
+    cap('The checkbox is on: the “Test” block below finds dates in any format right away<small>15.03.2025 · 2025-03-15 · 15 марта 2025 · March 15, 2025 · 03/15/2025</small>');
     await sleep(3200, id);
     $('ad').classList.remove('flash');
 
     chapter(2);
-    cap('Правила по странам — на отдельных вкладках<small>Для каждой страны свои форматы телефонов, паспортов, ИНН/SSN, адресов, ФИО и дат</small>');
+    cap('Country rules are on separate tabs<small>Each country has its own formats for phone numbers, passports, tax IDs/SSN, addresses, names and dates</small>');
     await scrollTo(null, 0, id);
     for (const r of REGIONS) {
       await openTab(r.id, id);
@@ -431,41 +431,41 @@
     await sleep(600, id);
 
     chapter(3);
-    cap('Если США не нужны, страну можно выключить целиком');
+    cap('If you don\'t need the USA, the whole country can be turned off');
     await move($('en_us_en'), id);
     await click(null, id);
     usOn = false; render();
-    cap('У выключенной страны на вкладке появился красный ○, её флажки неактивны');
+    cap('The disabled country gets a red ○ on its tab, and its checkboxes are inactive');
     await sleep(2200, id);
-    cap('«Проверка» больше не находит John Smith, SSN и телефон США<small>Даты по-прежнему скрываются: это общая галочка на вкладке «Общие»</small>');
+    cap('“Test” no longer finds John Smith, the SSN and the US phone number<small>Dates are still hidden: that is the common checkbox on the “General” tab</small>');
     await scrollTo($('testCard'), 80, id);
     await sleep(3000, id);
     await scrollTo(null, 0, id);
     await move($('en_us_en'), id);
     await click(null, id);
     usOn = true; render();
-    cap('Включаем обратно — правила США снова работают');
+    cap('Turn it back on: the US rules work again');
     await sleep(1600, id);
 
     chapter(4);
-    cap('«Сохранить» — и настройки сразу действуют на открытых вкладках');
+    cap('“Save”, and the settings apply to open tabs right away');
     await move($('save'), id);
     await click($('save'), id);
     $('saved').classList.add('show');
     await sleep(3000, id);
 
-    cap('Демонстрация окончена');
+    cap('End of the demo');
     $('final').classList.add('show');
   }
 
   function start() {
-    const id = ++run; paused = false; $('pause').textContent = '❚❚ Пауза';
+    const id = ++run; paused = false; $('pause').textContent = '❚❚ Pause';
     play(id).catch(e => { if (e !== 'stop') console.error(e); });
   }
   buildStatic();
   $('replay').onclick = start; $('again').onclick = start;
-  $('pause').onclick = () => { paused = !paused; $('pause').textContent = paused ? '▶ Дальше' : '❚❚ Пауза'; };
-  $('speed').onclick = () => { speed = SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length]; $('speed').textContent = `Скорость ${speed}×`; };
+  $('pause').onclick = () => { paused = !paused; $('pause').textContent = paused ? '▶ Resume' : '❚❚ Pause'; };
+  $('speed').onclick = () => { speed = SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length]; $('speed').textContent = `Speed ${speed}×`; };
   start();
 }
 </script>

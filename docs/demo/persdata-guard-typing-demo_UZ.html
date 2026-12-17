@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PersData Guard — qoʻlda yozishda belgi</title>
+<meta name="claude:search" content="PersData Guard brauzer kengaytmasining avtomatik animatsiyasi: foydalanuvchi shaxsiy maʼlumotlar bor xabarni qoʻlda yozadi, maydon yonidagi yashil qalqon belgisi raqam bilan toʻq sariqqa aylanadi, bosilganda tekshiruv oynasi ochiladi va maʼlumotlar maydonning oʻzida yashiriladi.">
+<style>
+  :root { --g:#16a34a; --gd:#15803d; --fg:#0f172a; --mut:#64748b; --bd:#e2e8f0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--fg);
+         background: #e8edf3; display: flex; flex-direction: column; align-items: center; }
+  .wrap { width: 100%; max-width: 1060px; padding: 14px 16px 18px; }
+  .top { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .top h1 { font-size: 18px; margin: 0; flex: 1; }
+  .top button { border: 1px solid #cbd5e1; background: #fff; border-radius: 8px; padding: 6px 12px; font: inherit; cursor: pointer; color: inherit; }
+  .top button:hover { background: #f8fafc; }
+  .chapters { display: flex; gap: 4px; margin-bottom: 10px; }
+  .chapters div { flex: 1; font-size: 11.5px; color: var(--mut); }
+  .chapters i { display: block; height: 4px; border-radius: 2px; background: #cbd5e1; margin-bottom: 4px; overflow: hidden; }
+  .chapters i b { display: block; height: 100%; width: 0; background: var(--g); }
+  .chapters div.on { color: var(--fg); font-weight: 600; }
+
+  .fit { position: relative; width: 100%; display: flex; justify-content: center; }
+  .fit .stage { left: 50%; translate: -50% 0; }
+  .stage { position: absolute; left: 0; top: 0; width: 1000px; height: 620px; transform-origin: 0 0; overflow: hidden;
+           border-radius: 12px; box-shadow: 0 12px 40px rgba(15,23,42,.18); background: #fff; }
+
+  /* --- условный браузер --- */
+  .chrome { height: 44px; background: #f1f5f9; border-bottom: 1px solid var(--bd); display: flex; align-items: center; gap: 10px; padding: 0 12px; }
+  .dots span { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 5px; background: #cbd5e1; }
+  .url { flex: 1; background: #fff; border: 1px solid var(--bd); border-radius: 8px; height: 28px; display: flex; align-items: center;
+         padding: 0 10px; color: var(--mut); font-size: 13px; }
+  .ext { width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center; position: relative; }
+  .ext.hot { background: #dcfce7; }
+  .ext svg { width: 22px; height: 22px; }
+  .ext .cnt { position: absolute; right: -2px; bottom: -2px; background: var(--g); color: #fff; font-size: 10px; font-weight: 700;
+              border-radius: 8px; padding: 0 4px; line-height: 14px; display: none; }
+
+  /* --- условный AI-чат --- */
+  .app { position: absolute; top: 44px; left: 0; right: 0; bottom: 0; display: flex; }
+  .side { width: 190px; background: #f8fafc; border-right: 1px solid var(--bd); padding: 14px 12px; color: var(--mut); font-size: 13px; }
+  .side .logo { font-weight: 700; color: var(--fg); margin-bottom: 14px; display: flex; gap: 8px; align-items: center; }
+  .side .logo i { width: 22px; height: 22px; border-radius: 6px; background: linear-gradient(135deg,#6366f1,#06b6d4); display: inline-block; }
+  .side .it { padding: 6px 8px; border-radius: 6px; margin-bottom: 2px; }
+  .side .it.cur { background: #e2e8f0; color: var(--fg); }
+  .main { flex: 1; display: flex; flex-direction: column; }
+  .msgs { flex: 1; padding: 20px 40px 10px; overflow: hidden; display: flex; flex-direction: column; gap: 14px; }
+  .hello { margin: auto; text-align: center; color: var(--mut); }
+  .hello b { display: block; font-size: 22px; color: var(--fg); margin-bottom: 4px; }
+  .bubble { max-width: 78%; padding: 10px 14px; border-radius: 14px; font-size: 14px; animation: pop .35s ease; }
+  .bubble.me { align-self: flex-end; background: #eef2ff; border-bottom-right-radius: 4px; }
+  .bubble.ai { align-self: flex-start; background: #f8fafc; border: 1px solid var(--bd); border-bottom-left-radius: 4px; }
+  .bubble .who { font-size: 11.5px; color: var(--mut); margin-bottom: 3px; font-weight: 600; }
+  .typing span { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #94a3b8; margin-right: 3px; animation: blink 1s infinite; }
+  .typing span:nth-child(2) { animation-delay: .2s; } .typing span:nth-child(3) { animation-delay: .4s; }
+  .tag { background: #dcfce7; color: #166534; border-radius: 4px; padding: 0 3px; font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; white-space: nowrap; }
+  .inbar { padding: 10px 40px 18px; }
+  .input { border: 1px solid #cbd5e1; border-radius: 14px; min-height: 92px; padding: 12px 14px 40px; position: relative; color: var(--fg); background: #fff; }
+  .input.focus { border-color: #818cf8; box-shadow: 0 0 0 3px #e0e7ff; }
+  .input .ph { color: #94a3b8; }
+  .send { position: absolute; right: 10px; bottom: 8px; width: 32px; height: 32px; border-radius: 9px; background: #4f46e5; color: #fff;
+          display: grid; place-items: center; font-size: 17px; }
+  .caret { display: inline-block; width: 1px; height: 17px; background: var(--fg); vertical-align: text-bottom; animation: blink 1s steps(1) infinite; }
+
+  /* --- окно расширения (как в content.js) --- */
+  .ov { position: absolute; inset: 44px 0 0 0; background: rgba(15,23,42,.45); display: none; align-items: center; justify-content: center; }
+  .ov.show { display: flex; animation: fade .25s ease; }
+  .dlg { background: #fff; width: 640px; border-radius: 14px; box-shadow: 0 20px 50px rgba(0,0,0,.3); padding: 18px 22px; font-size: 14px; animation: pop .3s ease; }
+  .dlg h2 { margin: 0 0 4px; font-size: 17px; display: flex; gap: 8px; align-items: center; }
+  .dlg h2 svg { width: 22px; height: 22px; }
+  .dlg p { margin: 0 0 8px; color: #475569; }
+  .grp { margin: 3px 0; }
+  .grp b { display: inline-block; margin-right: 6px; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: #b45309; }
+  .man-grp b { color: #1d4ed8; }
+  .chip { display: inline-block; background: #fef3c7; border: 1px solid #fcd34d; border-radius: 6px; padding: 0 7px; margin: 2px 4px 2px 0;
+          font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; animation: pop .3s ease; }
+  .chip-man { background: #dbeafe; border-color: #93c5fd; }
+  .lbl { font-size: 12px; color: #64748b; margin: 10px 0 4px; }
+  .src, .prev { border-radius: 8px; padding: 8px 10px; font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; white-space: pre-wrap; color: #1e293b; }
+  .src { border: 1px solid #e2e8f0; }
+  .src span.pd { background: #fde68a; border-radius: 3px; transition: background .3s; }
+  .src span.man { background: #bfdbfe; border-radius: 3px; }
+  .src span.sel { background: #93c5fd; outline: 1px solid #2563eb; }
+  .prev { background: #f1f5f9; color: #334155; }
+  .rem { display: flex; gap: 6px; align-items: center; margin-top: 8px; font-size: 12.5px; color: #475569; }
+  .btns { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
+  .btn { border: 1px solid #cbd5e1; background: #fff; color: #0f172a; border-radius: 8px; padding: 7px 14px; font-size: 14px; transition: background .15s, transform .1s; }
+  .btn.pri { background: var(--g); border-color: var(--g); color: #fff; }
+  .btn.warn { color: #b91c1c; border-color: #fca5a5; }
+  .btn.press { transform: scale(.96); filter: brightness(.92); }
+  .hide { display: none !important; }
+
+  /* --- всплывающее окно расширения --- */
+  .popup { position: absolute; top: 46px; right: 8px; width: 380px; background: #fff; border: 1px solid #cbd5e1; border-radius: 10px;
+           box-shadow: 0 16px 40px rgba(15,23,42,.25); padding: 12px 14px; font-size: 13px; display: none; }
+  .popup.show { display: block; animation: drop .25s ease; }
+  .popup header { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .popup header svg { width: 22px; height: 22px; } .popup header b { flex: 1; font-size: 15px; }
+  .popup h3 { font-size: 13px; margin: 10px 0 6px; }
+  .popup table { width: 100%; border-collapse: collapse; }
+  .popup td { border-bottom: 1px solid var(--bd); padding: 3px 6px; font-size: 12px; font-family: ui-monospace, Consolas, monospace; }
+  .popup td:first-child { color: #166534; }
+  .ta { border: 1px solid #cbd5e1; border-radius: 8px; padding: 6px 8px; min-height: 74px; font-family: ui-monospace, Consolas, monospace; font-size: 12px; color: #334155; }
+  .popup .btn { font-size: 13px; padding: 5px 12px; margin-top: 6px; }
+  .back { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 6px 8px; margin-top: 8px; font-size: 12.5px; }
+  .real { background: #bbf7d0; border-radius: 3px; padding: 0 2px; }
+
+  .toast { position: absolute; right: 18px; bottom: 18px; background: #0f172a; color: #f8fafc; border-radius: 10px; padding: 9px 14px; font-size: 13px;
+           box-shadow: 0 10px 30px rgba(0,0,0,.3); display: none; }
+  .toast.show { display: block; animation: pop .3s ease; }
+
+  /* --- курсор, подписи, финал --- */
+  .cursor { position: absolute; left: 600px; top: 380px; width: 22px; height: 22px; pointer-events: none; z-index: 50;
+            transition: left .7s cubic-bezier(.4,.1,.2,1), top .7s cubic-bezier(.4,.1,.2,1); filter: drop-shadow(0 2px 2px rgba(0,0,0,.35)); }
+  .ripple { position: absolute; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; border: 2px solid #6366f1; z-index: 49;
+            pointer-events: none; animation: ripple .5s ease-out forwards; }
+  .keys { position: absolute; z-index: 51; background: #0f172a; color: #fff; border-radius: 8px; padding: 5px 10px; font-size: 13px; font-weight: 600;
+          display: none; } .keys.show { display: block; animation: pop .25s ease; }
+  .cap { margin-top: 12px; min-height: 64px; background: #0f172a; color: #fff; display: flex; flex-direction: column; justify-content: center;
+         padding: 10px 18px; border-radius: 12px; font-size: 16px; text-align: center; transition: opacity .3s; }
+  .cap small { display: block; color: #cbd5e1; font-size: 12.5px; margin-top: 2px; }
+  .final { position: absolute; inset: 0; background: rgba(248,250,252,.97); z-index: 70; display: none; align-items: center; justify-content: center; }
+  .final.show { display: flex; animation: fade .4s ease; }
+  .final .card { width: 600px; text-align: left; }
+  .final h2 { font-size: 24px; margin: 0 0 12px; display: flex; gap: 10px; align-items: center; }
+  .final h2 svg { width: 36px; height: 36px; }
+  .final ul { margin: 0 0 18px; padding-left: 20px; font-size: 15px; line-height: 1.7; }
+  .final button { border: none; background: var(--g); color: #fff; border-radius: 10px; padding: 10px 18px; font-size: 15px; cursor: pointer; }
+
+  @keyframes pop { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
+  @keyframes drop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes blink { 50% { opacity: .2; } }
+  @keyframes ripple { from { transform: scale(.3); opacity: 1; } to { transform: scale(1.4); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { *, .cursor { animation-duration: .01s !important; transition-duration: .01s !important; } }
+  @media (prefers-color-scheme: dark) {
+    body { background: #0b1220; color: #e2e8f0; }
+    .top button { background: #1e293b; color: #e2e8f0; border-color: #334155; }
+    .chapters div.on { color: #e2e8f0; } .chapters i { background: #334155; }
+  }
+
+  .pbadge { position: absolute; z-index: 40; background: #f59e0b; color: #fff; border-radius: 999px; padding: 2px 9px 2px 7px; font-size: 12px;
+            font-weight: 600; box-shadow: 0 2px 8px rgba(0,0,0,.25); display: none; }
+  .pbadge.show { display: block; }
+  .pbadge.ok { background: #dcfce7; border: 1px solid #16a34a; padding: 1px 7px; }
+  .pbadge.bump { animation: bump .35s ease; }
+  .pbadge.press { background: #d97706; transform: scale(.94); }
+  @keyframes bump { 0% { transform: scale(1); } 40% { transform: scale(1.3); } 100% { transform: scale(1); } }
+  .hl { background: #fde68a; border-radius: 3px; transition: background .4s; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>PersData Guard — qoʻlda yozishda himoya belgisi</h1>
+    <button id="pause">❚❚ Pauza</button>
+    <button id="speed">Tezlik 1×</button>
+    <button id="replay">↻ Boshidan</button>
+  </div>
+  <div class="chapters" id="chapters"></div>
+  <div class="fit" id="fit">
+    <div class="stage" id="stage">
+      <div class="chrome">
+        <div class="dots"><span></span><span></span><span></span></div>
+        <div class="url">🔒 chat.example.ai</div>
+        <div class="ext" id="ext" title="PersData Guard"><svg viewBox="0 0 64 64" class="shield"></svg><span class="cnt" id="extCnt">5</span></div>
+      </div>
+      <div class="app">
+        <div class="side">
+          <div class="logo"><i></i>AI-chat</div>
+          <div class="it">+ Yangi suhbat</div>
+          <div class="it cur">Mehmon ruxsatnomasi</div>
+          <div class="it">Serverlar monitoringi</div>
+          <div class="it">Yetkazib beruvchiga xat</div>
+        </div>
+        <div class="main">
+          <div class="msgs" id="msgs"></div>
+          <div class="inbar"><div class="input" id="input"></div></div>
+        </div>
+      </div>
+      <div class="pbadge" id="badge">🛡️ 0</div>
+
+      <div class="ov" id="ov">
+        <div class="dlg">
+          <h2><svg viewBox="0 0 64 64" class="shield"></svg>Kiritish maydonida shaxsiy maʼlumotlar</h2>
+          <p>5 ta topildi. «Yashirish» ularni [PHONE_1] kabi belgilar bilan almashtiradi.</p>
+          <div id="groups"></div>
+          <div class="lbl">Asl matn: soʻz yoki belgilangan iborani ikki marta bosing — yashiriladi</div>
+          <div class="src" id="src"></div>
+          <div class="lbl">Natija:</div>
+          <div class="prev" id="prev"></div>
+          <div class="btns">
+            <span class="btn">Yopish</span>
+            <span class="btn warn">Oʻzgarishsiz qoldirish</span>
+            <span class="btn pri" id="bMask">Maydonda yashirish</span>
+          </div>
+        </div>
+      </div>
+
+      <svg class="cursor" id="cursor" viewBox="0 0 24 24"><path d="M3 2l7 19 2.6-8.1L21 10z" fill="#fff" stroke="#0f172a" stroke-width="1.6" stroke-linejoin="round"/></svg>
+
+      <div class="final" id="final">
+        <div class="card">
+          <h2><svg viewBox="0 0 64 64" class="shield"></svg>Belgi yuborishdan oldin ogohlantiradi</h2>
+          <ul>
+            <li>Tekshiruv yozish paytida boradi, buferdan qoʻyish shart emas.</li>
+            <li>Yashil belgi — matn bor, lekin hech narsa topilmadi; raqamli toʻq sariq — maydonda hozir nechta shaxsiy maʼlumot borligi.</li>
+            <li>Yashil belgini bosish ham oynani ochadi: detektor bilmaydigan ismni ikki marta bosib, yashirish mumkin.</li>
+            <li>Belgini bosish oynani ochadi: maydonda yashirish, oʻzgarishsiz qoldirish yoki soʻzni ikki marta bosib qoʻlda yashirish.</li>
+            <li>Belgini ochmasdan yuborsangiz ham, kengaytma yuborishdan oldin soʻraydi.</li>
+          </ul>
+          <button id="again">↻ Yana koʻrish</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="cap" id="cap"></div>
+</div>
+
+<script>
+{
+  const SHIELD = '<path d="M32 4 8 13v17c0 15 10 26 24 30 14-4 24-15 24-30V13L32 4z" fill="#16a34a"/><path d="M32 9 13 16.5V30c0 12 8 21 19 24.6V9z" fill="#22c55e"/><rect x="22" y="28" width="20" height="16" rx="3" fill="#fff"/><path d="M26 28v-4a6 6 0 0 1 12 0v4" fill="none" stroke="#fff" stroke-width="3.5"/><circle cx="32" cy="35" r="2.6" fill="#16a34a"/><rect x="30.8" y="36" width="2.4" height="5" fill="#16a34a"/>';
+  document.querySelectorAll('svg.shield').forEach(s => s.innerHTML = SHIELD);
+  const $ = id => document.getElementById(id);
+
+  // Текст и находки — реальный вывод detectors.js (v1.4.1) для этого сообщения.
+  const TEXT = 'Assalomu alaykum! Karimov Alisher Baxtiyorovich uchun mehmon ruxsatnomasini rasmiylashtiring, pasport AA1234567, tel. +998 90 123-45-67, email a.karimov@test-solution.com. Toʻlov 8600 1234 5678 9012 kartasidan.';
+  const F = [
+    { cat: 'F.I.Sh.', v: 'Karimov Alisher Baxtiyorovich', tag: '[FIO_1]' },
+    { cat: 'Pasportlar va hujjatlar', v: 'AA1234567', tag: '[PASSPORT_1]' },
+    { cat: 'Telefonlar', v: '+998 90 123-45-67', tag: '[PHONE_1]' },
+    { cat: 'Email', v: 'a.karimov@test-solution.com', tag: '[EMAIL_1]' },
+    { cat: 'Toʻlov kartalari', v: '8600 1234 5678 9012', tag: '[CARD_1]' },
+  ];
+  F.forEach(f => f.end = TEXT.indexOf(f.v) + f.v.length);
+  const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+  const reAlt = list => new RegExp(list.map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'g');
+  const tagOf = new Map(F.map(f => [f.v, f.tag]));
+  const masked = () => esc(TEXT).replace(reAlt(F.map(f => f.v)), v => `<span class="tag">${tagOf.get(v)}</span>`);
+  const marked = cls => esc(TEXT).replace(reAlt(F.map(f => f.v)), v => `<span class="${cls}">${v}</span>`);
+
+  const stage = $('stage'), fit = $('fit');
+  let scale = 1;
+  function resize() { scale = Math.max(.4, Math.min(1, fit.clientWidth / 1000, (innerHeight - 200) / 620)); stage.style.transform = `scale(${scale})`; fit.style.height = 620 * scale + 'px'; }
+  addEventListener('resize', resize); resize();
+
+  const CH = ['Matn yozish', 'Himoya belgisi', 'Tekshiruv', 'Maydonda yashirish', 'Yuborish'];
+  $('chapters').innerHTML = CH.map(c => `<div><i><b></b></i>${c}</div>`).join('');
+  let run = 0, paused = false, speed = 1;
+  const SPEEDS = [1, 1.5, 0.75];
+  function sleep(ms, id) {
+    return new Promise((res, rej) => {
+      let left = ms, last = performance.now();
+      (function tick(now) {
+        if (id !== run) return rej('stop');
+        if (!paused) left -= (now - last) * speed;
+        last = now;
+        left <= 0 ? res() : requestAnimationFrame(tick);
+      })(last);
+    });
+  }
+  function chapter(i) {
+    document.querySelectorAll('#chapters > div').forEach((d, k) => {
+      d.classList.toggle('on', k === i);
+      d.querySelector('b').style.width = k <= i ? '100%' : '0';
+    });
+  }
+  const cur = $('cursor');
+  function pos(el, dx = .5, dy = .5) {
+    const r = el.getBoundingClientRect(), s = stage.getBoundingClientRect();
+    return [(r.left - s.left + r.width * dx) / scale, (r.top - s.top + r.height * dy) / scale];
+  }
+  async function move(el, id, dx, dy) {
+    const [x, y] = pos(el, dx, dy);
+    cur.style.transitionDuration = (0.7 / speed) + 's';
+    cur.style.left = x + 'px'; cur.style.top = y + 'px';
+    await sleep(800, id);
+  }
+  async function click(el, id) {
+    const r = document.createElement('div'); r.className = 'ripple';
+    r.style.left = cur.style.left; r.style.top = cur.style.top; stage.append(r);
+    setTimeout(() => r.remove(), 600);
+    if (el) { el.classList.add('press'); setTimeout(() => el.classList.remove('press'), 160); }
+    await sleep(250, id);
+  }
+  const cap = html => { $('cap').innerHTML = html; };
+  const SEND = '<div class="send" id="send">↑</div>';
+  const setInput = html => { $('input').innerHTML = html + SEND; };
+
+  function placeBadge() {
+    const [x] = pos($('input'), 1, 0), [, y] = pos($('input'), 0, 0);
+    $('badge').style.left = (x - 52) + 'px'; $('badge').style.top = (y - 12) + 'px';
+  }
+  // n: null — поле пустое (значка нет), 0 — текст есть, ничего не найдено (зелёный), >0 — оранжевый со счётчиком
+  function setBadge(n) {
+    const b = $('badge');
+    if (n == null) { b.classList.remove('show'); return; }
+    const was = b.textContent;
+    b.classList.toggle('ok', n === 0);
+    b.textContent = n ? `🛡️ ${n}` : '🛡️'; placeBadge(); b.classList.add('show');
+    if (was !== b.textContent) { b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); }
+  }
+
+  function reset() {
+    $('msgs').innerHTML = '<div class="hello" id="hello"><b>Qanday yordam beray?</b>Namoyish uchun shartli AI-chat</div>';
+    setInput('<span class="ph">Xabar yozing…</span>');
+    $('input').classList.remove('focus');
+    ['ov', 'final'].forEach(i => $(i).classList.remove('show'));
+    setBadge(null); $('badge').textContent = '';
+    $('ext').classList.remove('hot'); $('extCnt').style.display = 'none';
+    $('groups').innerHTML = '';
+    cur.style.transitionDuration = '0s'; cur.style.left = '640px'; cur.style.top = '330px';
+    cap('&nbsp;'); chapter(-1);
+  }
+
+  async function play(id) {
+    reset();
+    await sleep(500, id);
+
+    chapter(0);
+    cap('Foydalanuvchi shaxsiy maʼlumotlar bor xabarni oʻzi yozadi<small>Buferdan qoʻyish yoʻq: tekshiruv yozish paytida boradi</small>');
+    await move($('input'), id, .3, .35);
+    await click(null, id); $('input').classList.add('focus');
+    setInput('<span class="caret"></span>');
+    cur.style.left = '760px'; cur.style.top = '420px';
+    await sleep(300, id);
+
+    let n = 0, pending = null, firstBadge = true;
+    for (let i = 1; i <= TEXT.length; i++) {
+      setInput(esc(TEXT.slice(0, i)) + '<span class="caret"></span>');
+      if (i === 6) {
+        setBadge(0);
+        cap('Maydonda matn paydo boʻlishi bilan yonida yashil 🛡️ belgisi chiqadi<small>Yashil — hozircha hech narsa topilmadi; bosib, soʻzni qoʻlda yashirish mumkin</small>');
+      }
+      const done = F.filter(f => f.end <= i).length;
+      if (done !== n) { n = done; pending = { n, at: i }; }
+      // значок обновляется после паузы ~400 мс, как в content.js; здесь — через несколько символов
+      if (pending && i - pending.at >= 6) {
+        setBadge(pending.n); pending = null;
+        if (firstBadge) {
+          firstBadge = false; chapter(1);
+          cap('Belgi raqam bilan toʻq sariq boʻldi — kengaytma shaxsiy maʼlumot topdi<small>Belgidagi raqam — maydonda hozir nechta moslik borligi</small>');
+        }
+      }
+      const ch = TEXT[i - 1];
+      await sleep(ch === ' ' ? 45 : /[.,!]/.test(ch) ? 160 : 32, id);
+    }
+    await sleep(450, id); if (pending) setBadge(pending.n);
+    cap('Yozish tugadi: belgida 5 — F.I.Sh., pasport, telefon, email va karta raqami');
+    await sleep(1800, id);
+
+    chapter(2);
+    cap('Belgini bosish tekshiruv oynasini ochadi');
+    await move($('badge'), id);
+    await click($('badge'), id);
+    $('src').innerHTML = marked('hl');
+    $('prev').innerHTML = masked();
+    $('groups').innerHTML = F.map(f => `<div class="grp"><b>${f.cat}</b><span class="chip">${esc(f.v)}</span></div>`).join('');
+    $('ov').classList.add('show');
+    await sleep(1200, id);
+    cap('Nima topilgani va yashirilgandan keyin matn qanday boʻlishi koʻrinadi<small>Shu yerda istalgan soʻzni ikki marta bosib yashirish yoki hammasini oʻzgarishsiz qoldirish mumkin</small>');
+    await sleep(3000, id);
+
+    chapter(3);
+    cap('«Maydonda yashirish»ni bosamiz');
+    await move($('bMask'), id);
+    await click($('bMask'), id);
+    $('ov').classList.remove('show');
+    setInput(masked() + '<span class="caret"></span>');
+    setBadge(0);
+    cap('«Maydonda yashirish» — maʼlumotlar belgilar bilan almashtirildi, belgi yana yashil');
+    $('ext').classList.add('hot'); $('extCnt').style.display = 'block';
+    await sleep(2600, id);
+
+    chapter(4);
+    cap('Yuboramiz — chatga faqat belgilar ketadi<small>Haqiqiy qiymatlar shu tabdagi almashtirishlar jadvalida qoladi, ularni AI javobiga qaytarish mumkin</small>');
+    await move($('send'), id);
+    await click(null, id);
+    $('hello') && $('hello').remove();
+    const me = document.createElement('div'); me.className = 'bubble me';
+    me.innerHTML = '<div class="who">Siz</div>' + masked();
+    $('msgs').append(me);
+    setInput('<span class="ph">Xabar yozing…</span>');
+    setBadge(null);
+    $('input').classList.remove('focus');
+    await sleep(3200, id);
+
+    cap('Namoyish tugadi');
+    $('final').classList.add('show');
+  }
+
+  function start() {
+    const id = ++run; paused = false; $('pause').textContent = '❚❚ Pauza';
+    play(id).catch(e => { if (e !== 'stop') console.error(e); });
+  }
+  $('replay').onclick = start; $('again').onclick = start;
+  $('pause').onclick = () => { paused = !paused; $('pause').textContent = paused ? '▶ Davom etish' : '❚❚ Pauza'; };
+  $('speed').onclick = () => { speed = SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length]; $('speed').textContent = `Tezlik ${speed}×`; };
+  start();
+}
+</script>
+</body>
+</html>

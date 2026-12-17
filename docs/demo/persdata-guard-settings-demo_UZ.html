@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PersData Guard — sozlamalar: til va mamlakatlar</title>
+<meta name="claude:search" content="PersData Guard brauzer kengaytmasi sozlamalar sahifasining avtomatik animatsiyasi. Interfeys tilini almashtirish (Русский, English, Oʻzbekcha), barcha sanalarni istalgan formatda yashirish belgisi va Uzbekistan (RU), Uzbekistan (UZ), Russian (RU), USA (EN) mamlakat varaqlari, jumladan mamlakatni oʻchirish koʻrsatilgan.">
+<style>
+  :root { --g:#16a34a; --gd:#15803d; --fg:#0f172a; --mut:#64748b; --bd:#e2e8f0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--fg);
+         background: #e8edf3; display: flex; flex-direction: column; align-items: center; }
+  .wrap { width: 100%; max-width: 1060px; padding: 14px 16px 18px; }
+  .top { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .top h1 { font-size: 18px; margin: 0; flex: 1; }
+  .top button { border: 1px solid #cbd5e1; background: #fff; border-radius: 8px; padding: 6px 12px; font: inherit; cursor: pointer; color: inherit; }
+  .top button:hover { background: #f8fafc; }
+  .chapters { display: flex; gap: 4px; margin-bottom: 10px; }
+  .chapters div { flex: 1; font-size: 11.5px; color: var(--mut); }
+  .chapters i { display: block; height: 4px; border-radius: 2px; background: #cbd5e1; margin-bottom: 4px; overflow: hidden; }
+  .chapters i b { display: block; height: 100%; width: 0; background: var(--g); }
+  .chapters div.on { color: var(--fg); font-weight: 600; }
+
+  .fit { position: relative; width: 100%; display: flex; justify-content: center; }
+  .fit .stage { left: 50%; translate: -50% 0; }
+  .stage { position: absolute; left: 0; top: 0; width: 1000px; height: 620px; transform-origin: 0 0; overflow: hidden;
+           border-radius: 12px; box-shadow: 0 12px 40px rgba(15,23,42,.18); background: #fff; }
+
+  /* --- условный браузер --- */
+  .chrome { height: 44px; background: #f1f5f9; border-bottom: 1px solid var(--bd); display: flex; align-items: center; gap: 10px; padding: 0 12px; }
+  .dots span { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 5px; background: #cbd5e1; }
+  .url { flex: 1; background: #fff; border: 1px solid var(--bd); border-radius: 8px; height: 28px; display: flex; align-items: center;
+         padding: 0 10px; color: var(--mut); font-size: 13px; }
+  .ext { width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center; position: relative; }
+  .ext.hot { background: #dcfce7; }
+  .ext svg { width: 22px; height: 22px; }
+  .ext .cnt { position: absolute; right: -2px; bottom: -2px; background: var(--g); color: #fff; font-size: 10px; font-weight: 700;
+              border-radius: 8px; padding: 0 4px; line-height: 14px; display: none; }
+
+  /* --- условный AI-чат --- */
+  .app { position: absolute; top: 44px; left: 0; right: 0; bottom: 0; display: flex; }
+  .side { width: 190px; background: #f8fafc; border-right: 1px solid var(--bd); padding: 14px 12px; color: var(--mut); font-size: 13px; }
+  .side .logo { font-weight: 700; color: var(--fg); margin-bottom: 14px; display: flex; gap: 8px; align-items: center; }
+  .side .logo i { width: 22px; height: 22px; border-radius: 6px; background: linear-gradient(135deg,#6366f1,#06b6d4); display: inline-block; }
+  .side .it { padding: 6px 8px; border-radius: 6px; margin-bottom: 2px; }
+  .side .it.cur { background: #e2e8f0; color: var(--fg); }
+  .main { flex: 1; display: flex; flex-direction: column; }
+  .msgs { flex: 1; padding: 20px 40px 10px; overflow: hidden; display: flex; flex-direction: column; gap: 14px; }
+  .hello { margin: auto; text-align: center; color: var(--mut); }
+  .hello b { display: block; font-size: 22px; color: var(--fg); margin-bottom: 4px; }
+  .bubble { max-width: 78%; padding: 10px 14px; border-radius: 14px; font-size: 14px; animation: pop .35s ease; }
+  .bubble.me { align-self: flex-end; background: #eef2ff; border-bottom-right-radius: 4px; }
+  .bubble.ai { align-self: flex-start; background: #f8fafc; border: 1px solid var(--bd); border-bottom-left-radius: 4px; }
+  .bubble .who { font-size: 11.5px; color: var(--mut); margin-bottom: 3px; font-weight: 600; }
+  .typing span { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #94a3b8; margin-right: 3px; animation: blink 1s infinite; }
+  .typing span:nth-child(2) { animation-delay: .2s; } .typing span:nth-child(3) { animation-delay: .4s; }
+  .tag { background: #dcfce7; color: #166534; border-radius: 4px; padding: 0 3px; font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; white-space: nowrap; }
+  .inbar { padding: 10px 40px 18px; }
+  .input { border: 1px solid #cbd5e1; border-radius: 14px; min-height: 92px; padding: 12px 14px 40px; position: relative; color: var(--fg); background: #fff; }
+  .input.focus { border-color: #818cf8; box-shadow: 0 0 0 3px #e0e7ff; }
+  .input .ph { color: #94a3b8; }
+  .send { position: absolute; right: 10px; bottom: 8px; width: 32px; height: 32px; border-radius: 9px; background: #4f46e5; color: #fff;
+          display: grid; place-items: center; font-size: 17px; }
+  .caret { display: inline-block; width: 1px; height: 17px; background: var(--fg); vertical-align: text-bottom; animation: blink 1s steps(1) infinite; }
+
+  /* --- окно расширения (как в content.js) --- */
+  .ov { position: absolute; inset: 44px 0 0 0; background: rgba(15,23,42,.45); display: none; align-items: center; justify-content: center; }
+  .ov.show { display: flex; animation: fade .25s ease; }
+  .dlg { background: #fff; width: 640px; border-radius: 14px; box-shadow: 0 20px 50px rgba(0,0,0,.3); padding: 18px 22px; font-size: 14px; animation: pop .3s ease; }
+  .dlg h2 { margin: 0 0 4px; font-size: 17px; display: flex; gap: 8px; align-items: center; }
+  .dlg h2 svg { width: 22px; height: 22px; }
+  .dlg p { margin: 0 0 8px; color: #475569; }
+  .grp { margin: 3px 0; }
+  .grp b { display: inline-block; margin-right: 6px; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: #b45309; }
+  .man-grp b { color: #1d4ed8; }
+  .chip { display: inline-block; background: #fef3c7; border: 1px solid #fcd34d; border-radius: 6px; padding: 0 7px; margin: 2px 4px 2px 0;
+          font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; animation: pop .3s ease; }
+  .chip-man { background: #dbeafe; border-color: #93c5fd; }
+  .lbl { font-size: 12px; color: #64748b; margin: 10px 0 4px; }
+  .src, .prev { border-radius: 8px; padding: 8px 10px; font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; white-space: pre-wrap; color: #1e293b; }
+  .src { border: 1px solid #e2e8f0; }
+  .src span.pd { background: #fde68a; border-radius: 3px; transition: background .3s; }
+  .src span.man { background: #bfdbfe; border-radius: 3px; }
+  .src span.sel { background: #93c5fd; outline: 1px solid #2563eb; }
+  .prev { background: #f1f5f9; color: #334155; }
+  .rem { display: flex; gap: 6px; align-items: center; margin-top: 8px; font-size: 12.5px; color: #475569; }
+  .btns { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
+  .btn { border: 1px solid #cbd5e1; background: #fff; color: #0f172a; border-radius: 8px; padding: 7px 14px; font-size: 14px; transition: background .15s, transform .1s; }
+  .btn.pri { background: var(--g); border-color: var(--g); color: #fff; }
+  .btn.warn { color: #b91c1c; border-color: #fca5a5; }
+  .btn.press { transform: scale(.96); filter: brightness(.92); }
+  .hide { display: none !important; }
+
+  /* --- всплывающее окно расширения --- */
+  .popup { position: absolute; top: 46px; right: 8px; width: 380px; background: #fff; border: 1px solid #cbd5e1; border-radius: 10px;
+           box-shadow: 0 16px 40px rgba(15,23,42,.25); padding: 12px 14px; font-size: 13px; display: none; }
+  .popup.show { display: block; animation: drop .25s ease; }
+  .popup header { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .popup header svg { width: 22px; height: 22px; } .popup header b { flex: 1; font-size: 15px; }
+  .popup h3 { font-size: 13px; margin: 10px 0 6px; }
+  .popup table { width: 100%; border-collapse: collapse; }
+  .popup td { border-bottom: 1px solid var(--bd); padding: 3px 6px; font-size: 12px; font-family: ui-monospace, Consolas, monospace; }
+  .popup td:first-child { color: #166534; }
+  .ta { border: 1px solid #cbd5e1; border-radius: 8px; padding: 6px 8px; min-height: 74px; font-family: ui-monospace, Consolas, monospace; font-size: 12px; color: #334155; }
+  .popup .btn { font-size: 13px; padding: 5px 12px; margin-top: 6px; }
+  .back { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 6px 8px; margin-top: 8px; font-size: 12.5px; }
+  .real { background: #bbf7d0; border-radius: 3px; padding: 0 2px; }
+
+  .toast { position: absolute; right: 18px; bottom: 18px; background: #0f172a; color: #f8fafc; border-radius: 10px; padding: 9px 14px; font-size: 13px;
+           box-shadow: 0 10px 30px rgba(0,0,0,.3); display: none; }
+  .toast.show { display: block; animation: pop .3s ease; }
+
+  /* --- курсор, подписи, финал --- */
+  .cursor { position: absolute; left: 600px; top: 380px; width: 22px; height: 22px; pointer-events: none; z-index: 50;
+            transition: left .7s cubic-bezier(.4,.1,.2,1), top .7s cubic-bezier(.4,.1,.2,1); filter: drop-shadow(0 2px 2px rgba(0,0,0,.35)); }
+  .ripple { position: absolute; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; border: 2px solid #6366f1; z-index: 49;
+            pointer-events: none; animation: ripple .5s ease-out forwards; }
+  .keys { position: absolute; z-index: 51; background: #0f172a; color: #fff; border-radius: 8px; padding: 5px 10px; font-size: 13px; font-weight: 600;
+          display: none; } .keys.show { display: block; animation: pop .25s ease; }
+  .cap { margin-top: 12px; min-height: 64px; background: #0f172a; color: #fff; display: flex; flex-direction: column; justify-content: center;
+         padding: 10px 18px; border-radius: 12px; font-size: 16px; text-align: center; transition: opacity .3s; }
+  .cap small { display: block; color: #cbd5e1; font-size: 12.5px; margin-top: 2px; }
+  .final { position: absolute; inset: 0; background: rgba(248,250,252,.97); z-index: 70; display: none; align-items: center; justify-content: center; }
+  .final.show { display: flex; animation: fade .4s ease; }
+  .final .card { width: 600px; text-align: left; }
+  .final h2 { font-size: 24px; margin: 0 0 12px; display: flex; gap: 10px; align-items: center; }
+  .final h2 svg { width: 36px; height: 36px; }
+  .final ul { margin: 0 0 18px; padding-left: 20px; font-size: 15px; line-height: 1.7; }
+  .final button { border: none; background: var(--g); color: #fff; border-radius: 10px; padding: 10px 18px; font-size: 15px; cursor: pointer; }
+
+  @keyframes pop { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
+  @keyframes drop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes blink { 50% { opacity: .2; } }
+  @keyframes ripple { from { transform: scale(.3); opacity: 1; } to { transform: scale(1.4); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { *, .cursor { animation-duration: .01s !important; transition-duration: .01s !important; } }
+  @media (prefers-color-scheme: dark) {
+    body { background: #0b1220; color: #e2e8f0; }
+    .top button { background: #1e293b; color: #e2e8f0; border-color: #334155; }
+    .chapters div.on { color: #e2e8f0; } .chapters i { background: #334155; }
+  }
+
+  /* --- страница настроек (как src/options.html) --- */
+  .page { position: absolute; top: 44px; left: 0; right: 0; bottom: 0; overflow: hidden; background: #fff; }
+  .scroller { position: absolute; inset: 0 0 50px 0; overflow: hidden; }
+  .opt { max-width: 900px; margin: 0 auto; padding: 18px 24px 30px; transition: transform .7s cubic-bezier(.4,.1,.2,1); font-size: 13.5px; }
+  .opt header { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+  .opt header svg { width: 36px; height: 36px; } .opt header h1 { font-size: 19px; margin: 0; } .opt .muted { color: var(--mut); font-size: 12.5px; }
+  .lang { margin-left: auto; white-space: nowrap; display: flex; gap: 8px; align-items: center; position: relative; }
+  .sel { border: 1px solid #cbd5e1; border-radius: 8px; padding: 6px 30px 6px 10px; min-width: 190px; position: relative; background: #fff; }
+  .sel::after { content: '▾'; position: absolute; right: 10px; top: 5px; color: var(--mut); }
+  .sel.open { border-color: #818cf8; box-shadow: 0 0 0 3px #e0e7ff; }
+  .list { position: absolute; right: 0; top: 36px; width: 190px; background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; box-shadow: 0 10px 30px rgba(15,23,42,.2);
+          padding: 4px; z-index: 5; display: none; } .list.show { display: block; animation: drop .2s ease; }
+  .list div { padding: 6px 10px; border-radius: 6px; } .list div.hov { background: #e0e7ff; } .list div.cur { font-weight: 600; }
+  .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--bd); margin-top: 8px; }
+  .tabs > span { border: 1px solid transparent; border-bottom: none; border-radius: 8px 8px 0 0; padding: 7px 14px; margin-bottom: -1px; color: var(--mut); }
+  .tabs > span.on { border-color: var(--bd); background: #fff; color: var(--fg); font-weight: 600; }
+  .tabs .off { color: #b91c1c; margin-left: 4px; font-size: 11px; }
+  .card { border: 1px solid var(--bd); border-radius: 12px; padding: 12px 16px; margin: 12px 0; }
+  .card h2 { font-size: 15px; margin: 0 0 6px; }
+  .row { display: flex; gap: 8px; align-items: center; margin: 5px 0; flex-wrap: wrap; }
+  .fsel { border: 1px solid #cbd5e1; border-radius: 8px; padding: 4px 10px; }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 4px 14px; }
+  .grid .tg { color: var(--mut); font: 11.5px ui-monospace, Consolas, monospace; }
+  .cb { display: inline-grid; place-items: center; width: 15px; height: 15px; border-radius: 4px; border: 1.5px solid #94a3b8; background: #fff; flex: none;
+        color: #fff; font-size: 11px; line-height: 1; vertical-align: -2px; margin-right: 6px; transition: background .15s; }
+  .cb.on { background: #2563eb; border-color: #2563eb; } .cb.on::before { content: '✓'; }
+  .cb.dis { opacity: .45; }
+  .ad { margin-top: 8px; padding: 6px 8px; border-radius: 8px; transition: background .3s; } .ad.flash { background: #fef9c3; }
+  .rgrid { display: grid; gap: 7px; margin-top: 8px; } .rgrid .ex { color: var(--mut); font: 12px ui-monospace, Consolas, monospace; }
+  .rgrid.dis { opacity: .45; }
+  .tin { border: 1px solid #cbd5e1; border-radius: 8px; padding: 6px 8px; font: 12.5px/1.5 ui-monospace, Consolas, monospace; white-space: pre-wrap; color: #334155; }
+  .tout { background: #f8fafc; border-radius: 8px; padding: 6px 10px; margin-top: 6px; font: 12.5px/1.9 ui-monospace, Consolas, monospace; white-space: pre-wrap; }
+  .tout mark { background: #fde68a; border-radius: 3px; padding: 0 1px; } .tout sup { color: var(--mut); font-size: 9.5px; }
+  .fnd { color: var(--mut); font-size: 12.5px; margin-left: 8px; } .fnd b { color: var(--fg); }
+  .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 50px; border-top: 1px solid var(--bd); background: #fff; display: flex; align-items: center; gap: 10px; }
+  .bar .in { max-width: 900px; width: 100%; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; gap: 10px; }
+  .saved { color: var(--gd); font-size: 13px; display: none; } .saved.show { display: inline; animation: pop .3s ease; }
+  .pane { display: none; } .pane.on { display: block; }
+  .final .fcard h2 { font-size: 24px; margin: 0 0 12px; }
+  .final .fcard ul { font-size: 15px; }
+  .fade { animation: fade .35s ease; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>PersData Guard — sozlamalar: til, sanalar va mamlakatlar</h1>
+    <button id="pause">❚❚ Pauza</button>
+    <button id="speed">Tezlik 1×</button>
+    <button id="replay">↻ Boshidan</button>
+  </div>
+  <div class="chapters" id="chapters"></div>
+  <div class="fit" id="fit">
+    <div class="stage" id="stage">
+      <div class="chrome">
+        <div class="dots"><span></span><span></span><span></span></div>
+        <div class="url">🧩 PersData Guard — kengaytma sozlamalari</div>
+        <div class="ext"><svg viewBox="0 0 64 64" class="shield"></svg></div>
+      </div>
+      <div class="page">
+        <div class="scroller"><div class="opt" id="opt">
+          <header><svg viewBox="0 0 64 64" class="shield"></svg><div><h1>PersData Guard</h1><div class="muted" data-k="opt.subtitle"></div></div>
+            <div class="lang"><span data-k="opt.lang"></span><div class="sel" id="sel"></div>
+              <div class="list" id="list"></div></div></header>
+          <div class="tabs" id="tabs"></div>
+
+          <section class="pane on" id="pane-general">
+            <div class="card">
+              <h2 data-k="opt.behavior"></h2>
+              <div class="row"><span class="cb on"></span><span data-k="opt.enabled"></span></div>
+              <div class="row"><span data-k="opt.pasteMode"></span><span class="fsel" data-k="opt.pm.ask"></span></div>
+              <div class="row"><span data-k="opt.replace"></span><span class="fsel" data-k="opt.rm.tags"></span></div>
+              <div class="row"><span class="cb on"></span><span data-k="opt.badge"></span></div>
+            </div>
+            <div class="card" id="whatCard">
+              <h2 data-k="opt.what"></h2>
+              <div class="grid" id="cats"></div>
+              <div class="ad" id="ad"><span class="cb" id="adCb"></span><span data-kh="opt.allDates"></span></div>
+              <div class="muted" data-k="opt.whatNote"></div>
+            </div>
+          </section>
+          <div id="regPanes"></div>
+
+          <div class="card" id="testCard">
+            <h2 data-k="opt.test"></h2>
+            <div class="tin" id="tin"></div>
+            <div class="row" style="margin-top:6px"><span class="btn" style="padding:3px 12px;font-size:13px" data-k="opt.testBtn"></span><span class="fnd" id="fnd"></span></div>
+            <div class="tout" id="tout"></div>
+          </div>
+        </div></div>
+        <div class="bar"><div class="in"><span class="btn pri" id="save" data-k="opt.save"></span><span class="saved" id="saved" data-k="opt.saved"></span></div></div>
+      </div>
+      <svg class="cursor" id="cursor" viewBox="0 0 24 24"><path d="M3 2l7 19 2.6-8.1L21 10z" fill="#fff" stroke="#0f172a" stroke-width="1.6" stroke-linejoin="round"/></svg>
+
+      <div class="final" id="final">
+        <div class="card fcard" style="border:none">
+          <h2><svg viewBox="0 0 64 64" class="shield"></svg>Oʻz mamlakatingiz va tilingiz uchun sozlamalar</h2>
+          <ul>
+            <li>Interfeys rus, ingliz va oʻzbek tillarida, darhol almashadi.</li>
+            <li>«Barcha sanalarni yashirish» belgisi 15.03.2025, 2025-03-15, 15 марта 2025, March 15, 2025, 03/15/2025 ni ushlaydi.</li>
+            <li>Uzbekistan (RU), Uzbekistan (UZ), Russian (RU), USA (EN) varaqlari: telefonlar, pasportlar, STIR/SSN, manzillar, F.I.Sh. va sanalar uchun oʻz qoidalari.</li>
+            <li>Keraksiz mamlakatni butunlay oʻchirish mumkin, uning varagʻida qizil ○ paydo boʻladi.</li>
+            <li>«Tekshiruv» bloki saqlashdan oldin ham nima topilishini darhol koʻrsatadi.</li>
+          </ul>
+          <button id="again">↻ Yana koʻrish</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="cap" id="cap"></div>
+</div>
+
+<script>
+{
+  const SHIELD = '<path d="M32 4 8 13v17c0 15 10 26 24 30 14-4 24-15 24-30V13L32 4z" fill="#16a34a"/><path d="M32 9 13 16.5V30c0 12 8 21 19 24.6V9z" fill="#22c55e"/><rect x="22" y="28" width="20" height="16" rx="3" fill="#fff"/><path d="M26 28v-4a6 6 0 0 1 12 0v4" fill="none" stroke="#fff" stroke-width="3.5"/><circle cx="32" cy="35" r="2.6" fill="#16a34a"/><rect x="30.8" y="36" width="2.4" height="5" fill="#16a34a"/>';
+  document.querySelectorAll('svg.shield').forEach(s => s.innerHTML = SHIELD);
+  const $ = id => document.getElementById(id);
+
+  // Строки интерфейса — из src/i18n.js (v1.4.2), категории и страны — из detectors.js.
+  const I18N = {"ru":{"lang.auto":"Авто (язык браузера)","opt.subtitle":"Защита персональных и чувствительных данных при вставке и отправке текста","opt.lang":"Язык интерфейса","opt.tabGeneral":"Общие","opt.behavior":"Поведение","opt.enabled":"Защита включена","opt.pasteMode":"При вставке текста с персданными:","opt.pm.ask":"спрашивать (показать, что найдено, и предложить замаскировать)","opt.replace":"Чем заменять найденное:","opt.rm.tags":"метками: [DOMAIN_1], [PHONE_1], [FIO_1]","opt.badge":"Показывать значок 🛡️ с числом находок у поля ввода","opt.what":"Что искать","opt.whatNote":"Телефоны, паспорта, ИНН, адреса, ФИО и даты дополнительно настраиваются на вкладках стран.","opt.allDates":"Маскировать <b>все</b> даты в любом формате (15.03.2025, 2025-03-15, 15 марта 2025, March 15, 2025, 03/15/2025, 2025-03-15T10:00…), а не только даты рождения и выдачи","opt.regEnable":"Включить правила этой страны","opt.regNote":"Что распознаётся для этой страны (флажки работают вместе с «Что искать» на вкладке «Общие»):","opt.save":"Сохранить","opt.saved":"Сохранено ✓ Настройки уже действуют на открытых вкладках.","opt.test":"Проверка","opt.testBtn":"Проверить","cat.custom":"Свои слова, шаблоны, запомненное","cat.secret":"Пароли, логины, токены, ключи","cat.email":"Email","cat.maplink":"Ссылки на карты и координаты","cat.pinfl":"ПИНФЛ (Узбекистан)","cat.card":"Платёжные карты","cat.passport":"Паспорта и документы","cat.date":"Даты (рождения, выдачи; все — по галочке)","cat.inn":"ИНН / СТИР","cat.ssn":"SSN / EIN (США)","cat.phone":"Телефоны","cat.ip":"IP-адреса","cat.server":"Имена серверов","cat.domain":"Домены","cat.org":"Организации","cat.project":"Проекты","cat.address":"Адреса","cat.fio":"ФИО","reg.uz_ru":"Узбекистан, тексты на русском и узбекском (кириллица).","rx.uz_ru.phone":"+998 90 123 45 67, 90 123-45-67","rx.uz_ru.passport":"AA1234567, AD 1234567","rx.uz_ru.pinfl":"31507851234567","rx.uz_ru.inn":"СТИР 301234567","rx.uz_ru.address":"ул. Навои, д. 5, кв. 12; Навоий кўчаси 5","rx.uz_ru.fio":"Каримов Алишер Рустамович, … ўғли / қизи","rx.uz_ru.date":"дата рождения 15.03.1985, выдан 12.04.2010, туғилган санаси …","reg.uz_uz":"Oʻzbekiston, matnlar oʻzbek tilida (lotin).","rx.uz_uz.phone":"+998 90 123 45 67","rx.uz_uz.passport":"AA1234567","rx.uz_uz.pinfl":"31507851234567","rx.uz_uz.inn":"STIR 301234567","rx.uz_uz.address":"Amir Temur ko'chasi, 15; Yunusobod mahallasi","rx.uz_uz.fio":"Karimov Alisher Rustam o'g'li, … qizi","rx.uz_uz.date":"tug'ilgan sana 12.05.1993, berilgan 2019-yil 15-mart","reg.ru_ru":"Россия, тексты на русском.","rx.ru_ru.phone":"+7 (912) 345-67-89, 8 912 345 67 89","rx.ru_ru.passport":"45 12 345678, загран 75 1234567","rx.ru_ru.inn":"7707083893, 500100732259","rx.ru_ru.address":"г. Москва, ул. Ленина, д. 5, кв. 12","rx.ru_ru.fio":"Иванов Иван Иванович, Иванов И.И.","rx.ru_ru.date":"дата рождения 15.03.1985, 1978 г.р., выдан 12.04.2010","reg.us_en":"США, тексты на английском.","rx.us_en.phone":"(212) 555-1234, +1 415.555.0100","rx.us_en.passport":"Passport No. 123456789, Driver’s License D1234567","rx.us_en.ssn":"SSN 123-45-6789, EIN 12-3456789","rx.us_en.address":"1600 Pennsylvania Ave NW, Washington, DC 20500; P.O. Box 123","rx.us_en.fio":"John Smith, Mr. Johnson","rx.us_en.date":"DOB: 03/15/1985, issued on March 5, 2015, expires 12/31/2030","opt.found":"Найдено: {n}"},"en":{"lang.auto":"Auto (browser language)","opt.subtitle":"Protects personal and sensitive data when you paste and send text","opt.lang":"Interface language","opt.tabGeneral":"General","opt.behavior":"Behavior","opt.enabled":"Protection on","opt.pasteMode":"When pasting text with personal data:","opt.pm.ask":"ask (show what was found and offer to mask)","opt.replace":"Replace findings with:","opt.rm.tags":"tags: [DOMAIN_1], [PHONE_1], [FIO_1]","opt.badge":"Show the 🛡️ badge with the number of findings next to the input field","opt.what":"What to find","opt.whatNote":"Phones, passports, tax IDs, addresses, names and dates are additionally configured on the country tabs.","opt.allDates":"Mask <b>all</b> dates in any format (15.03.2025, 2025-03-15, 15 March 2025, March 15, 2025, 03/15/2025, 2025-03-15T10:00…), not only dates of birth and issue","opt.regEnable":"Enable this country’s rules","opt.regNote":"What is detected for this country (works together with “What to find” on the General tab):","opt.save":"Save","opt.saved":"Saved ✓ Settings already apply to open tabs.","opt.test":"Test","opt.testBtn":"Test","cat.custom":"Own words, templates, remembered","cat.secret":"Passwords, logins, tokens, keys","cat.email":"Email","cat.maplink":"Map links and coordinates","cat.pinfl":"PINFL (Uzbekistan)","cat.card":"Payment cards","cat.passport":"Passports and IDs","cat.date":"Dates (birth, issue; all — by checkbox)","cat.inn":"INN / STIR (tax ID)","cat.ssn":"SSN / EIN (USA)","cat.phone":"Phone numbers","cat.ip":"IP addresses","cat.server":"Server names","cat.domain":"Domains","cat.org":"Organizations","cat.project":"Projects","cat.address":"Addresses","cat.fio":"Full names","reg.uz_ru":"Uzbekistan, texts in Russian and Uzbek (Cyrillic).","rx.uz_ru.phone":"+998 90 123 45 67, 90 123-45-67","rx.uz_ru.passport":"AA1234567, AD 1234567","rx.uz_ru.pinfl":"31507851234567","rx.uz_ru.inn":"СТИР 301234567","rx.uz_ru.address":"ул. Навои, д. 5, кв. 12; Навоий кўчаси 5","rx.uz_ru.fio":"Каримов Алишер Рустамович, … ўғли / қизи","rx.uz_ru.date":"дата рождения 15.03.1985, выдан 12.04.2010, туғилган санаси …","reg.uz_uz":"Uzbekistan, texts in Uzbek (Latin).","rx.uz_uz.phone":"+998 90 123 45 67","rx.uz_uz.passport":"AA1234567","rx.uz_uz.pinfl":"31507851234567","rx.uz_uz.inn":"STIR 301234567","rx.uz_uz.address":"Amir Temur ko'chasi, 15; Yunusobod mahallasi","rx.uz_uz.fio":"Karimov Alisher Rustam o'g'li, … qizi","rx.uz_uz.date":"tug'ilgan sana 12.05.1993, berilgan 2019-yil 15-mart","reg.ru_ru":"Russia, texts in Russian.","rx.ru_ru.phone":"+7 (912) 345-67-89, 8 912 345 67 89","rx.ru_ru.passport":"45 12 345678, загран 75 1234567","rx.ru_ru.inn":"7707083893, 500100732259","rx.ru_ru.address":"г. Москва, ул. Ленина, д. 5, кв. 12","rx.ru_ru.fio":"Иванов Иван Иванович, Иванов И.И.","rx.ru_ru.date":"дата рождения 15.03.1985, 1978 г.р., выдан 12.04.2010","reg.us_en":"USA, texts in English.","rx.us_en.phone":"(212) 555-1234, +1 415.555.0100","rx.us_en.passport":"Passport No. 123456789, Driver’s License D1234567","rx.us_en.ssn":"SSN 123-45-6789, EIN 12-3456789","rx.us_en.address":"1600 Pennsylvania Ave NW, Washington, DC 20500; P.O. Box 123","rx.us_en.fio":"John Smith, Mr. Johnson","rx.us_en.date":"DOB: 03/15/1985, issued on March 5, 2015, expires 12/31/2030","opt.found":"Found: {n}"},"uz":{"lang.auto":"Avto (brauzer tili)","opt.subtitle":"Matn qoʻyish va yuborishda shaxsiy va maxfiy maʼlumotlarni himoya qilish","opt.lang":"Interfeys tili","opt.tabGeneral":"Umumiy","opt.behavior":"Xatti-harakat","opt.enabled":"Himoya yoqilgan","opt.pasteMode":"Shaxsiy maʼlumotli matn qoʻyilganda:","opt.pm.ask":"soʻrash (topilganini koʻrsatib, yashirishni taklif qilish)","opt.replace":"Topilganni nima bilan almashtirish:","opt.rm.tags":"belgilar: [DOMAIN_1], [PHONE_1], [FIO_1]","opt.badge":"Kiritish maydoni yonida topilganlar soni bilan 🛡️ belgisini koʻrsatish","opt.what":"Nimani qidirish","opt.whatNote":"Telefonlar, pasportlar, STIR, manzillar, F.I.Sh. va sanalar mamlakat varaqlarida qoʻshimcha sozlanadi.","opt.allDates":"<b>Barcha</b> sanalarni istalgan formatda yashirish (15.03.2025, 2025-03-15, 15-mart 2025, March 15, 2025, 03/15/2025, 2025-03-15T10:00…), faqat tugʻilgan va berilgan sanalarni emas","opt.regEnable":"Shu mamlakat qoidalarini yoqish","opt.regNote":"Shu mamlakat uchun nima aniqlanadi («Umumiy» varaqdagi «Nimani qidirish» bilan birga ishlaydi):","opt.save":"Saqlash","opt.saved":"Saqlandi ✓ Sozlamalar ochiq tablarda allaqachon ishlaydi.","opt.test":"Tekshirish","opt.testBtn":"Tekshirish","cat.custom":"Oʻz soʻzlar, shablonlar, eslab qolinganlar","cat.secret":"Parollar, loginlar, tokenlar, kalitlar","cat.email":"Email","cat.maplink":"Xarita havolalari va koordinatalar","cat.pinfl":"JSHSHIR / PINFL","cat.card":"Toʻlov kartalari","cat.passport":"Pasportlar va hujjatlar","cat.date":"Sanalar (tugʻilgan, berilgan; barchasi — belgi bilan)","cat.inn":"STIR / INN","cat.ssn":"SSN / EIN (AQSH)","cat.phone":"Telefonlar","cat.ip":"IP-manzillar","cat.server":"Server nomlari","cat.domain":"Domenlar","cat.org":"Tashkilotlar","cat.project":"Loyihalar","cat.address":"Manzillar","cat.fio":"F.I.Sh.","reg.uz_ru":"Oʻzbekiston, rus va oʻzbek (kirill) tilidagi matnlar.","rx.uz_ru.phone":"+998 90 123 45 67, 90 123-45-67","rx.uz_ru.passport":"AA1234567, AD 1234567","rx.uz_ru.pinfl":"31507851234567","rx.uz_ru.inn":"СТИР 301234567","rx.uz_ru.address":"ул. Навои, д. 5, кв. 12; Навоий кўчаси 5","rx.uz_ru.fio":"Каримов Алишер Рустамович, … ўғли / қизи","rx.uz_ru.date":"дата рождения 15.03.1985, выдан 12.04.2010, туғилган санаси …","reg.uz_uz":"Oʻzbekiston, oʻzbek (lotin) tilidagi matnlar.","rx.uz_uz.phone":"+998 90 123 45 67","rx.uz_uz.passport":"AA1234567","rx.uz_uz.pinfl":"31507851234567","rx.uz_uz.inn":"STIR 301234567","rx.uz_uz.address":"Amir Temur ko'chasi, 15; Yunusobod mahallasi","rx.uz_uz.fio":"Karimov Alisher Rustam o'g'li, … qizi","rx.uz_uz.date":"tug'ilgan sana 12.05.1993, berilgan 2019-yil 15-mart","reg.ru_ru":"Rossiya, rus tilidagi matnlar.","rx.ru_ru.phone":"+7 (912) 345-67-89, 8 912 345 67 89","rx.ru_ru.passport":"45 12 345678, загран 75 1234567","rx.ru_ru.inn":"7707083893, 500100732259","rx.ru_ru.address":"г. Москва, ул. Ленина, д. 5, кв. 12","rx.ru_ru.fio":"Иванов Иван Иванович, Иванов И.И.","rx.ru_ru.date":"дата рождения 15.03.1985, 1978 г.р., выдан 12.04.2010","reg.us_en":"AQSH, ingliz tilidagi matnlar.","rx.us_en.phone":"(212) 555-1234, +1 415.555.0100","rx.us_en.passport":"Passport No. 123456789, Driver’s License D1234567","rx.us_en.ssn":"SSN 123-45-6789, EIN 12-3456789","rx.us_en.address":"1600 Pennsylvania Ave NW, Washington, DC 20500; P.O. Box 123","rx.us_en.fio":"John Smith, Mr. Johnson","rx.us_en.date":"DOB: 03/15/1985, issued on March 5, 2015, expires 12/31/2030","opt.found":"Topildi: {n}"}};
+  const CATS = [["custom","CUSTOM"],["secret","SECRET"],["email","EMAIL"],["maplink","MAP"],["pinfl","PINFL"],["card","CARD"],["passport","PASSPORT"],["date","DATE"],["inn","INN"],["ssn","SSN"],["phone","PHONE"],["ip","IP"],["server","SERVER"],["domain","DOMAIN"],["org","ORG"],["project","PROJECT"],["address","ADDRESS"],["fio","FIO"]];
+  const REGIONS = [
+    { id: 'uz_ru', label: 'Uzbekistan (RU)', cats: ['phone', 'passport', 'pinfl', 'inn', 'address', 'fio', 'date'] },
+    { id: 'uz_uz', label: 'Uzbekistan (UZ)', cats: ['phone', 'passport', 'pinfl', 'inn', 'address', 'fio', 'date'] },
+    { id: 'ru_ru', label: 'Russian (RU)', cats: ['phone', 'passport', 'inn', 'address', 'fio', 'date'] },
+    { id: 'us_en', label: 'USA (EN)', cats: ['phone', 'passport', 'ssn', 'address', 'fio', 'date'] },
+  ];
+  const LANGS = [['auto', null], ['ru', 'Русский'], ['en', 'English'], ['uz', 'Oʻzbekcha']];
+  // Пример для «Проверки» и находки — реальный вывод detectors.js при разных настройках.
+  const SAMPLE = 'Uchrashuv 15.03.2025, hisobot 2025-03-15 sanasidan, muddat 15 марта 2025, qoʻngʻiroq March 15, 2025 va 03/15/2025.\nContact John Smith, SSN 123-45-6789, (212) 555-1234.';
+  const DATES = ['15.03.2025', '2025-03-15', '15 марта 2025', 'March 15, 2025', '03/15/2025'].map(v => [v, 'DATE']);
+  const USA = [['John Smith', 'FIO'], ['123-45-6789', 'SSN'], ['(212) 555-1234', 'PHONE']];
+  const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+
+  let lang = 'uz', tab = 'general', allDates = false, usOn = true;
+  const t = k => I18N[lang][k] ?? I18N.ru[k] ?? k;
+
+  function buildStatic() {
+    $('tabs').innerHTML = `<span data-tab="general" data-k="opt.tabGeneral"></span>` +
+      REGIONS.map(r => `<span data-tab="${r.id}">${r.label}<span class="off" id="off_${r.id}"></span></span>`).join('');
+    $('cats').innerHTML = CATS.map(([id, tg]) => `<div><span class="cb on"></span><span data-k="cat.${id}"></span> <span class="tg">[${tg}_n]</span></div>`).join('');
+    $('regPanes').innerHTML = REGIONS.map(r => `<section class="pane" id="pane-${r.id}"><div class="card">
+      <h2>${r.label}</h2><div class="muted" data-k="reg.${r.id}"></div>
+      <div class="row" style="margin-top:8px"><span class="cb on" id="en_${r.id}"></span><b data-k="opt.regEnable"></b></div>
+      <div class="muted" data-k="opt.regNote"></div>
+      <div class="rgrid" id="rg_${r.id}">${r.cats.map(c => `<div><span class="cb on"></span><b data-k="cat.${c}"></b> <span class="ex" data-k="rx.${r.id}.${c}"></span></div>`).join('')}</div>
+    </div></section>`).join('');
+    $('tin').textContent = SAMPLE;
+  }
+  function render() {
+    document.querySelectorAll('[data-k]').forEach(e => e.textContent = t(e.dataset.k));
+    document.querySelectorAll('[data-kh]').forEach(e => e.innerHTML = t(e.dataset.kh)); // только строки из словаря расширения
+    $('sel').textContent = lang === 'auto' ? t('lang.auto') : LANGS.find(l => l[0] === lang)[1];
+    $('list').innerHTML = LANGS.map(([id, n]) => `<div data-l="${id}" class="${id === lang ? 'cur' : ''}">${n || t('lang.auto')}</div>`).join('');
+    document.querySelectorAll('#tabs > span').forEach(s => s.classList.toggle('on', s.dataset.tab === tab));
+    document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p.id === 'pane-' + tab));
+    $('adCb').classList.toggle('on', allDates);
+    $('en_us_en').classList.toggle('on', usOn);
+    $('rg_us_en').classList.toggle('dis', !usOn);
+    $('off_us_en').textContent = usOn ? '' : '○';
+    runTest();
+  }
+  function runTest() {
+    const list = [...(allDates ? DATES : []), ...(usOn ? USA : [])];
+    let html = esc(SAMPLE);
+    for (const [v, tg] of list) html = html.replace(esc(v), `<mark>${esc(v)}</mark><sup>${tg}</sup>`);
+    $('tout').innerHTML = html;
+    $('fnd').textContent = t('opt.found').replace('{n}', list.length);
+  }
+
+  const stage = $('stage'), fit = $('fit');
+  let scale = 1;
+  function resize() { scale = Math.max(.4, Math.min(1, fit.clientWidth / 1000, (innerHeight - 200) / 620)); stage.style.transform = `scale(${scale})`; fit.style.height = 620 * scale + 'px'; }
+  addEventListener('resize', resize); resize();
+
+  const CH = ['Interfeys tili', 'Barcha sanalar', 'Mamlakat varaqlari', 'Mamlakatni oʻchirish', 'Saqlash'];
+  $('chapters').innerHTML = CH.map(c => `<div><i><b></b></i>${c}</div>`).join('');
+  let run = 0, paused = false, speed = 1;
+  const SPEEDS = [1, 1.5, 0.75];
+  function sleep(ms, id) {
+    return new Promise((res, rej) => {
+      let left = ms, last = performance.now();
+      (function tick(now) {
+        if (id !== run) return rej('stop');
+        if (!paused) left -= (now - last) * speed;
+        last = now;
+        left <= 0 ? res() : requestAnimationFrame(tick);
+      })(last);
+    });
+  }
+  function chapter(i) {
+    document.querySelectorAll('#chapters > div').forEach((d, k) => {
+      d.classList.toggle('on', k === i);
+      d.querySelector('b').style.width = k <= i ? '100%' : '0';
+    });
+  }
+  const cur = $('cursor');
+  function pos(el, dx = .5, dy = .5) {
+    const r = el.getBoundingClientRect(), s = stage.getBoundingClientRect();
+    return [(r.left - s.left + r.width * dx) / scale, (r.top - s.top + r.height * dy) / scale];
+  }
+  async function move(el, id, dx, dy) {
+    const [x, y] = pos(el, dx, dy);
+    cur.style.transitionDuration = (0.6 / speed) + 's';
+    cur.style.left = x + 'px'; cur.style.top = y + 'px';
+    await sleep(700, id);
+  }
+  async function click(el, id) {
+    const r = document.createElement('div'); r.className = 'ripple';
+    r.style.left = cur.style.left; r.style.top = cur.style.top; stage.append(r);
+    setTimeout(() => r.remove(), 600);
+    if (el && el.classList.contains('btn')) { el.classList.add('press'); setTimeout(() => el.classList.remove('press'), 160); }
+    await sleep(250, id);
+  }
+  const cap = html => { $('cap').innerHTML = html; };
+  // прокрутка страницы настроек: элемент el к отметке y (px от верха области)
+  let scrollY = 0;
+  async function scrollTo(el, y, id) {
+    const opt = $('opt');
+    const top = el ? (el.getBoundingClientRect().top - opt.getBoundingClientRect().top) / scale : 0;
+    scrollY = Math.max(0, top - y);
+    opt.style.transitionDuration = (0.7 / speed) + 's';
+    opt.style.transform = `translateY(${-scrollY}px)`;
+    await sleep(800, id);
+  }
+  async function pickLang(l, id) {
+    await move($('sel'), id, .5, .5);
+    await click(null, id);
+    $('sel').classList.add('open'); $('list').classList.add('show');
+    await sleep(400, id);
+    const item = $('list').querySelector(`[data-l="${l}"]`);
+    await move(item, id, .4, .5);
+    item.classList.add('hov');
+    await click(null, id);
+    $('list').classList.remove('show'); $('sel').classList.remove('open');
+    lang = l; render();
+    $('opt').classList.remove('fade'); void $('opt').offsetWidth; $('opt').classList.add('fade');
+  }
+  async function openTab(rid, id) {
+    const el = document.querySelector(`#tabs > span[data-tab="${rid}"]`);
+    await move(el, id);
+    await click(null, id);
+    tab = rid; render();
+  }
+
+  function reset() {
+    lang = 'uz'; tab = 'general'; allDates = false; usOn = true;
+    render();
+    $('opt').style.transitionDuration = '0s'; $('opt').style.transform = ''; scrollY = 0;
+    $('list').classList.remove('show'); $('sel').classList.remove('open');
+    $('saved').classList.remove('show'); $('final').classList.remove('show'); $('ad').classList.remove('flash');
+    cur.style.transitionDuration = '0s'; cur.style.left = '500px'; cur.style.top = '330px';
+    cap('&nbsp;'); chapter(-1);
+  }
+
+  async function play(id) {
+    reset();
+    await sleep(600, id);
+
+    chapter(0);
+    cap('Interfeys tili sozlamalar sarlavhasida tanlanadi: Русский, English yoki Oʻzbekcha<small>«Saqlash»siz darhol almashadi. «Avto» brauzer tilini oladi</small>');
+    await sleep(800, id);
+    await pickLang('ru', id);
+    await sleep(1600, id);
+    await pickLang('en', id);
+    await sleep(1600, id);
+    await pickLang('uz', id);
+    await sleep(900, id);
+
+    chapter(1);
+    cap('«Umumiy» varagʻida alohida «Barcha sanalarni yashirish» belgisi bor<small>Usiz faqat tugʻilgan va hujjat berilgan sanalar yashiriladi</small>');
+    await scrollTo($('ad'), 150, id);
+    await sleep(900, id);
+    await move($('adCb'), id);
+    await click(null, id);
+    allDates = true; render(); $('ad').classList.add('flash');
+    cap('Belgi yoqildi: pastdagi «Tekshiruv» istalgan formatdagi sanalarni darhol topadi<small>15.03.2025 · 2025-03-15 · 15 марта 2025 · March 15, 2025 · 03/15/2025</small>');
+    await sleep(3200, id);
+    $('ad').classList.remove('flash');
+
+    chapter(2);
+    cap('Mamlakatlar boʻyicha qoidalar alohida varaqlarda<small>Har bir mamlakatda telefonlar, pasportlar, STIR/SSN, manzillar, F.I.Sh. va sanalar uchun oʻz formatlari</small>');
+    await scrollTo(null, 0, id);
+    for (const r of REGIONS) {
+      await openTab(r.id, id);
+      await sleep(1300, id);
+    }
+    await sleep(600, id);
+
+    chapter(3);
+    cap('AQSh kerak boʻlmasa, mamlakatni butunlay oʻchirish mumkin');
+    await move($('en_us_en'), id);
+    await click(null, id);
+    usOn = false; render();
+    cap('Oʻchirilgan mamlakat varagʻida qizil ○ paydo boʻldi, uning belgilari faol emas');
+    await sleep(2200, id);
+    cap('«Tekshiruv» endi John Smith, SSN va AQSh telefonini topmaydi<small>Sanalar baribir yashiriladi: bu «Umumiy» varagʻidagi umumiy belgi</small>');
+    await scrollTo($('testCard'), 80, id);
+    await sleep(3000, id);
+    await scrollTo(null, 0, id);
+    await move($('en_us_en'), id);
+    await click(null, id);
+    usOn = true; render();
+    cap('Qayta yoqamiz — AQSh qoidalari yana ishlaydi');
+    await sleep(1600, id);
+
+    chapter(4);
+    cap('«Saqlash» — sozlamalar ochiq varaqlarda darhol amal qiladi');
+    await move($('save'), id);
+    await click($('save'), id);
+    $('saved').classList.add('show');
+    await sleep(3000, id);
+
+    cap('Namoyish tugadi');
+    $('final').classList.add('show');
+  }
+
+  function start() {
+    const id = ++run; paused = false; $('pause').textContent = '❚❚ Pauza';
+    play(id).catch(e => { if (e !== 'stop') console.error(e); });
+  }
+  buildStatic();
+  $('replay').onclick = start; $('again').onclick = start;
+  $('pause').onclick = () => { paused = !paused; $('pause').textContent = paused ? '▶ Davom etish' : '❚❚ Pauza'; };
+  $('speed').onclick = () => { speed = SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length]; $('speed').textContent = `Tezlik ${speed}×`; };
+  start();
+}
+</script>
+</body>
+</html>

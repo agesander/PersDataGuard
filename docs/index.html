@@ -1,38 +1,83 @@
 <!DOCTYPE html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PersData Guard</title>
 <style>
  body { font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #0f172a; max-width: 760px; margin: 0 auto; padding: 40px 20px; }
+ .top { display: flex; align-items: flex-start; gap: 12px; }
+ .top h1 { flex: 1; }
  h1 { margin: 0 0 4px; font-size: 28px; } .sub { color: #64748b; margin: 0 0 28px; }
  h2 { font-size: 18px; margin: 28px 0 10px; }
  a { color: #15803d; } ul { padding-left: 20px; } li { margin: 6px 0; }
  .btn { display: inline-block; background: #16a34a; color: #fff; text-decoration: none; padding: 10px 18px; border-radius: 10px; font-weight: 600; margin: 4px 8px 4px 0; }
  .btn.sec { background: #fff; color: #15803d; border: 1px solid #16a34a; }
+ .langs { display: flex; gap: 4px; align-items: center; font-size: 14px; white-space: nowrap; }
+ .langs button { font: inherit; border: 1px solid #cbd5e1; background: #fff; color: #0f172a; border-radius: 8px; padding: 4px 10px; cursor: pointer; }
+ .langs button[aria-pressed="true"] { background: #16a34a; border-color: #16a34a; color: #fff; font-weight: 600; }
  footer { margin-top: 40px; color: #94a3b8; font-size: 13px; }
- @media (prefers-color-scheme: dark) { body { background: #0f172a; color: #e2e8f0; } .btn.sec { background: #0f172a; } a { color: #4ade80; } }
+ @media (prefers-color-scheme: dark) { body { background: #0f172a; color: #e2e8f0; } .btn.sec, .langs button { background: #0f172a; color: #e2e8f0; } a { color: #4ade80; } }
 </style></head>
 <body>
-<h1>🛡️ PersData Guard</h1>
-<p class="sub">Browser extension that finds and masks personal data before you paste or send it to an AI chat.<br>
-Расширение браузера, которое находит и скрывает персональные данные перед вставкой и отправкой в AI-чат.</p>
+<div class="top">
+ <h1>🛡️ PersData Guard</h1>
+ <div class="langs" role="group" aria-label="Language"><span aria-hidden="true">🌐</span>
+  <button type="button" data-lang="en">EN</button><button type="button" data-lang="ru">RU</button><button type="button" data-lang="uz">UZ</button>
+ </div>
+</div>
+<p class="sub" data-t="sub">Browser extension that finds and masks personal data before you paste or send it to an AI chat.</p>
 
-<a class="btn" href="https://github.com/agesander/PersDataGuard/releases/latest">Download / Скачать</a>
+<a class="btn" href="https://github.com/agesander/PersDataGuard/releases/latest" data-t="download">Download</a>
 <a class="btn sec" href="https://github.com/agesander/PersDataGuard">GitHub</a>
 
-<h2>Demo / Демо</h2>
+<h2 data-t="demo">Demo</h2>
 <ul>
- <li><a href="demo/persdata-guard-demo.html">Paste, warning dialog and masking</a> — вставка, окно предупреждения и маскировка</li>
- <li><a href="demo/persdata-guard-typing-demo.html">The 🛡️ badge while typing</a> — значок 🛡️ при ручном вводе</li>
- <li><a href="demo/persdata-guard-settings-demo.html">Settings: language, dates, country tabs</a> — настройки: язык, даты, вкладки стран</li>
+ <li><a data-demo="persdata-guard-demo" href="demo/persdata-guard-demo.html" data-t="d1">Paste, warning dialog and masking</a></li>
+ <li><a data-demo="persdata-guard-typing-demo" href="demo/persdata-guard-typing-demo.html" data-t="d2">The 🛡️ badge while typing</a></li>
+ <li><a data-demo="persdata-guard-settings-demo" href="demo/persdata-guard-settings-demo.html" data-t="d3">Settings: language, dates, country tabs</a></li>
 </ul>
 
-<h2>Documentation / Документация</h2>
+<h2 data-t="docs">Documentation</h2>
 <ul>
- <li><a href="https://github.com/agesander/PersDataGuard/blob/main/README.md">Full guide (English)</a></li>
- <li><a href="https://github.com/agesander/PersDataGuard/blob/main/README_RU.md">Полное руководство (русский)</a></li>
- <li><a href="https://github.com/agesander/PersDataGuard/blob/main/docs/WIKI.md">Краткое руководство (WIKI)</a></li>
- <li><a href="https://github.com/agesander/PersDataGuard/blob/main/docs/COMPATIBILITY.md">Совместимость с браузерами</a></li>
+ <li><a id="guide" href="https://github.com/agesander/PersDataGuard/blob/main/README.md" data-t="guide">Full guide</a></li>
+ <li><a id="wiki" href="https://github.com/agesander/PersDataGuard/blob/main/docs/WIKI.md" data-t="wiki">Quick guide (WIKI)</a></li>
+ <li><a href="https://github.com/agesander/PersDataGuard/blob/main/docs/COMPATIBILITY.md" data-t="compat">Browser compatibility (in Russian)</a></li>
 </ul>
 
-<footer><a href="privacy.html">Privacy Policy / Политика конфиденциальности</a> · MIT © Alexander (agesander)</footer>
+<footer><a id="privacy" href="privacy.html#en" data-t="privacy">Privacy Policy</a> · MIT © Alexander (agesander)</footer>
+
+<script>
+(() => {
+  const GH = 'https://github.com/agesander/PersDataGuard/blob/main/';
+  const T = {
+    en: { sub: 'Browser extension that finds and masks personal data before you paste or send it to an AI chat.',
+      download: 'Download', demo: 'Demo', d1: 'Paste, warning dialog and masking', d2: 'The 🛡️ badge while typing',
+      d3: 'Settings: language, dates, country tabs', docs: 'Documentation', guide: 'Full guide', wiki: 'Quick guide (WIKI)',
+      compat: 'Browser compatibility (in Russian)', privacy: 'Privacy Policy' },
+    ru: { sub: 'Расширение браузера, которое находит и скрывает персональные данные перед вставкой и отправкой в AI-чат.',
+      download: 'Скачать', demo: 'Демо', d1: 'Вставка, окно предупреждения и маскировка', d2: 'Значок 🛡️ при ручном вводе',
+      d3: 'Настройки: язык, даты, вкладки стран', docs: 'Документация', guide: 'Полное руководство', wiki: 'Краткое руководство (WIKI)',
+      compat: 'Совместимость с браузерами', privacy: 'Политика конфиденциальности' },
+    uz: { sub: 'AI-chatga qoʻyish yoki yuborishdan oldin shaxsiy maʼlumotlarni topib, yashiradigan brauzer kengaytmasi.',
+      download: 'Yuklab olish', demo: 'Namoyish', d1: 'Qoʻyish, ogohlantirish oynasi va yashirish', d2: 'Qoʻlda yozishda 🛡️ belgisi',
+      d3: 'Sozlamalar: til, sanalar, mamlakat varaqlari', docs: 'Hujjatlar', guide: 'Toʻliq qoʻllanma (inglizcha)', wiki: 'Qisqa qoʻllanma (WIKI)',
+      compat: 'Brauzerlar bilan moslik (ruscha)', privacy: 'Maxfiylik siyosati' },
+  };
+  const SUFFIX = { en: '', ru: '_RU', uz: '_UZ' };
+  const GUIDE = { en: 'README.md', ru: 'README_RU.md', uz: 'README.md' };
+  const WIKI = { en: 'docs/WIKI.md', ru: 'docs/WIKI_RU.md', uz: 'docs/WIKI_UZ.md' };
+  function setLang(l) {
+    if (!T[l]) l = 'en';
+    document.documentElement.lang = l;
+    document.querySelectorAll('[data-t]').forEach(e => { e.textContent = T[l][e.dataset.t]; });
+    document.querySelectorAll('[data-demo]').forEach(a => { a.href = 'demo/' + a.dataset.demo + SUFFIX[l] + '.html'; });
+    document.getElementById('guide').href = GH + GUIDE[l];
+    document.getElementById('wiki').href = GH + WIKI[l];
+    document.getElementById('privacy').href = 'privacy.html#' + l;
+    document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
+    const u = new URL(location.href); if (l === 'en') u.searchParams.delete('lang'); else u.searchParams.set('lang', l); history.replaceState(null, '', u);
+  }
+  document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+  // English by default; another language only via the switch or ?lang=ru|uz
+  setLang(new URLSearchParams(location.search).get('lang') || 'en');
+})();
+</script>
 </body></html>

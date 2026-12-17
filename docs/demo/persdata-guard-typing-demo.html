@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PersData Guard — значок при ручном вводе</title>
-<meta name="claude:search" content="Самопроигрывающаяся анимация браузерного расширения PersData Guard: пользователь вручную набирает в условном AI-чате сообщение с ФИО, паспортом, телефоном, email и номером карты, у поля появляется значок защиты со счётчиком находок. Клик по значку открывает окно проверки, данные маскируются метками прямо в поле. Есть пауза, скорость и повтор.">
+<title>PersData Guard — badge while typing</title>
+<meta name="claude:search" content="A self-playing animation of the PersData Guard browser extension: the user types a message with personal data by hand, the green shield badge next to the field turns orange with a count, a click opens the check dialog and masks the data right in the field.">
 <style>
   :root { --g:#16a34a; --gd:#15803d; --fg:#0f172a; --mut:#64748b; --bd:#e2e8f0; }
   * { box-sizing: border-box; }
@@ -154,10 +154,10 @@
 <body>
 <div class="wrap">
   <div class="top">
-    <h1>PersData Guard — значок защиты при ручном вводе</h1>
-    <button id="pause">❚❚ Пауза</button>
-    <button id="speed">Скорость 1×</button>
-    <button id="replay">↻ Сначала</button>
+    <h1>PersData Guard — protection badge while typing</h1>
+    <button id="pause">❚❚ Pause</button>
+    <button id="speed">Speed 1×</button>
+    <button id="replay">↻ Restart</button>
   </div>
   <div class="chapters" id="chapters"></div>
   <div class="fit" id="fit">
@@ -169,11 +169,11 @@
       </div>
       <div class="app">
         <div class="side">
-          <div class="logo"><i></i>AI-чат</div>
-          <div class="it">+ Новый диалог</div>
-          <div class="it cur">Пропуск для гостя</div>
-          <div class="it">Мониторинг серверов</div>
-          <div class="it">Письмо поставщику</div>
+          <div class="logo"><i></i>AI chat</div>
+          <div class="it">+ New chat</div>
+          <div class="it cur">Guest pass</div>
+          <div class="it">Server monitoring</div>
+          <div class="it">Letter to a supplier</div>
         </div>
         <div class="main">
           <div class="msgs" id="msgs"></div>
@@ -184,17 +184,17 @@
 
       <div class="ov" id="ov">
         <div class="dlg">
-          <h2><svg viewBox="0 0 64 64" class="shield"></svg>Персональные данные в поле ввода</h2>
-          <p>Найдено 5 совпадений. «Замаскировать» заменит их на метки вида [PHONE_1].</p>
+          <h2><svg viewBox="0 0 64 64" class="shield"></svg>Personal data in the input field</h2>
+          <p>Found 5 items. “Mask” will replace them with tags like [PHONE_1].</p>
           <div id="groups"></div>
-          <div class="lbl">Исходный текст — двойной щелчок скрывает слово или выделенную фразу</div>
+          <div class="lbl">Original text: double-click a word or a selected phrase to hide it</div>
           <div class="src" id="src"></div>
-          <div class="lbl">Будет так:</div>
+          <div class="lbl">Result:</div>
           <div class="prev" id="prev"></div>
           <div class="btns">
-            <span class="btn">Закрыть</span>
-            <span class="btn warn">Оставить как есть</span>
-            <span class="btn pri" id="bMask">Замаскировать в поле</span>
+            <span class="btn">Close</span>
+            <span class="btn warn">Keep as is</span>
+            <span class="btn pri" id="bMask">Mask in field</span>
           </div>
         </div>
       </div>
@@ -203,15 +203,15 @@
 
       <div class="final" id="final">
         <div class="card">
-          <h2><svg viewBox="0 0 64 64" class="shield"></svg>Значок предупреждает ещё до отправки</h2>
+          <h2><svg viewBox="0 0 64 64" class="shield"></svg>The badge warns you before you send</h2>
           <ul>
-            <li>Проверка идёт прямо во время набора, без вставки из буфера.</li>
-            <li>Зелёный значок — текст есть, но ничего не найдено; оранжевый с числом — сколько персданных сейчас в поле.</li>
-            <li>Щелчок по зелёному значку тоже открывает окно: можно дважды щёлкнуть имя, которое детектор не знает, и замаскировать его.</li>
-            <li>Клик по значку открывает окно: замаскировать в поле, оставить как есть или скрыть слово вручную двойным щелчком.</li>
-            <li>Если отправить, не открыв значок, расширение всё равно спросит перед отправкой.</li>
+            <li>The check runs while you type, no clipboard paste needed.</li>
+            <li>Green badge: there is text, but nothing was found; orange with a number: how many personal data items are in the field now.</li>
+            <li>Clicking the green badge also opens the dialog: double-click a name the detector doesn't know and mask it.</li>
+            <li>Clicking the badge opens the dialog: mask in the field, keep as is, or hide a word manually with a double-click.</li>
+            <li>If you send without opening the badge, the extension still asks before sending.</li>
           </ul>
-          <button id="again">↻ Посмотреть ещё раз</button>
+          <button id="again">↻ Watch again</button>
         </div>
       </div>
     </div>
@@ -226,13 +226,13 @@
   const $ = id => document.getElementById(id);
 
   // Текст и находки — реальный вывод detectors.js (v1.4.1) для этого сообщения.
-  const TEXT = 'Добрый день! Прошу оформить пропуск для Иванова Сергея Петровича, паспорт 4510 123456, тел. +7 916 555-12-34, email s.ivanov@test-solution.ru. Оплата с карты 4276 3800 1234 5679.';
+  const TEXT = 'Hello! Please issue a guest pass for John Smith, passport number 512345678, phone (212) 555-0147, email j.smith@test-solution.com. Pay with card 4276 3800 1234 5679.';
   const F = [
-    { cat: 'ФИО', v: 'Иванова Сергея Петровича', tag: '[FIO_1]' },
-    { cat: 'Паспорта (РФ, УЗ)', v: '4510 123456', tag: '[PASSPORT_1]' },
-    { cat: 'Телефоны', v: '+7 916 555-12-34', tag: '[PHONE_1]' },
-    { cat: 'Email', v: 's.ivanov@test-solution.ru', tag: '[EMAIL_1]' },
-    { cat: 'Платёжные карты', v: '4276 3800 1234 5679', tag: '[CARD_1]' },
+    { cat: 'Full names', v: 'John Smith', tag: '[FIO_1]' },
+    { cat: 'Passports and IDs', v: '512345678', tag: '[PASSPORT_1]' },
+    { cat: 'Phone numbers', v: '(212) 555-0147', tag: '[PHONE_1]' },
+    { cat: 'Email', v: 'j.smith@test-solution.com', tag: '[EMAIL_1]' },
+    { cat: 'Payment cards', v: '4276 3800 1234 5679', tag: '[CARD_1]' },
   ];
   F.forEach(f => f.end = TEXT.indexOf(f.v) + f.v.length);
   const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
@@ -246,7 +246,7 @@
   function resize() { scale = Math.max(.4, Math.min(1, fit.clientWidth / 1000, (innerHeight - 200) / 620)); stage.style.transform = `scale(${scale})`; fit.style.height = 620 * scale + 'px'; }
   addEventListener('resize', resize); resize();
 
-  const CH = ['Ввод текста', 'Значок защиты', 'Проверка', 'Маскировка в поле', 'Отправка'];
+  const CH = ['Typing', 'Protection badge', 'Check', 'Mask in field', 'Send'];
   $('chapters').innerHTML = CH.map(c => `<div><i><b></b></i>${c}</div>`).join('');
   let run = 0, paused = false, speed = 1;
   const SPEEDS = [1, 1.5, 0.75];
@@ -304,8 +304,8 @@
   }
 
   function reset() {
-    $('msgs').innerHTML = '<div class="hello" id="hello"><b>Чем помочь?</b>Условный AI-чат для демонстрации</div>';
-    setInput('<span class="ph">Напишите сообщение…</span>');
+    $('msgs').innerHTML = '<div class="hello" id="hello"><b>How can I help?</b>A mock AI chat for the demo</div>';
+    setInput('<span class="ph">Write a message…</span>');
     $('input').classList.remove('focus');
     ['ov', 'final'].forEach(i => $(i).classList.remove('show'));
     setBadge(null); $('badge').textContent = '';
@@ -320,7 +320,7 @@
     await sleep(500, id);
 
     chapter(0);
-    cap('Пользователь сам набирает сообщение с персональными данными<small>Никакой вставки из буфера: проверка идёт прямо во время набора</small>');
+    cap('The user types a message with personal data by hand<small>No clipboard paste: the check runs while typing</small>');
     await move($('input'), id, .3, .35);
     await click(null, id); $('input').classList.add('focus');
     setInput('<span class="caret"></span>');
@@ -332,7 +332,7 @@
       setInput(esc(TEXT.slice(0, i)) + '<span class="caret"></span>');
       if (i === 6) {
         setBadge(0);
-        cap('Как только в поле появился текст, рядом зелёный значок 🛡️<small>Зелёный — пока ничего не найдено; по щелчку можно скрыть слово вручную</small>');
+        cap('As soon as there is text in the field, a green 🛡️ badge appears next to it<small>Green means nothing found yet; click it to hide a word manually</small>');
       }
       const done = F.filter(f => f.end <= i).length;
       if (done !== n) { n = done; pending = { n, at: i }; }
@@ -341,18 +341,18 @@
         setBadge(pending.n); pending = null;
         if (firstBadge) {
           firstBadge = false; chapter(1);
-          cap('Значок стал оранжевым с числом — расширение нашло персданные<small>Число на значке — сколько совпадений сейчас в поле</small>');
+          cap('The badge turned orange with a number: the extension found personal data<small>The number shows how many items are in the field now</small>');
         }
       }
       const ch = TEXT[i - 1];
       await sleep(ch === ' ' ? 45 : /[.,!]/.test(ch) ? 160 : 32, id);
     }
     await sleep(450, id); if (pending) setBadge(pending.n);
-    cap('Набор закончен: на значке 5 — ФИО, паспорт, телефон, email и номер карты');
+    cap('Typing is done: the badge shows 5 (name, passport, phone, email and card number)');
     await sleep(1800, id);
 
     chapter(2);
-    cap('Клик по значку открывает окно проверки');
+    cap('A click on the badge opens the check dialog');
     await move($('badge'), id);
     await click($('badge'), id);
     $('src').innerHTML = marked('hl');
@@ -360,44 +360,44 @@
     $('groups').innerHTML = F.map(f => `<div class="grp"><b>${f.cat}</b><span class="chip">${esc(f.v)}</span></div>`).join('');
     $('ov').classList.add('show');
     await sleep(1200, id);
-    cap('Видно, что именно найдено и как будет выглядеть текст после маскировки<small>Здесь же можно скрыть любое слово двойным щелчком или оставить всё как есть</small>');
+    cap('You can see exactly what was found and how the text will look after masking<small>Here you can also hide any word with a double-click or keep everything as is</small>');
     await sleep(3000, id);
 
     chapter(3);
-    cap('Жмём «Замаскировать в поле»');
+    cap('Click “Mask in field”');
     await move($('bMask'), id);
     await click($('bMask'), id);
     $('ov').classList.remove('show');
     setInput(masked() + '<span class="caret"></span>');
     setBadge(0);
-    cap('«Замаскировать в поле» — данные заменены метками, значок снова зелёный');
+    cap('“Mask in field”: the data is replaced with tags, the badge is green again');
     $('ext').classList.add('hot'); $('extCnt').style.display = 'block';
     await sleep(2600, id);
 
     chapter(4);
-    cap('Отправляем — в чат уходят только метки<small>Настоящие значения остаются в таблице замен на этой вкладке, их можно вернуть в ответ ИИ</small>');
+    cap('Send: only tags go to the chat<small>The real values stay in the replacement table of this tab and can be put back into the AI reply</small>');
     await move($('send'), id);
     await click(null, id);
     $('hello') && $('hello').remove();
     const me = document.createElement('div'); me.className = 'bubble me';
-    me.innerHTML = '<div class="who">Вы</div>' + masked();
+    me.innerHTML = '<div class="who">You</div>' + masked();
     $('msgs').append(me);
-    setInput('<span class="ph">Напишите сообщение…</span>');
+    setInput('<span class="ph">Write a message…</span>');
     setBadge(null);
     $('input').classList.remove('focus');
     await sleep(3200, id);
 
-    cap('Демонстрация окончена');
+    cap('End of the demo');
     $('final').classList.add('show');
   }
 
   function start() {
-    const id = ++run; paused = false; $('pause').textContent = '❚❚ Пауза';
+    const id = ++run; paused = false; $('pause').textContent = '❚❚ Pause';
     play(id).catch(e => { if (e !== 'stop') console.error(e); });
   }
   $('replay').onclick = start; $('again').onclick = start;
-  $('pause').onclick = () => { paused = !paused; $('pause').textContent = paused ? '▶ Дальше' : '❚❚ Пауза'; };
-  $('speed').onclick = () => { speed = SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length]; $('speed').textContent = `Скорость ${speed}×`; };
+  $('pause').onclick = () => { paused = !paused; $('pause').textContent = paused ? '▶ Resume' : '❚❚ Pause'; };
+  $('speed').onclick = () => { speed = SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length]; $('speed').textContent = `Speed ${speed}×`; };
   start();
 }
 </script>

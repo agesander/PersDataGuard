@@ -39,8 +39,8 @@
   const DEFAULT_SETTINGS = {
     enabled: true,
     pasteMode: 'ask',          // ask | mask | block | off
-    replaceMode: 'tags',       // tags — метки [PHONE_1]; fake — вымышленные значения (abcd.uz, +998 90 517-23-84 …)
-    sendCheck: 'ai',           // ai | all | off — проверка перед отправкой (Enter / кнопка «Отправить»)
+    replaceMode: 'tags',       // tags — метки [PHONE_1]; fake — вымышленные значения (abcd.com, +998 90 517-23-84 …)
+    sendCheck: 'ai',           // ai | off — проверка перед отправкой (Enter / «Отправить») на защищаемых сайтах
     showBadge: true,           // значок с числом находок у поля ввода
     categories: Object.fromEntries(CATEGORIES.map(c => [c.id, true])),
     lists: { projects: [], servers: [], domains: [], orgs: [], custom: [] },
@@ -73,6 +73,16 @@
     regions: Object.fromEntries(REGIONS.map(r => [r.id, { enabled: true, cats: Object.fromEntries(r.cats.map(c => [c, true])) }])),
   };
 
+  // Защита работает только на сайтах из списка aiSites («Защищаемые сайты и AI-чаты») и не на disabledSites.
+  function hostIn(list, h) {
+    h = String(h || '').toLowerCase();
+    return !!h && (list || []).some(d => {
+      d = String(d).toLowerCase().trim().replace(/^\*\./, '');
+      return d && (h === d || h.endsWith('.' + d));
+    });
+  }
+  function siteProtected(s, h) { return hostIn(s.aiSites, h) && !hostIn(s.disabledSites, h); }
+
   function mergeSettings(s) {
     s = s || {};
     const d = JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
@@ -85,6 +95,7 @@
       const cur = (s.regions || {})[r.id] || {};
       out.regions[r.id] = { enabled: cur.enabled !== false, cats: Object.assign({}, def.cats, cur.cats || {}) };
     }
+    if (out.sendCheck === 'all') out.sendCheck = 'ai';   // с 1.4.7 вне списка защищаемых сайтов защита выключена
     return out;
   }
 
@@ -1201,7 +1212,7 @@
     return CATEGORIES.filter(c => g[c.id]).map(c => ({ cat: c.id, label: c.label, values: g[c.id] }));
   }
 
-  const api = { REGIONS, createExcluder, sha256hex, hashPhrase, phraseKey, emptyMemory, memoryAdd, memoryMerge, memoryCount, mergeFindings: (list, text) => resolve(list, text), CATEGORIES, CAT, DEFAULT_SETTINGS, mergeSettings, createDetector, createMasker, unmaskWith, summarize, luhn, innValid, snilsValid, pinflValid, isMapUrl };
+  const api = { REGIONS, createExcluder, sha256hex, hashPhrase, phraseKey, emptyMemory, memoryAdd, memoryMerge, memoryCount, mergeFindings: (list, text) => resolve(list, text), CATEGORIES, CAT, DEFAULT_SETTINGS, mergeSettings, hostIn, siteProtected, createDetector, createMasker, unmaskWith, summarize, luhn, innValid, snilsValid, pinflValid, isMapUrl };
   global.PDGuard = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

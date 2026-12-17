@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PersData Guard — как это работает</title>
-<meta name="claude:search" content="Самопроигрывающаяся анимированная демонстрация браузерного расширения PersData Guard в условном AI-чате. Показано, как при вставке текста расширение находит домен, IP, организацию, сервер и ФИО, позволяет скрыть слово двойным щелчком, заменяет данные метками и возвращает настоящие значения в ответ ИИ. Есть пауза, скорость и повтор.">
+<title>PersData Guard — how it works</title>
+<meta name="claude:search" content="A self-playing animated demo of the PersData Guard browser extension in a mock AI chat. It shows how, on paste, the extension finds a domain, IP, organization, server and full name, lets you hide a word with a double-click, replaces data with tags and puts the real values back into the AI reply. Pause, speed and replay controls.">
 <style>
   :root { --g:#16a34a; --gd:#15803d; --fg:#0f172a; --mut:#64748b; --bd:#e2e8f0; }
   * { box-sizing: border-box; }
@@ -145,10 +145,10 @@
 <body>
 <div class="wrap">
   <div class="top">
-    <h1>PersData Guard — как это работает</h1>
-    <button id="pause">❚❚ Пауза</button>
-    <button id="speed">Скорость 1×</button>
-    <button id="replay">↻ Сначала</button>
+    <h1>PersData Guard — how it works</h1>
+    <button id="pause">❚❚ Pause</button>
+    <button id="speed">Speed 1×</button>
+    <button id="replay">↻ Restart</button>
   </div>
   <div class="chapters" id="chapters"></div>
   <div class="fit" id="fit">
@@ -160,62 +160,62 @@
       </div>
       <div class="app">
         <div class="side">
-          <div class="logo"><i></i>AI-чат</div>
-          <div class="it">+ Новый диалог</div>
-          <div class="it cur">Мониторинг серверов</div>
-          <div class="it">Отчёт за квартал</div>
-          <div class="it">Письмо поставщику</div>
+          <div class="logo"><i></i>AI chat</div>
+          <div class="it">+ New chat</div>
+          <div class="it cur">Server monitoring</div>
+          <div class="it">Quarterly report</div>
+          <div class="it">Letter to a supplier</div>
         </div>
         <div class="main">
-          <div class="msgs" id="msgs"><div class="hello" id="hello"><b>Чем помочь?</b>Условный AI-чат для демонстрации</div></div>
-          <div class="inbar"><div class="input" id="input"><span class="ph" id="ph">Напишите сообщение…</span><div class="send" id="send">↑</div></div></div>
+          <div class="msgs" id="msgs"><div class="hello" id="hello"><b>How can I help?</b>A mock AI chat for the demo</div></div>
+          <div class="inbar"><div class="input" id="input"><span class="ph" id="ph">Write a message…</span><div class="send" id="send">↑</div></div></div>
         </div>
       </div>
 
       <div class="ov" id="ov">
         <div class="dlg">
-          <h2><svg viewBox="0 0 64 64" class="shield"></svg>Во вставляемом тексте есть персональные данные</h2>
+          <h2><svg viewBox="0 0 64 64" class="shield"></svg>The pasted text contains personal data</h2>
           <p id="desc"></p>
           <div id="groups"></div>
-          <div class="grp man-grp hide" id="manGrp"><b>Добавлено вручную</b><span class="chip chip-man">Kolibri <span style="color:#1d4ed8;font-size:11px">✕</span></span></div>
-          <div class="lbl">Исходный текст — двойной щелчок скрывает слово или выделенную фразу</div>
+          <div class="grp man-grp hide" id="manGrp"><b>Added manually</b><span class="chip chip-man">Kolibri <span style="color:#1d4ed8;font-size:11px">✕</span></span></div>
+          <div class="lbl">Original text: double-click a word or a selected phrase to hide it</div>
           <div class="src" id="src"></div>
-          <div class="lbl">Будет так:</div>
+          <div class="lbl">Result:</div>
           <div class="prev" id="prev"></div>
-          <label class="rem hide" id="saveRow"><input type="checkbox" checked> Запомнить добавленное вручную и скрывать автоматически (хранится только хэш, не текст)</label>
+          <label class="rem hide" id="saveRow"><input type="checkbox" checked> Remember manually hidden items and hide them automatically (only a hash is stored, not the text)</label>
           <div class="btns">
-            <span class="btn">Отмена</span>
-            <span class="btn warn" id="bRaw">Вставить как есть</span>
-            <span class="btn pri" id="bMask">Вставить замаскированным</span>
+            <span class="btn">Cancel</span>
+            <span class="btn warn" id="bRaw">Paste as is</span>
+            <span class="btn pri" id="bMask">Paste masked</span>
           </div>
         </div>
       </div>
 
       <div class="popup" id="popup">
-        <header><svg viewBox="0 0 64 64" class="shield"></svg><b>PersData Guard</b><span class="muted" style="color:#16a34a;font-weight:600">● включено</span></header>
-        <h3>Таблица замен на этой вкладке <span style="color:#64748b;font-weight:400">(6)</span></h3>
+        <header><svg viewBox="0 0 64 64" class="shield"></svg><b>PersData Guard</b><span class="muted" style="color:#16a34a;font-weight:600">● on</span></header>
+        <h3>Replacement table for this tab <span style="color:#64748b;font-weight:400">(6)</span></h3>
         <table id="map"></table>
-        <h3>Вернуть данные в ответ</h3>
+        <h3>Put data back into a reply</h3>
         <div class="ta" id="ta"></div>
-        <span class="btn pri" id="bUnmask">Подставить и скопировать</span>
+        <span class="btn pri" id="bUnmask">Restore and copy</span>
         <div class="back hide" id="back"></div>
       </div>
 
-      <div class="toast" id="toast">✓ Текст с настоящими значениями скопирован</div>
+      <div class="toast" id="toast">✓ Text with the real values copied</div>
       <div class="keys" id="keys">Ctrl + V</div>
       <svg class="cursor" id="cursor" viewBox="0 0 24 24"><path d="M3 2l7 19 2.6-8.1L21 10z" fill="#fff" stroke="#0f172a" stroke-width="1.6" stroke-linejoin="round"/></svg>
 
       <div class="final" id="final">
         <div class="card">
-          <h2><svg viewBox="0 0 64 64" class="shield"></svg>Настоящие данные не ушли в чат</h2>
+          <h2><svg viewBox="0 0 64 64" class="shield"></svg>The real data never reached the chat</h2>
           <ul>
-            <li>Находит ФИО, телефоны, email, паспорта, карты, ИНН/ПИНФЛ, IP, домены, серверы, организации, пароли и токены.</li>
-            <li>Маскирует метками <span class="tag">[IP_1]</span> или вымышленными значениями (pebo.uz, ООО Northwind).</li>
-            <li>Двойной щелчок скрывает любое слово; запоминается только хэш.</li>
-            <li>Можно и «Отправить как есть», если данные не секретные.</li>
-            <li>Обратная подстановка работает локально, в браузере.</li>
+            <li>Finds names, phone numbers, emails, passports, cards, tax IDs (INN/PINFL), IPs, domains, servers, organizations, passwords and tokens.</li>
+            <li>Masks them with tags <span class="tag">[IP_1]</span> or fictitious values (pebo.com, Northwind LLC).</li>
+            <li>A double-click hides any word; only a hash is remembered.</li>
+            <li>You can also “Send as is” if the data is not secret.</li>
+            <li>Putting the data back runs locally, in the browser.</li>
           </ul>
-          <button id="again">↻ Посмотреть ещё раз</button>
+          <button id="again">↻ Watch again</button>
         </div>
       </div>
     </div>
@@ -230,17 +230,17 @@
   const $ = id => document.getElementById(id);
 
   // Текст и находки — реальный вывод detectors.js (v1.4.0) для этого примера.
-  const TEXT = 'Есть сервер test.uz с ip 10.1.10.10, принадлежащий компании ООО Test-solution. Почему zabbix-srv01 не видит агент на нём? Доступ к системе Kolibri есть. Ответственный: Каримов Алишер.';
+  const TEXT = 'We have a server acme.com with IP 10.1.10.10 owned by Test-solution LLC. Why can\'t zabbix-srv01 see the agent on it? We have access to the Kolibri system. Contact person: Alisher Karimov.';
   const F = [
-    { cat: 'domain', v: 'test.uz', tag: '[DOMAIN_1]' },
+    { cat: 'domain', v: 'acme.com', tag: '[DOMAIN_1]' },
     { cat: 'ip', v: '10.1.10.10', tag: '[IP_1]' },
-    { cat: 'org', v: 'ООО Test-solution', tag: '[ORG_1]' },
+    { cat: 'org', v: 'Test-solution LLC', tag: '[ORG_1]' },
     { cat: 'server', v: 'zabbix-srv01', tag: '[SERVER_1]' },
-    { cat: 'fio', v: 'Каримов Алишер', tag: '[FIO_1]' },
+    { cat: 'fio', v: 'Alisher Karimov', tag: '[FIO_1]' },
   ];
   const MAN = { cat: 'custom', v: 'Kolibri', tag: '[CUSTOM_1]' };
-  const LABEL = { domain: 'Домены', ip: 'IP-адреса', org: 'Организации', server: 'Имена серверов', fio: 'ФИО' };
-  const ANSWER = 'Проверьте на [SERVER_1], открыт ли порт 10050 до [IP_1] ([DOMAIN_1]). Если в [ORG_1] стоит файрвол, пусть [FIO_1] добавит правило. В [CUSTOM_1] агент указывается по имени [DOMAIN_1].';
+  const LABEL = { domain: 'Domains', ip: 'IP addresses', org: 'Organizations', server: 'Server names', fio: 'Full names' };
+  const ANSWER = 'Check on [SERVER_1] whether port 10050 to [IP_1] ([DOMAIN_1]) is open. If [ORG_1] has a firewall, ask [FIO_1] to add a rule. In [CUSTOM_1] the agent is set by the name [DOMAIN_1].';
   const ALL = [...F, MAN];
   const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
   const reAlt = list => new RegExp(list.map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'g');
@@ -265,7 +265,7 @@
   addEventListener('resize', resize); resize();
 
   // --- плеер ---
-  const CH = ['Вставка', 'Проверка', 'Скрыть вручную', 'Отправка', 'Ответ ИИ', 'Обратная подстановка'];
+  const CH = ['Paste', 'Check', 'Hide manually', 'Send', 'AI reply', 'Put data back'];
   $('chapters').innerHTML = CH.map(c => `<div><i><b></b></i>${c}</div>`).join('');
   let run = 0, paused = false, speed = 1;
   const SPEEDS = [1, 1.5, 0.75];
@@ -309,8 +309,8 @@
   function cap(html) { const c = $('cap'); c.innerHTML = html; c.style.opacity = 1; }
 
   function reset() {
-    $('msgs').innerHTML = '<div class="hello" id="hello"><b>Чем помочь?</b>Условный AI-чат для демонстрации</div>';
-    $('input').innerHTML = '<span class="ph" id="ph">Напишите сообщение…</span><div class="send" id="send">↑</div>';
+    $('msgs').innerHTML = '<div class="hello" id="hello"><b>How can I help?</b>A mock AI chat for the demo</div>';
+    $('input').innerHTML = '<span class="ph" id="ph">Write a message…</span><div class="send" id="send">↑</div>';
     $('input').classList.remove('focus');
     ['ov', 'popup', 'toast', 'keys', 'final'].forEach(i => $(i).classList.remove('show'));
     $('manGrp').classList.add('hide'); $('saveRow').classList.add('hide'); $('back').classList.add('hide');
@@ -326,7 +326,7 @@
 
     // 1. Вставка
     chapter(0);
-    cap('Пользователь вставляет в AI-чат вопрос с внутренними данными<small>«…сервер test.uz с ip 10.1.10.10, принадлежащий компании ООО Test-solution…»</small>');
+    cap('The user pastes a question with internal data into an AI chat<small>“…a server acme.com with IP 10.1.10.10 owned by Test-solution LLC…”</small>');
     await move($('input'), id, .3, .35);
     await click(null, id); $('input').classList.add('focus');
     $('ph').innerHTML = '<span class="caret"></span>';
@@ -338,12 +338,12 @@
 
     // 2. Окно проверки
     chapter(1);
-    $('desc').textContent = 'Найдено 5 совпадений. Можно вставить текст с заменой на метки вида [PHONE_1].';
+    $('desc').textContent = 'Found 5 items. You can paste the text with them replaced by tags like [PHONE_1].';
     $('src').innerHTML = srcHTML(false);
     $('prev').innerHTML = esc(TEXT);
     $('src').querySelectorAll('span.pd').forEach(s => s.style.background = 'transparent');
     $('ov').classList.add('show');
-    cap('PersData Guard перехватывает вставку — текст ещё не попал в поле<small>Подсвечены найденные данные: домен, IP, организация, сервер, ФИО</small>', true);
+    cap('PersData Guard intercepts the paste: the text has not reached the field yet<small>Highlighted: domain, IP, organization, server, full name</small>', true);
     await sleep(700, id);
     for (const f of F) {
       const s = $('src').querySelector(`span[data-v="${f.v}"]`); s.style.background = '';
@@ -357,55 +357,55 @@
 
     // 3. Ручное скрытие
     chapter(2);
-    cap('Название внутренней системы «Kolibri» детекторы не знают — скрываем его двойным щелчком<small>Фраза запомнится в виде хэша и в следующий раз скроется автоматически</small>', true);
+    cap('The detectors don\'t know the internal system name “Kolibri”, so we hide it with a double-click<small>The phrase is remembered as a hash and will be hidden automatically next time</small>', true);
     const kol = $('src').querySelector('span[data-v="Kolibri"]');
     await move(kol, id);
     await sleep(300, id);
     await click(null, id, 2);
     kol.classList.add('sel'); await sleep(250, id); kol.classList.remove('sel'); kol.classList.add('man');
     $('manGrp').classList.remove('hide'); $('saveRow').classList.remove('hide');
-    $('desc').textContent = 'Найдено 6 совпадений. Можно вставить текст с заменой на метки вида [PHONE_1].';
+    $('desc').textContent = 'Found 6 items. You can paste the text with them replaced by tags like [PHONE_1].';
     $('prev').innerHTML = masked(true);
     await sleep(2200, id);
 
     // 4. Вставка замаскированным и отправка
     chapter(3);
-    cap('«Вставить замаскированным» — в поле попадают только метки', true);
+    cap('“Paste masked”: only tags go into the field', true);
     await move($('bMask'), id);
     await click($('bMask'), id);
     $('ov').classList.remove('show');
     $('input').innerHTML = masked(true) + '<span class="caret"></span><div class="send" id="send">↑</div>';
     $('ext').classList.add('hot'); $('extCnt').style.display = 'block';
-    cap('Таблица замен хранится локально, на этой вкладке<small>Значок расширения показывает, сколько значений скрыто</small>');
+    cap('The replacement table is stored locally, on this tab<small>The extension icon shows how many values are hidden</small>');
     await sleep(2000, id);
     await move($('send'), id);
     await click(null, id);
     $('hello') && $('hello').remove();
     const me = document.createElement('div'); me.className = 'bubble me';
-    me.innerHTML = '<div class="who">Вы</div>' + masked(true);
+    me.innerHTML = '<div class="who">You</div>' + masked(true);
     $('msgs').append(me);
-    $('input').innerHTML = '<span class="ph" id="ph">Напишите сообщение…</span><div class="send" id="send">↑</div>';
+    $('input').innerHTML = '<span class="ph" id="ph">Write a message…</span><div class="send" id="send">↑</div>';
     $('input').classList.remove('focus');
-    cap('В чат ушло сообщение без настоящих имён, адресов и названий');
+    cap('The message went to the chat without real names, addresses or system names');
     await sleep(1600, id);
 
     // 5. Ответ ИИ
     chapter(4);
     const ai = document.createElement('div'); ai.className = 'bubble ai';
-    ai.innerHTML = '<div class="who">Ассистент</div><div class="typing"><span></span><span></span><span></span></div>';
+    ai.innerHTML = '<div class="who">Assistant</div><div class="typing"><span></span><span></span><span></span></div>';
     $('msgs').append(ai);
-    cap('ИИ отвечает, используя те же метки — по смыслу ответ не страдает');
+    cap('The AI answers using the same tags, and the answer still makes sense');
     await sleep(1200, id);
     const words = ANSWER.split(' ');
     for (let i = 1; i <= words.length; i++) {
-      ai.innerHTML = '<div class="who">Ассистент</div>' + tagged(words.slice(0, i).join(' '));
+      ai.innerHTML = '<div class="who">Assistant</div>' + tagged(words.slice(0, i).join(' '));
       await sleep(90, id);
     }
     await sleep(1500, id);
 
     // 6. Обратная подстановка
     chapter(5);
-    cap('Чтобы прочитать ответ с настоящими значениями — открываем окно расширения', true);
+    cap('To read the reply with the real values, open the extension popup', true);
     await move($('ext'), id);
     await click(null, id);
     $('map').innerHTML = ALL.map(f => `<tr><td>${f.tag}</td><td>${esc(f.v)}</td></tr>`).join('');
@@ -414,26 +414,26 @@
     await move($('ta'), id, .4, .5);
     await click(null, id);
     $('ta').innerHTML = tagged(ANSWER);
-    cap('Вставляем ответ ИИ и жмём «Подставить и скопировать»<small>Подстановка идёт локально, в браузере — никуда не отправляется</small>', true);
+    cap('Paste the AI reply and click “Restore and copy”<small>This runs locally, in the browser; nothing is sent anywhere</small>', true);
     await sleep(1400, id);
     await move($('bUnmask'), id);
     await click($('bUnmask'), id);
     $('back').innerHTML = restored(ANSWER); $('back').classList.remove('hide');
     $('toast').classList.add('show');
-    cap('Готово: в ответе снова test.uz, 10.1.10.10, ООО Test-solution и Каримов Алишер', true);
+    cap('Done: the reply again says acme.com, 10.1.10.10, Test-solution LLC and Alisher Karimov', true);
     await sleep(4200, id);
 
-    cap('Демонстрация окончена');
+    cap('End of the demo');
     $('final').classList.add('show');
   }
 
   function start() {
-    const id = ++run; paused = false; $('pause').textContent = '❚❚ Пауза';
+    const id = ++run; paused = false; $('pause').textContent = '❚❚ Pause';
     play(id).catch(e => { if (e !== 'stop') console.error(e); });
   }
   $('replay').onclick = start; $('again').onclick = start;
-  $('pause').onclick = () => { paused = !paused; $('pause').textContent = paused ? '▶ Дальше' : '❚❚ Пауза'; };
-  $('speed').onclick = () => { speed = SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length]; $('speed').textContent = `Скорость ${speed}×`; };
+  $('pause').onclick = () => { paused = !paused; $('pause').textContent = paused ? '▶ Resume' : '❚❚ Pause'; };
+  $('speed').onclick = () => { speed = SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length]; $('speed').textContent = `Speed ${speed}×`; };
   start();
 })();
 </script>

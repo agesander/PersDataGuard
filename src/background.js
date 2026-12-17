@@ -50,10 +50,7 @@ const ICON_OFF = { 16: 'icons/icon-off-16.png', 32: 'icons/icon-off-32.png', 48:
 function siteOff(s, url) {
   let h = '';
   try { h = new URL(url).hostname.toLowerCase(); } catch (e) { return false; }
-  return !!h && (s.disabledSites || []).some(d => {
-    d = String(d).toLowerCase().trim().replace(/^\*\./, '');
-    return d && (h === d || h.endsWith('.' + d));
-  });
+  return !!h && !PDGuard.siteProtected(s, h);
 }
 async function settingsNow() { return PDGuard.mergeSettings((await browser.storage.local.get('settings')).settings); }
 function paintTab(s, tab) {

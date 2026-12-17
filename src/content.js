@@ -41,17 +41,10 @@
   const mode = () => settings.replaceMode;
   const modeText = () => t(settings.replaceMode === 'fake' ? 'mode.fake' : 'mode.tags');
 
-  function hostMatches(list) {
-    return (list || []).some(d => {
-      d = String(d).toLowerCase().trim().replace(/^\*\./, '');
-      return d && (host === d || host.endsWith('.' + d));
-    });
-  }
-  function active() { return settings.enabled && !hostMatches(settings.disabledSites); }
-  function sendCheckActive() {
-    if (!active() || settings.sendCheck === 'off') return false;
-    return settings.sendCheck === 'all' || hostMatches(settings.aiSites);
-  }
+  function hostMatches(list) { return P.hostIn(list, host); }
+  // Защита только на сайтах из списка «Защищаемые сайты и AI-чаты».
+  function active() { return settings.enabled && P.siteProtected(settings, host); }
+  function sendCheckActive() { return active() && settings.sendCheck !== 'off'; }
 
   function applySettings(s) {
     settings = P.mergeSettings(s || {});

@@ -10,6 +10,7 @@ or fictitious values (`abcd.uz`). The main use case is not giving away too much 
 **Privacy:** all checks run locally in the browser. The extension makes no network requests and sends nothing anywhere.
 The replacement table is kept in the browser session memory and is deleted when the tab is closed. Words you hid manually
 and asked to remember are stored only as salted hashes. Remembered exclusions are stored the same way.
+Full text: [privacy policy](https://agesander.github.io/PersDataGuard/privacy.html). Store listing kit: [store/LISTING.md](store/LISTING.md).
 
 The interface is available in three languages: Русский, English, Oʻzbekcha (a drop-down list in the settings and in the popup;
 the browser language is used by default).
@@ -289,6 +290,7 @@ hashes after a reload, the popup and the settings. Edge and Yandex Browser were 
 | Version | What's new |
 |---|---|
 | 1.4.5 | 🌐 icon next to the language selector; the toolbar icon turns grey when protection is off (globally or on the site) |
+| 1.4.6 | Store-ready: localized name and description (`_locales` en/ru/uz), Firefox ID `persdata-guard@agesander`, AMO declaration «no data collection», privacy policy page, store kit in `store/` (texts, screenshots, promo tiles); the replacement table in the popup no longer overflows |
 | 1.4.4 | SNILS with check-digit validation (Russian (RU) tab); on the Russian (RU) tab the category is called "INN" without "STIR"; pod_name removed from the "Test" sample |
 | 1.4.3 | Green 🛡️ badge next to the field right while typing, even with no findings; clicking it opens a dialog for choosing words manually |
 | 1.4.2 | Excluding findings with a click (remembered as hashes) instead of the "remember" checkbox for "as is"; "Mask all dates" checkbox for any format; country tabs Uzbekistan (RU/UZ), Russian (RU), USA (EN) with separate rules; US rules (SSN/EIN, phones, addresses, Driver's License, names); RU/EN/UZ interface |

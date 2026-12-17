@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "PersData Guard — personal data protection"
+  },
+  "extShortName": {
+    "message": "PersData Guard"
+  },
+  "extDescription": {
+    "message": "Finds names, phones, passports, cards, emails, IPs, passwords and tokens in text you paste or send to AI chats and masks them."
+  }
+}

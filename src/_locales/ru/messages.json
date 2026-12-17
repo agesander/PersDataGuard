@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "PersData Guard — защита персональных данных"
+  },
+  "extShortName": {
+    "message": "PersData Guard"
+  },
+  "extDescription": {
+    "message": "Находит ФИО, телефоны, паспорта, карты, email, IP, пароли и токены в тексте перед вставкой и отправкой в AI-чаты и маскирует их."
+  }
+}

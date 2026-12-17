@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "PersData Guard — shaxsiy maʼlumotlar himoyasi"
+  },
+  "extShortName": {
+    "message": "PersData Guard"
+  },
+  "extDescription": {
+    "message": "AI-chatlarga qoʻyish va yuborishdan oldin matndagi F.I.Sh., telefon, pasport, karta, email, IP, parol va tokenlarni topib yashiradi."
+  }
+}

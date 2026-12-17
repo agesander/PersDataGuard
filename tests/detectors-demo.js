@@ -1,9 +1,9 @@
 const P = require('../src/detectors.js');
-const d = P.createDetector({lists:{projects:['Феникс'],servers:['backup-*'],domains:['mycompany.uz'],orgs:['Рога и копыта'],custom:['секретное слово']}});
+const d = P.createDetector({lists:{projects:['Феникс'],servers:['backup-*'],domains:['mycompany.com'],orgs:['Рога и копыта'],custom:['секретное слово']}});
 const cases = [
  'Иванов Иван Иванович, тел. +7 (912) 345-67-89',
  'Позвоните Алишеру: +998 90 123 45 67 или 90 123-45-67',
- 'Почта ivan.petrov@mail.ru и admin@mycompany.uz',
+ 'Почта ivan.petrov@mail.ru и admin@mycompany.com',
  'Паспорт 45 12 345678, серия 4512 345678',
  'Паспорт УЗ AA1234567, ID AD 1234567',
  'Карта 4276 3800 1234 5678 и 4111111111111111 и uzcard 8600 1234 5678 9012',

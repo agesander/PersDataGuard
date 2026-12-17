@@ -102,7 +102,7 @@ Detect and mask personal and confidential data (names, phone numbers, documents,
 
 **Permission justification:**
 - `storage` — saves the user's settings, own word lists, and salted hashes of words the user chose to hide or keep visible; plus the per-tab replacement table in session storage so masked values can be restored in AI replies.
-- Host permission `<all_urls>` (content script on all sites) — the extension must inspect text the user pastes or sends in input fields on any website, because AI chats and web forms are hosted on many different domains. The text is processed locally and never transmitted.
+- Host permission `<all_urls>` (content script on all sites) — the extension inspects text the user pastes or sends in input fields on the sites from the user's own "Protected sites and AI chats" list (AI chats by default; the user adds any site in one click), so it cannot know the sites in advance. On other sites it does nothing. The text is processed locally and never transmitted.
 
 **Remote code:** No, I am not using remote code. (All JavaScript is packaged in the extension; no eval, no external scripts.)
 
@@ -118,7 +118,7 @@ Detect and mask personal and confidential data (names, phone numbers, documents,
 ## 5. Firefox Add-ons — заметки для проверяющих (Notes to reviewer)
 
 The code is not minified, bundled or transpiled; the uploaded package is identical to the source in https://github.com/agesander/PersDataGuard (folder `src/` + `manifests/firefox.json`, assembled by `build.sh`, which only copies files and substitutes the version). No source code upload is needed.
-The extension makes no network requests and declares `data_collection_permissions: none`. `<all_urls>` is required to check pasted/sent text on any site (AI chats are on many domains).
+The extension makes no network requests and declares `data_collection_permissions: none`. `<all_urls>` is required because the user chooses the protected sites ("Protected sites and AI chats" list); on sites outside the list the extension does nothing.
 To test: open any page with a textarea, paste "Ivan Petrov, +7 912 345-67-89, ivan@example.com" — a dialog offers to paste the text masked.
 
 ---

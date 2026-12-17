@@ -4,8 +4,8 @@
 
 A browser extension for Firefox and Chromium-based browsers (Chrome, Edge, Yandex Browser) that finds personal and internal
 data in text you **paste** into an input field or **send** (Enter / the "Send" button) and replaces it with tags (`[PHONE_1]`)
-or fictitious values (`abcd.uz`). The main use case is not giving away too much to an AI chat
-(Claude, ChatGPT, Gemini, DeepSeek, Copilot, etc.), but it works on any website.
+or fictitious values (`abcd.com`). The main use case is not giving away too much to an AI chat
+(Claude, ChatGPT, Gemini, DeepSeek, Copilot, etc.). Protection works only on the sites from the "Protected sites and AI chats" list (AI chats are there by default; add any other site in the settings or with the "On this site" checkbox).
 
 **Privacy:** all checks run locally in the browser. The extension makes no network requests and sends nothing anywhere.
 The replacement table is kept in the browser session memory and is deleted when the tab is closed. Words you hid manually
@@ -15,7 +15,7 @@ Full text: [privacy policy](https://agesander.github.io/PersDataGuard/privacy.ht
 The interface is available in three languages: Русский, English, Oʻzbekcha (a drop-down list in the settings and in the popup;
 the browser language is used by default).
 
-Short guide (in Russian): [docs/WIKI.md](docs/WIKI.md). Browser versions (in Russian): [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md).
+Quick guide: [docs/WIKI.md](docs/WIKI.md) (Русский: [WIKI_RU.md](docs/WIKI_RU.md), Oʻzbekcha: [WIKI_UZ.md](docs/WIKI_UZ.md)). Browser versions (in Russian): [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md).
 
 ---
 
@@ -68,7 +68,7 @@ on the extension if the folder is the same). Settings and hashes are kept until 
 | Phone numbers | `PHONE` | Russia (+7/8), Uzbekistan (+998 and local `90 123-45-67`), USA (`(212) 555-1234`, `+1 415.555.0100`), international `+…`, a number after "тел." |
 | IP addresses | `IP` | IPv4 (with `/mask` and `:port`), IPv6 |
 | Servers | `SERVER` | `zabbix-srv01`, `srv-db-02`, `web01`… (part of the name from the "server name keywords" plus a digit) + your list |
-| Domains | `DOMAIN` | any domain with a real TLD (`test.uz`, `portal.corp.com`), internal zones (`.local`, `.corp`, `.lan`…), your list including subdomains. Popular public domains (github.com, etc.), file names (`README.md`) and code references (`config.json`, `self.app`) are left alone |
+| Domains | `DOMAIN` | any domain with a real TLD (`acme.com`, `portal.corp.com`), internal zones (`.local`, `.corp`, `.lan`…), your list including subdomains. Popular public domains (github.com, etc.), file names (`README.md`) and code references (`config.json`, `self.app`) are left alone |
 | Organizations | `ORG` | `ООО «…»`, `АО "…"`, `ИП Иванов`, `«…» MChJ`, `… LLC/Ltd/Inc/GmbH`, `компания "…"` + your list |
 | Projects | `PROJECT` | `проект «…»`, `project Atlas` + your list |
 | Addresses | `ADDRESS` | "г. …, ул. …, д. …, кв. …", "пр-т Мира 10", "Amir Temur ko'chasi, 15", "Навоий кўчаси 5"; USA: `1600 Pennsylvania Ave NW`, `Washington, DC 20500`, `P.O. Box 123` |
@@ -109,7 +109,7 @@ If the extension found something that doesn't need hiding (for example, a public
   The list of hashes is in the settings, in the "Remembered exclusions (hashes)" card.
 
 ### 3.3. Check before sending
-By default this works on the AI chats from the list (configurable; can be enabled for all sites). When you press Enter or the "Send" button,
+Works on the sites from the "Protected sites and AI chats" list (can be turned off). When you press Enter or the "Send" button,
 the text in the field is checked again:
 * **"Mask"** replaces the findings right in the field, keeping formatting; then send the message again;
 * **"Send as is"** sends the message right away, and these values no longer stop sending on this page;
@@ -133,10 +133,10 @@ until it is reloaded. To keep a value from ever being hidden, exclude it with a 
 
 ## 4. Tags and fictitious values
 
-| Mode | Example `сервер test.uz с ip 10.1.10.10 (zabbix-srv01), ООО Test-solution` |
+| Mode | Example `сервер acme.com с ip 10.1.10.10 (zabbix-srv01), ООО Test-solution` |
 |---|---|
 | Tags (default) | `сервер [DOMAIN_1] с ip [IP_1] ([SERVER_1]), [ORG_1]` |
-| Fictitious values | `сервер kofu.uz с ip 10.183.64.54 (falcon-srv26), ООО Pioneer Tech` |
+| Fictitious values | `сервер kofu.com с ip 10.183.64.54 (falcon-srv26), ООО Pioneer Tech` |
 
 How fictitious values behave: an IP stays in the same range (10.x, 192.168.x, 172.16–31.x, otherwise the documentation range 203.0.113.x),
 the domain zone is kept, phone numbers keep the country and operator code, cards and INNs get valid checksums,
@@ -151,7 +151,7 @@ The same value on a tab always gets the same replacement. Replacements that were
 
 * **🌐 Language** — interface language (Auto / Русский / English / Oʻzbekcha).
 * **Protection on** — global switch. When protection is off (everywhere or on the current site), the toolbar icon turns grey.
-* **On this site** — turn it off for the current domain (it is added to "Sites where protection is off").
+* **On this site** — protect the current domain or not: the checkbox adds it to "Protected sites and AI chats" or removes it from there. On sites outside the list protection is off.
 * **Paste mode** and **Replace with**.
 * **Replacement table for this tab:** tag → original value, "Copy table" and "Clear" buttons.
 * **Put data back into a reply:** paste an AI reply containing tags or fictitious values and click "Restore and copy".
@@ -170,8 +170,8 @@ In the top right corner there is the **"Interface language"** drop-down: Auto (b
 Tabs: **General** · **Uzbekistan (RU)** · **Uzbekistan (UZ)** · **Russian (RU)** · **USA (EN)**. The "Test" block is visible on every tab.
 
 ### 6.1. Behavior
-Paste mode, what to replace with, check before sending (*AI chats only* / *all sites* / *off*), badge next to the field,
-list of AI chats, list of sites where protection is off.
+Paste mode, what to replace with, check before sending (*on* / *off*), badge next to the field,
+the "Protected sites and AI chats" list (protection works only there), list of sites where protection is off (exceptions inside the protected list).
 
 ### 6.2. What to find and country tabs
 The "General" tab has checkboxes for the categories from section 2 and the **"Mask all dates"** checkbox.
@@ -196,7 +196,7 @@ One value per line, case-insensitive, `*` means any characters.
 | Project names | `Феникс`, `Project Atlas` | hides it as a separate word/phrase |
 | Organizations | `Рога и копыта` | same |
 | Servers | `zabbix-srv01`, `srv-1c-*` | also hides full names (`srv-1c-01.corp.local`) |
-| Domains | `mycompany.uz` | hides the domain, its subdomains and the domain in emails |
+| Domains | `mycompany.com` | hides the domain, its subdomains and the domain in emails |
 | Other words, phrases and templates | `code name`, `pod_name=<mask>` | see below |
 | Own regular expressions | `pod_name=(\S+)` | see below |
 | Exclusions | `127.0.0.1` | exact values that should not be hidden |
@@ -267,7 +267,7 @@ PersDataGuard/
 │   ├── options.*        settings page;  popup.* — popup;  common.css
 │   └── icons/           SVG + PNG 16–128
 ├── manifests/           firefox.json (Manifest V2), chromium.json (Manifest V3)
-├── docs/                README.md, WIKI.md, COMPATIBILITY.md (in Russian); demo/ — animated demos (HTML, GitHub Pages)
+├── docs/                README.md (RU), WIKI.md (EN), WIKI_RU.md, WIKI_UZ.md, COMPATIBILITY.md (RU); demo/ — animated demos (HTML, GitHub Pages)
 ├── screenshots/         screenshots of the settings and dialogs
 ├── tests/               detectors-demo.js — runs the detectors on examples (node tests/detectors-demo.js)
 ├── build.sh             builds dist/firefox, dist/chromium and zip archives
@@ -284,26 +284,6 @@ How it was tested: a node run of the detectors (positive and negative examples),
 (selenium + geckodriver) and Chrome for Testing 158 (playwright) on a test page with a textarea, contenteditable and a ProseMirror editor:
 clipboard paste, the dialog, manual hiding by double-click, check before sending, "Send as is", fictitious values mode,
 hashes after a reload, the popup and the settings. Edge and Yandex Browser were not tested.
-
-## 9. Version history
-
-| Version | What's new |
-|---|---|
-| 1.4.5 | 🌐 icon next to the language selector; the toolbar icon turns grey when protection is off (globally or on the site) |
-| 1.4.6 | Store-ready: localized name and description (`_locales` en/ru/uz), Firefox ID `persdata-guard@agesander`, AMO declaration «no data collection», privacy policy page, store kit in `store/` (texts, screenshots, promo tiles); the replacement table in the popup no longer overflows |
-| 1.4.4 | SNILS with check-digit validation (Russian (RU) tab); on the Russian (RU) tab the category is called "INN" without "STIR"; pod_name removed from the "Test" sample |
-| 1.4.3 | Green 🛡️ badge next to the field right while typing, even with no findings; clicking it opens a dialog for choosing words manually |
-| 1.4.2 | Excluding findings with a click (remembered as hashes) instead of the "remember" checkbox for "as is"; "Mask all dates" checkbox for any format; country tabs Uzbekistan (RU/UZ), Russian (RU), USA (EN) with separate rules; US rules (SSN/EIN, phones, addresses, Driver's License, names); RU/EN/UZ interface |
-| 1.4.1 | Dates of birth and document issue (by context), fictitious dates in the same format |
-| 1.4.0 | Build for Chrome/Chromium/Edge/Yandex Browser (Manifest V3), shared code, WIKI/README/COMPATIBILITY docs |
-| 1.3.0 | Manually hidden phrases remembered as hashes, export/import/clear; (i) tips in the settings |
-| 1.2.1 | `key=<mask>` templates; groups in regular expressions are masked |
-| 1.2.0 | Manual hiding by double-click; passwords, logins, tokens, keys |
-| 1.1.0 | Fictitious values mode; "as is" in all dialogs; tags are no longer detected again |
-| 1.0.1 | Fixed loading in Firefox; any domains (test.uz) |
-| 1.0.0 | First version |
-
----
 
 ## License
 

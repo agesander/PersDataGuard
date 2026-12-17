@@ -38,7 +38,7 @@ async function init() {
   try { host = new URL(tab.url).hostname.toLowerCase(); } catch (e) { host = ''; }
   $('host').textContent = host || '—';
   $('gEnabled').checked = settings.enabled;
-  $('siteEnabled').checked = !hostMatches(settings.disabledSites, host);
+  $('siteEnabled').checked = PDGuard.siteProtected(settings, host);
   $('siteEnabled').disabled = !host;
   $('pasteMode').value = settings.pasteMode;
   $('replaceMode').value = settings.replaceMode;
@@ -50,9 +50,16 @@ async function init() {
 $('uiLang').onchange = async (e) => { settings.uiLang = e.target.value; I.setLang(settings.uiLang); I.apply(document); renderMap(); await save(); };
 $('gEnabled').onchange = async (e) => { settings.enabled = e.target.checked; await save(); };
 $('siteEnabled').onchange = async (e) => {
-  const list = (settings.disabledSites || []).filter(d => !(host === d || host.endsWith('.' + d)));
-  if (!e.target.checked) list.push(host);
-  settings.disabledSites = list; await save();
+  // Галочка добавляет сайт в «Защищаемые сайты» или убирает его оттуда.
+  const same = d => { d = String(d).toLowerCase().trim().replace(/^\*\./, ''); return host === d || host.endsWith('.' + d); };
+  settings.disabledSites = (settings.disabledSites || []).filter(d => !same(d));
+  if (e.target.checked) {
+    if (!hostMatches(settings.aiSites, host)) settings.aiSites = (settings.aiSites || []).concat(host);
+  } else {
+    settings.aiSites = (settings.aiSites || []).filter(d => String(d).toLowerCase().trim() !== host);
+    if (hostMatches(settings.aiSites, host)) settings.disabledSites.push(host);   // сайт входит в список через родительский домен
+  }
+  await save();
 };
 $('pasteMode').onchange = async (e) => { settings.pasteMode = e.target.value; await save(); };
 $('replaceMode').onchange = async (e) => { settings.replaceMode = e.target.value; await save(); };

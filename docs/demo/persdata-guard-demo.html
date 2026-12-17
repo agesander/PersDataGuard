@@ -210,7 +210,7 @@
           <h2><svg viewBox="0 0 64 64" class="shield"></svg>Настоящие данные не ушли в чат</h2>
           <ul>
             <li>Находит ФИО, телефоны, email, паспорта, карты, ИНН/ПИНФЛ, IP, домены, серверы, организации, пароли и токены.</li>
-            <li>Маскирует метками <span class="tag">[IP_1]</span> или вымышленными значениями (pebo.uz, ООО Northwind).</li>
+            <li>Маскирует метками <span class="tag">[IP_1]</span> или вымышленными значениями (pebo.com, ООО Northwind).</li>
             <li>Двойной щелчок скрывает любое слово; запоминается только хэш.</li>
             <li>Можно и «Отправить как есть», если данные не секретные.</li>
             <li>Обратная подстановка работает локально, в браузере.</li>
@@ -230,9 +230,9 @@
   const $ = id => document.getElementById(id);
 
   // Текст и находки — реальный вывод detectors.js (v1.4.0) для этого примера.
-  const TEXT = 'Есть сервер test.uz с ip 10.1.10.10, принадлежащий компании ООО Test-solution. Почему zabbix-srv01 не видит агент на нём? Доступ к системе Kolibri есть. Ответственный: Каримов Алишер.';
+  const TEXT = 'Есть сервер acme.com с ip 10.1.10.10, принадлежащий компании ООО Test-solution. Почему zabbix-srv01 не видит агент на нём? Доступ к системе Kolibri есть. Ответственный: Каримов Алишер.';
   const F = [
-    { cat: 'domain', v: 'test.uz', tag: '[DOMAIN_1]' },
+    { cat: 'domain', v: 'acme.com', tag: '[DOMAIN_1]' },
     { cat: 'ip', v: '10.1.10.10', tag: '[IP_1]' },
     { cat: 'org', v: 'ООО Test-solution', tag: '[ORG_1]' },
     { cat: 'server', v: 'zabbix-srv01', tag: '[SERVER_1]' },
@@ -326,7 +326,7 @@
 
     // 1. Вставка
     chapter(0);
-    cap('Пользователь вставляет в AI-чат вопрос с внутренними данными<small>«…сервер test.uz с ip 10.1.10.10, принадлежащий компании ООО Test-solution…»</small>');
+    cap('Пользователь вставляет в AI-чат вопрос с внутренними данными<small>«…сервер acme.com с ip 10.1.10.10, принадлежащий компании ООО Test-solution…»</small>');
     await move($('input'), id, .3, .35);
     await click(null, id); $('input').classList.add('focus');
     $('ph').innerHTML = '<span class="caret"></span>';
@@ -420,7 +420,7 @@
     await click($('bUnmask'), id);
     $('back').innerHTML = restored(ANSWER); $('back').classList.remove('hide');
     $('toast').classList.add('show');
-    cap('Готово: в ответе снова test.uz, 10.1.10.10, ООО Test-solution и Каримов Алишер', true);
+    cap('Готово: в ответе снова acme.com, 10.1.10.10, ООО Test-solution и Каримов Алишер', true);
     await sleep(4200, id);
 
     cap('Демонстрация окончена');

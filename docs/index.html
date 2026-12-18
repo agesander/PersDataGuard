@@ -39,7 +39,7 @@
 <ul>
  <li><a id="guide" href="https://github.com/agesander/PersDataGuard/blob/main/README.md" data-t="guide">Full guide</a></li>
  <li><a id="wiki" href="https://github.com/agesander/PersDataGuard/blob/main/docs/WIKI.md" data-t="wiki">Quick guide (WIKI)</a></li>
- <li><a href="https://github.com/agesander/PersDataGuard/blob/main/docs/COMPATIBILITY.md" data-t="compat">Browser compatibility (in Russian)</a></li>
+ <li><a id="compat" href="https://github.com/agesander/PersDataGuard/blob/main/docs/COMPATIBILITY.md" data-t="compat">Browser compatibility</a></li>
 </ul>
 
 <footer><a id="privacy" href="privacy.html#en" data-t="privacy">Privacy Policy</a> · MIT © Alexander (agesander)</footer>
@@ -51,7 +51,7 @@
     en: { sub: 'Browser extension that finds and masks personal data before you paste or send it to an AI chat.',
       download: 'Download', demo: 'Demo', d1: 'Paste, warning dialog and masking', d2: 'The 🛡️ badge while typing',
       d3: 'Settings: language, dates, country tabs', docs: 'Documentation', guide: 'Full guide', wiki: 'Quick guide (WIKI)',
-      compat: 'Browser compatibility (in Russian)', privacy: 'Privacy Policy' },
+      compat: 'Browser compatibility', privacy: 'Privacy Policy' },
     ru: { sub: 'Расширение браузера, которое находит и скрывает персональные данные перед вставкой и отправкой в AI-чат.',
       download: 'Скачать', demo: 'Демо', d1: 'Вставка, окно предупреждения и маскировка', d2: 'Значок 🛡️ при ручном вводе',
       d3: 'Настройки: язык, даты, вкладки стран', docs: 'Документация', guide: 'Полное руководство', wiki: 'Краткое руководство (WIKI)',
@@ -59,11 +59,12 @@
     uz: { sub: 'AI-chatga qoʻyish yoki yuborishdan oldin shaxsiy maʼlumotlarni topib, yashiradigan brauzer kengaytmasi.',
       download: 'Yuklab olish', demo: 'Namoyish', d1: 'Qoʻyish, ogohlantirish oynasi va yashirish', d2: 'Qoʻlda yozishda 🛡️ belgisi',
       d3: 'Sozlamalar: til, sanalar, mamlakat varaqlari', docs: 'Hujjatlar', guide: 'Toʻliq qoʻllanma (inglizcha)', wiki: 'Qisqa qoʻllanma (WIKI)',
-      compat: 'Brauzerlar bilan moslik (ruscha)', privacy: 'Maxfiylik siyosati' },
+      compat: 'Brauzerlar bilan moslik', privacy: 'Maxfiylik siyosati' },
   };
   const SUFFIX = { en: '', ru: '_RU', uz: '_UZ' };
   const GUIDE = { en: 'README.md', ru: 'README_RU.md', uz: 'README.md' };
   const WIKI = { en: 'docs/WIKI.md', ru: 'docs/WIKI_RU.md', uz: 'docs/WIKI_UZ.md' };
+  const COMPAT = { en: 'docs/COMPATIBILITY.md', ru: 'docs/COMPATIBILITY_RU.md', uz: 'docs/COMPATIBILITY_UZ.md' };
   function setLang(l) {
     if (!T[l]) l = 'en';
     document.documentElement.lang = l;
@@ -71,6 +72,7 @@
     document.querySelectorAll('[data-demo]').forEach(a => { a.href = 'demo/' + a.dataset.demo + SUFFIX[l] + '.html'; });
     document.getElementById('guide').href = GH + GUIDE[l];
     document.getElementById('wiki').href = GH + WIKI[l];
+    document.getElementById('compat').href = GH + COMPAT[l];
     document.getElementById('privacy').href = 'privacy.html#' + l;
     document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
     const u = new URL(location.href); if (l === 'en') u.searchParams.delete('lang'); else u.searchParams.set('lang', l); history.replaceState(null, '', u);

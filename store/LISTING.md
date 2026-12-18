@@ -132,4 +132,4 @@ To test: open any page with a textarea, paste "Ivan Petrov, +7 912 345-67-89, iv
 | `promo-small-440x280.png` | 440×280 | Chrome: Small promo tile |
 | `promo-marquee-1400x560.png` | 1400×560 | Chrome: Marquee promo tile (необязательно) |
 
-Скриншоты и промо лежат в двух вариантах: `store/images/en/` (основной, для английского описания) и `store/images/ru/` (для русской локали в Chrome Web Store — там можно загрузить свои картинки для каждого языка). Узбекского варианта картинок нет: для `uz` используйте английские.
+Скриншоты и промо лежат в трёх вариантах: `store/images/en/` (основной, для английского описания), `store/images/ru/` и `store/images/uz/` (для русской и узбекской локали в Chrome Web Store — там можно загрузить свои картинки для каждого языка).

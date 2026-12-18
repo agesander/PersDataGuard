@@ -51,4 +51,4 @@ Firefoxda vaqtinchalik qoʻshimcha brauzer qayta ishga tushganda yoʻqoladi; doi
 | Sozlamalarni boshqa kompyuterga koʻchirish | Sozlamalar → «JSON ga eksport» / «JSON dan import», xeshlar → «Faylga saqlash» / «Fayldan yuklash» |
 
 Sozlama maydonlarida **(i)** belgisi bor: misollar bilan maslahatni koʻrish uchun sichqonchani ustiga olib boring.
-Batafsil: [README.md](../README.md) (inglizcha), brauzer versiyalari: [COMPATIBILITY.md](COMPATIBILITY.md).
+Batafsil: [README.md](../README.md) (inglizcha), brauzer versiyalari: [COMPATIBILITY_UZ.md](COMPATIBILITY_UZ.md).

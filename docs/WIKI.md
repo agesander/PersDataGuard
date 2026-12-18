@@ -51,4 +51,4 @@ In Firefox a temporary add-on disappears after a browser restart; permanent inst
 | Move settings to another PC | Settings → "Export to JSON" / "Import from JSON"; hashes → "Save to file" / "Load from file" |
 
 Settings fields have an **(i)** icon: hover over it to see a hint with examples.
-Details in [README.md](../README.md), browser versions (in Russian) in [COMPATIBILITY.md](COMPATIBILITY.md).
+Details in [README.md](../README.md), browser versions in [COMPATIBILITY.md](COMPATIBILITY.md).

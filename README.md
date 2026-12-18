@@ -1,6 +1,32 @@
-# PersData Guard: full guide
+<div align="center">
 
-*Русская версия: [README_RU.md](README_RU.md)*
+<img src="docs/images/banner-en.png" alt="PersData Guard" width="540">
+
+A browser extension that finds personal and internal data in text you paste or send to AI chats<br>and replaces it with tags or fictitious values. Everything runs locally in the browser.
+
+[![Overall downloads](https://img.shields.io/github/downloads/agesander/PersDataGuard/total?style=for-the-badge&label=overall%20downloads&color=44cc11)](https://github.com/agesander/PersDataGuard/releases)
+
+[![Release](https://img.shields.io/github/v/release/agesander/PersDataGuard?label=release)](https://github.com/agesander/PersDataGuard/releases/latest)
+[![License: MIT](https://img.shields.io/github/license/agesander/PersDataGuard?label=license&color=orange)](LICENSE)
+[![Privacy: 100% local](https://img.shields.io/badge/privacy-100%25%20local-2ea44f)](https://agesander.github.io/PersDataGuard/privacy.html)
+![UI: EN | RU | UZ](https://img.shields.io/badge/UI-EN%20%7C%20RU%20%7C%20UZ-0a7bbb)
+
+[![Demo](https://img.shields.io/badge/demo-online-0a7bbb)](https://agesander.github.io/PersDataGuard/)
+[![Docs: WIKI](https://img.shields.io/badge/docs-WIKI-555555)](docs/WIKI.md)
+[![Changelog](https://img.shields.io/badge/changelog-CHANGELOG.md-555555)](CHANGELOG.md)
+
+**English** · [Русский](README_RU.md)
+
+</div>
+
+---
+
+| Browser | Minimum version | Store | Download |
+|:---|:---:|:---:|:---:|
+| Firefox | ![Firefox 140+](https://img.shields.io/badge/Firefox-140%2B-FF7139?logo=firefoxbrowser&logoColor=white) | ![Firefox Add-ons: coming%20soon](https://img.shields.io/badge/Firefox%20Add--ons-coming%20soon-lightgrey?logo=firefoxbrowser&logoColor=white) | [![firefox.xpi](https://img.shields.io/github/downloads/agesander/PersDataGuard/latest/persdata-guard-1.4.7-firefox.xpi?label=firefox.xpi)](https://github.com/agesander/PersDataGuard/releases/latest) |
+| Chrome, Edge, Yandex Browser | ![Chromium 102+](https://img.shields.io/badge/Chromium-102%2B-4285F4?logo=googlechrome&logoColor=white) | ![Chrome Web Store: coming%20soon](https://img.shields.io/badge/Chrome%20Web%20Store-coming%20soon-lightgrey?logo=googlechrome&logoColor=white) | [![chromium.zip](https://img.shields.io/github/downloads/agesander/PersDataGuard/latest/persdata-guard-1.4.7-chromium.zip?label=chromium.zip)](https://github.com/agesander/PersDataGuard/releases/latest) |
+
+---
 
 A browser extension for Firefox and Chromium-based browsers (Chrome, Edge, Yandex Browser) that finds personal and internal
 data in text you **paste** into an input field or **send** (Enter / the "Send" button) and replaces it with tags (`[PHONE_1]`)
@@ -15,7 +41,7 @@ Full text: [privacy policy](https://agesander.github.io/PersDataGuard/privacy.ht
 The interface is available in three languages: Русский, English, Oʻzbekcha (a drop-down list in the settings and in the popup;
 the browser language is used by default).
 
-Quick guide: [docs/WIKI.md](docs/WIKI.md) (Русский: [WIKI_RU.md](docs/WIKI_RU.md), Oʻzbekcha: [WIKI_UZ.md](docs/WIKI_UZ.md)). Browser versions (in Russian): [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md).
+Quick guide: [docs/WIKI.md](docs/WIKI.md) (Русский: [WIKI_RU.md](docs/WIKI_RU.md), Oʻzbekcha: [WIKI_UZ.md](docs/WIKI_UZ.md)). Browser versions: [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) (Русский: [COMPATIBILITY_RU.md](docs/COMPATIBILITY_RU.md), Oʻzbekcha: [COMPATIBILITY_UZ.md](docs/COMPATIBILITY_UZ.md)).
 
 ---
 
@@ -35,7 +61,7 @@ Animated demos (open in a browser; also in [Russian](https://agesander.github.io
 
 | Browser | Build | Steps |
 |---|---|---|
-| Firefox 115+ | `…-firefox.zip` / `.xpi` or `dist/firefox` | `about:debugging#/runtime/this-firefox` → "Load Temporary Add-on…" → `manifest.json` |
+| Firefox 140+ | `…-firefox.zip` / `.xpi` or `dist/firefox` | `about:debugging#/runtime/this-firefox` → "Load Temporary Add-on…" → `manifest.json` |
 | Chrome / Chromium 102+ | `…-chromium.zip` (unzip it) or `dist/chromium` | `chrome://extensions` → "Developer mode" → "Load unpacked" → the folder |
 | Edge 102+ | same | `edge://extensions` → "Developer mode" → "Load unpacked" |
 | Yandex Browser (Chromium 102+) | same | `browser://extensions` → "Developer mode" → "Load unpacked" |
@@ -267,11 +293,12 @@ PersDataGuard/
 │   ├── options.*        settings page;  popup.* — popup;  common.css
 │   └── icons/           SVG + PNG 16–128
 ├── manifests/           firefox.json (Manifest V2), chromium.json (Manifest V3)
-├── docs/                README.md (RU), WIKI.md (EN), WIKI_RU.md, WIKI_UZ.md, COMPATIBILITY.md (RU); demo/ — animated demos in EN, `_RU`, `_UZ` (HTML, GitHub Pages)
-├── screenshots/         screenshots of the settings and dialogs
+├── docs/                README.md (RU), WIKI.md (EN), WIKI_RU.md, WIKI_UZ.md, COMPATIBILITY.md (EN), COMPATIBILITY_RU.md, COMPATIBILITY_UZ.md; demo/ — animated demos in EN, `_RU`, `_UZ` (HTML, GitHub Pages); images/ — README banners
+├── store/               LISTING.md (store texts), images/en, ru, uz — store screenshots and promo images
 ├── tests/               detectors-demo.js — runs the detectors on examples (node tests/detectors-demo.js)
 ├── build.sh             builds dist/firefox, dist/chromium and zip archives
 ├── README.md            this guide (English);  README_RU.md — Russian version
+├── CHANGELOG.md         version history
 └── VERSION
 ```
 

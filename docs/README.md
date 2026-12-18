@@ -1,4 +1,32 @@
-# PersData Guard: полное руководство
+<div align="center">
+
+<img src="images/banner-ru.png" alt="PersData Guard" width="540">
+
+Расширение для браузера: находит персональные и служебные данные в тексте, который вы вставляете или отправляете в AI-чат,<br>и заменяет их метками или вымышленными значениями. Всё работает локально в браузере.
+
+[![Всего загрузок](https://img.shields.io/github/downloads/agesander/PersDataGuard/total?style=for-the-badge&label=%D0%B2%D1%81%D0%B5%D0%B3%D0%BE%20%D0%B7%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BE%D0%BA&color=44cc11)](https://github.com/agesander/PersDataGuard/releases)
+
+[![Release](https://img.shields.io/github/v/release/agesander/PersDataGuard?label=release)](https://github.com/agesander/PersDataGuard/releases/latest)
+[![License: MIT](https://img.shields.io/github/license/agesander/PersDataGuard?label=license&color=orange)](../LICENSE)
+[![Privacy: 100% local](https://img.shields.io/badge/privacy-100%25%20local-2ea44f)](https://agesander.github.io/PersDataGuard/privacy.html#ru)
+![UI: EN | RU | UZ](https://img.shields.io/badge/UI-EN%20%7C%20RU%20%7C%20UZ-0a7bbb)
+
+[![Demo](https://img.shields.io/badge/demo-online-0a7bbb)](https://agesander.github.io/PersDataGuard/?lang=ru)
+[![Docs: WIKI](https://img.shields.io/badge/docs-WIKI-555555)](WIKI_RU.md)
+[![Changelog](https://img.shields.io/badge/changelog-CHANGELOG.md-555555)](../CHANGELOG.md)
+
+[English](../README.md) · **Русский**
+
+</div>
+
+---
+
+| Браузер | Минимальная версия | Магазин | Скачать |
+|:---|:---:|:---:|:---:|
+| Firefox | ![Firefox 140+](https://img.shields.io/badge/Firefox-140%2B-FF7139?logo=firefoxbrowser&logoColor=white) | ![Firefox Add-ons: скоро](https://img.shields.io/badge/Firefox%20Add--ons-%D1%81%D0%BA%D0%BE%D1%80%D0%BE-lightgrey?logo=firefoxbrowser&logoColor=white) | [![firefox.xpi](https://img.shields.io/github/downloads/agesander/PersDataGuard/latest/persdata-guard-1.4.7-firefox.xpi?label=firefox.xpi)](https://github.com/agesander/PersDataGuard/releases/latest) |
+| Chrome, Edge, Яндекс Браузер | ![Chromium 102+](https://img.shields.io/badge/Chromium-102%2B-4285F4?logo=googlechrome&logoColor=white) | ![Chrome Web Store: скоро](https://img.shields.io/badge/Chrome%20Web%20Store-%D1%81%D0%BA%D0%BE%D1%80%D0%BE-lightgrey?logo=googlechrome&logoColor=white) | [![chromium.zip](https://img.shields.io/github/downloads/agesander/PersDataGuard/latest/persdata-guard-1.4.7-chromium.zip?label=chromium.zip)](https://github.com/agesander/PersDataGuard/releases/latest) |
+
+---
 
 Расширение для Firefox и Chromium-браузеров (Chrome, Edge, Яндекс Браузер), которое находит персональные и служебные
 данные в тексте, который вы **вставляете** в поле ввода или **отправляете** (Enter / кнопка «Отправить»),
@@ -12,7 +40,7 @@
 Интерфейс на трёх языках: русский, English, Oʻzbekcha (выпадающий список в настройках и во всплывающем окне;
 по умолчанию берётся язык браузера).
 
-Краткая версия: [WIKI_RU.md](WIKI_RU.md) (English: [WIKI.md](WIKI.md), Oʻzbekcha: [WIKI_UZ.md](WIKI_UZ.md)). Версии браузеров: [COMPATIBILITY.md](COMPATIBILITY.md).
+Краткая версия: [WIKI_RU.md](WIKI_RU.md) (English: [WIKI.md](WIKI.md), Oʻzbekcha: [WIKI_UZ.md](WIKI_UZ.md)). Версии браузеров: [COMPATIBILITY_RU.md](COMPATIBILITY_RU.md) (English: [COMPATIBILITY.md](COMPATIBILITY.md), Oʻzbekcha: [COMPATIBILITY_UZ.md](COMPATIBILITY_UZ.md)).
 
 ---
 
@@ -20,13 +48,13 @@
 
 | Браузер | Сборка | Шаги |
 |---|---|---|
-| Firefox 115+ | `…-firefox.zip` / `.xpi` или `dist/firefox` | `about:debugging#/runtime/this-firefox` → «Загрузить временное дополнение…» → `manifest.json` |
+| Firefox 140+ | `…-firefox.zip` / `.xpi` или `dist/firefox` | `about:debugging#/runtime/this-firefox` → «Загрузить временное дополнение…» → `manifest.json` |
 | Chrome / Chromium 102+ | `…-chromium.zip` (распаковать) или `dist/chromium` | `chrome://extensions` → «Режим разработчика» → «Загрузить распакованное» → папка |
 | Edge 102+ | то же | `edge://extensions` → «Режим разработчика» → «Загрузить распакованное» |
 | Яндекс Браузер (Chromium 102+) | то же | `browser://extensions` → «Режим разработчика» → «Загрузить распакованное» |
 
 После установки **обновите уже открытые вкладки**: на вкладках, открытых до установки, расширение не работает.
-Постоянная установка в Firefox и подробности по версиям описаны в [COMPATIBILITY.md](COMPATIBILITY.md).
+Постоянная установка в Firefox и подробности по версиям описаны в [COMPATIBILITY_RU.md](COMPATIBILITY_RU.md).
 
 **Обновление:** удалите старую версию на странице расширений и загрузите новую (в Chromium можно нажать «Обновить» ↻
 у расширения, если папка та же). Настройки и хэши сохраняются, пока вы не удалите расширение. Перед удалением сделайте экспорт.
@@ -250,11 +278,12 @@ PersDataGuard/
 │   ├── options.*        страница настроек;  popup.* — всплывающее окно;  common.css
 │   └── icons/           SVG + PNG 16–128
 ├── manifests/           firefox.json (Manifest V2), chromium.json (Manifest V3)
-├── docs/                README.md, WIKI.md (англ.), WIKI_RU.md, WIKI_UZ.md, COMPATIBILITY.md; demo/ — анимированные демо на английском, `_RU` и `_UZ` (HTML, GitHub Pages)
-├── screenshots/         скриншоты настроек и окон
+├── docs/                README.md, WIKI.md (англ.), WIKI_RU.md, WIKI_UZ.md, COMPATIBILITY.md (англ.), COMPATIBILITY_RU.md, COMPATIBILITY_UZ.md; images/ — баннеры для README; demo/ — анимированные демо на английском, `_RU` и `_UZ` (HTML, GitHub Pages)
+├── store/               LISTING.md (тексты для магазинов), images/en, ru, uz — скриншоты и промо для магазинов
 ├── tests/               detectors-demo.js — прогон детекторов на примерах (node tests/detectors-demo.js)
 ├── build.sh             собирает dist/firefox, dist/chromium и zip-архивы
 ├── README.md            руководство на английском;  README_RU.md — на русском
+├── CHANGELOG.md         история версий (на английском)
 └── VERSION
 ```
 
